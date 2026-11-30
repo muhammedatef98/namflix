@@ -33,8 +33,6 @@
         "CFBundleAllowMixedLocalizations": true
       },
       "privacyManifests": {
-        "NSPrivacyTracking": true,
-        "NSPrivacyTrackingDomains": [],
         "NSPrivacyCollectedDataTypes": [
           {
             "NSPrivacyCollectedDataType": "NSPrivacyCollectedDataTypeDeviceID",

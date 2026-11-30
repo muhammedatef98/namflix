@@ -41,6 +41,8 @@ module.exports = ({ config }) => ({
     ...(config.plugins ?? []),
     // Local notifications only — drop the push entitlement (see the plugin).
     './plugins/withoutPushEntitlement',
+    // Strip empty/invalid keys Expo writes into PrivacyInfo.xcprivacy (ITMS-91064).
+    './plugins/withValidPrivacyManifest',
     [
       'react-native-google-mobile-ads',
       {
