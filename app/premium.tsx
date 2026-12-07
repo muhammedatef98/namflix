@@ -7,6 +7,8 @@ import { usePaywall } from '@/hooks/usePaywall';
 import { BackButton } from '@/components/BackButton';
 import { StarField } from '@/components/StarField';
 import { Logo } from '@/components/Logo';
+import { TrialTimeline } from '@/components/TrialTimeline';
+import { pick } from '@/lib/i18n';
 import { NightPalette, FONT } from '@/constants/theme';
 
 /** The value list shown above the plans — same for every tier. */
@@ -27,7 +29,7 @@ function CdSeg({ value, label }: { value: number; label: string }) {
 }
 
 export default function PremiumScreen() {
-  const { t, isRTL } = useLocale();
+  const { t, lang, isRTL } = useLocale();
   const { accent } = useTheme();
   // All purchase / claim / redeem / restore logic and store-derived plan data
   // live in the usePaywall hook; this screen is purely presentational.
@@ -58,6 +60,8 @@ export default function PremiumScreen() {
     submitCode,
     onRedeem,
     onRestore,
+    planItems,
+    timelineTrial,
   } = usePaywall();
 
   return (
@@ -80,6 +84,19 @@ export default function PremiumScreen() {
             </View>
           )}
 
+          {/* The personal plan from the first-run quiz — the offer is framed as
+              unlocking *their* plan. Only shown when a profile exists. */}
+          {planItems.length > 0 && !isPremium && (
+            <View style={[styles.planRecap, { borderColor: accent }]}>
+              <Text style={[styles.planRecapKicker, { color: accent }, isRTL && styles.rtl]}>{t('planForYou')}</Text>
+              {planItems.map((item) => (
+                <Text key={item.route} style={[styles.planRecapItem, isRTL && styles.rtl]}>
+                  {`·  ${pick(item.title, lang)}`}
+                </Text>
+              ))}
+            </View>
+          )}
+
           {/* What the price buys. Apple requires the purchase screen itself to
               describe the value delivered, not just the amount charged. */}
           <View style={styles.includes}>
@@ -91,6 +108,8 @@ export default function PremiumScreen() {
               </View>
             ))}
           </View>
+
+          <Text style={[styles.evidence, isRTL && styles.rtl]}>{t('evidenceLine')}</Text>
 
           {plan === 'lifetime-free' && (
             <View style={[styles.activeBanner, { borderColor: accent }]}>
@@ -184,6 +203,9 @@ export default function PremiumScreen() {
               </View>
             </Pressable>
           ))}
+
+          {/* Trial terms as a timeline — only when the store reports a real trial. */}
+          {timelineTrial && !isPremium && <TrialTimeline accent={accent} />}
 
           {/* Auto-renew disclosure — required next to subscription purchases. */}
           {hasTrial && (
@@ -293,7 +315,23 @@ const styles = StyleSheet.create({
   },
   lockBannerText: { color: '#F2C9A6', fontSize: 14, lineHeight: 21, textAlign: 'center' },
 
-  includes: { marginBottom: 20 },
+  includes: { marginBottom: 12 },
+  evidence: {
+    color: NightPalette.dimText,
+    fontSize: 12.5,
+    lineHeight: 19,
+    fontStyle: 'italic',
+    marginBottom: 20,
+  },
+  planRecap: {
+    borderWidth: 1,
+    borderRadius: 18,
+    padding: 16,
+    marginBottom: 18,
+    backgroundColor: 'rgba(194,78,26,0.08)',
+  },
+  planRecapKicker: { fontSize: 12, fontFamily: FONT.bold, letterSpacing: 1, textTransform: 'uppercase', lineHeight: 18, marginBottom: 6 },
+  planRecapItem: { color: NightPalette.textPrimary, fontSize: 15, lineHeight: 25, fontFamily: FONT.medium },
   includesTitle: {
     color: NightPalette.amber,
     fontSize: 11,

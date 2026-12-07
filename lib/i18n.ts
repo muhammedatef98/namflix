@@ -692,6 +692,54 @@ export const STRINGS = {
   },
   rateNow: { en: 'Rate Namflix', ar: 'قيّم نامفلكس' },
   rateLater: { en: 'Maybe later', ar: 'ربما لاحقًا' },
+
+  // onboarding quiz + personal plan
+  quizStep: { en: 'Question', ar: 'السؤال' },
+  quizOf: { en: 'of', ar: 'من' },
+  quizPrivacy: {
+    en: 'Your answers stay on this phone.',
+    ar: 'إجاباتك تبقى على هذا الهاتف.',
+  },
+  planKicker: { en: 'Your plan is ready', ar: 'خطّتك جاهزة' },
+  planTitle: { en: 'Three tools to start with', ar: 'ثلاث أدوات تبدأ بها' },
+  planSub: {
+    en: 'Chosen from your answers. Try one tonight — you can change course any time.',
+    ar: 'اخترناها بناءً على إجاباتك. جرّب واحدة الليلة، ويمكنك تغيير المسار متى شئت.',
+  },
+  planCta: { en: 'Continue', ar: 'متابعة' },
+  planForYou: { en: 'Your plan', ar: 'خطّتك' },
+
+  // paywall — trial timeline + evidence line
+  timelineTitle: { en: 'How your free trial works', ar: 'كيف تعمل تجربتك المجانية' },
+  timelineToday: { en: 'Today', ar: 'اليوم' },
+  timelineTodayBody: { en: 'Full access to every method, sound and story.', ar: 'وصول كامل إلى كل الأساليب والأصوات والقصص.' },
+  timelineRemind: { en: '2 days before', ar: 'قبل يومين' },
+  timelineRemindBody: { en: 'We send you a reminder that your trial is ending.', ar: 'نرسل إليك تذكيرًا باقتراب نهاية التجربة.' },
+  timelineEnd: { en: 'Trial ends', ar: 'نهاية التجربة' },
+  timelineEndBody: {
+    en: 'Your plan starts. Cancel any time before, in Settings, and pay nothing.',
+    ar: 'يبدأ اشتراكك. ألغِه في أي وقت قبلها من الإعدادات ولن تدفع شيئًا.',
+  },
+  evidenceLine: {
+    en: 'Built on CBT-I — the treatment sleep medicine guidelines recommend first for insomnia.',
+    ar: 'مبنيّ على العلاج المعرفي السلوكي للأرق، وهو العلاج الذي توصي به إرشادات طب النوم أولًا.',
+  },
+
+  // home — tip of the night + bedtime layout
+  tipOfNight: { en: 'Tip of the night', ar: 'نصيحة الليلة' },
+  nightGreeting: { en: 'It’s late. Let’s keep it simple.', ar: 'الوقت متأخر، فلنُبقِ الأمر بسيطًا.' },
+  nightMore: { en: 'Show everything', ar: 'عرض كل شيء' },
+
+  // stories (read-along, MSA)
+  storiesTitle: { en: 'Stories to read', ar: 'قصص للقراءة' },
+  storiesSub: {
+    en: 'Slow, uneventful stories in calm language. Nothing happens — that is the point.',
+    ar: 'قصص بطيئة بلا أحداث، بلغة هادئة. لا شيء يحدث فيها، وهذا هو المقصود.',
+  },
+  storyMinutes: { en: 'min read', ar: 'دقائق قراءة' },
+  storyTextSize: { en: 'Text size', ar: 'حجم الخط' },
+  toolStoriesTitle: { en: 'Stories to read', ar: 'قصص للقراءة' },
+  toolStoriesSub: { en: 'Slow, uneventful stories for the last minutes', ar: 'قصص هادئة بلا أحداث للدقائق الأخيرة' },
 } as const;
 
 export type StringKey = keyof typeof STRINGS;

@@ -20,6 +20,9 @@ import { tracksForLang, trackById } from '@/lib/mediaLibrary';
 import { getLastTrack } from '@/lib/lastSession';
 import { usePlayback } from '@/contexts/PlaybackContext';
 import { SUPPORT_EMAIL } from '@/lib/support';
+import { Chevron } from '@/components/Chevron';
+import { isNightTime, tipForNight } from '@/lib/nightTips';
+import { pick } from '@/lib/i18n';
 
 const HERO_STARS = [
   [14, 24], [82, 16], [40, 32], [68, 46], [24, 64], [90, 72], [54, 80], [10, 86],
@@ -51,6 +54,12 @@ export default function HomeScreen() {
 
   const sounds = tracksForLang(lang);
 
+  // Bedtime layout: after 9 p.m. the home screen shows only what helps you
+  // sleep right now; everything else sits behind one quiet "show everything".
+  const [showAll, setShowAll] = useState(false);
+  const compact = isNightTime() && !showAll;
+  const tip = tipForNight();
+
   // Support contact — the same address the App Store / Play listings publish.
   const openSupportMail = () => {
     Linking.openURL(`mailto:${SUPPORT_EMAIL}?subject=Namflix`).catch(() =>
@@ -74,9 +83,11 @@ export default function HomeScreen() {
             </View>
           </View>
 
-          <Text style={[styles.padded, styles.intro, isRTL && styles.textRTL]}>{t('homeIntro')}</Text>
+          <Text style={[styles.padded, styles.intro, isRTL && styles.textRTL]}>
+            {compact ? t('nightGreeting') : t('homeIntro')}
+          </Text>
 
-          {!isPremium && (
+          {!isPremium && !compact && (
             <View style={styles.padded}>
               <Pressable
                 onPress={() => router.push('/premium')}
@@ -87,7 +98,7 @@ export default function HomeScreen() {
                     <Text style={styles.premiumBadgeText}>{t('premiumBadge')}</Text>
                   </View>
                   <Text style={[styles.premiumText, isRTL && styles.textRTL]}>{t('premiumEntry')}</Text>
-                  <Text style={[styles.premiumArrow, { color: accent }]}>{isRTL ? '←' : '→'}</Text>
+                  <Chevron color={accent} isRTL={isRTL} size={18} />
                 </View>
               </Pressable>
             </View>
@@ -141,7 +152,7 @@ export default function HomeScreen() {
                     {isLocked('/descent') ? (
                       <Text style={[styles.heroLock, { color: accent }]}>{t('premiumBadge')}</Text>
                     ) : (
-                      <Text style={[styles.heroArrow, { color: accent }]}>{isRTL ? '←' : '→'}</Text>
+                      <Chevron color={accent} isRTL={isRTL} size={20} strokeWidth={2.4} />
                     )}
                   </View>
                 </View>
@@ -149,10 +160,20 @@ export default function HomeScreen() {
             </Pressable>
           </View>
 
-          {/* Morning check-in — the one question that powers the personal map */}
+          {/* Tip of the night — one practical habit, new each evening */}
           <View style={styles.padded}>
-            <MorningCheckIn />
+            <View style={[styles.tipCard, { borderColor: accent }]}>
+              <Text style={[styles.tipKicker, { color: accent }, isRTL && styles.textRTL]}>{t('tipOfNight')}</Text>
+              <Text style={[styles.tipText, isRTL && styles.textRTL]}>{pick(tip, lang)}</Text>
+            </View>
           </View>
+
+          {/* Morning check-in — the one question that powers the personal map */}
+          {!compact && (
+            <View style={styles.padded}>
+              <MorningCheckIn />
+            </View>
+          )}
 
           {/* Night Rescue — the 3 a.m. mode, the app's signature differentiator */}
           <View style={styles.padded}>
@@ -175,6 +196,23 @@ export default function HomeScreen() {
             </Pressable>
           </View>
 
+          {/* Real sounds stay visible at night — they are what people reach for. */}
+          {compact && (
+            <>
+              <Text style={[styles.padded, styles.section, isRTL && styles.textRTL]}>{t('secListen')}</Text>
+              <TrackRow title="" tracks={sounds} />
+              <Pressable
+                onPress={() => setShowAll(true)}
+                accessibilityRole="button"
+                style={({ pressed }) => [styles.showAll, pressed && styles.accountPressed]}
+              >
+                <Text style={styles.showAllText}>{t('nightMore')}</Text>
+              </Pressable>
+            </>
+          )}
+
+          {!compact && (
+          <>
           {/* Quick tools */}
           <Text style={[styles.padded, styles.section, isRTL && styles.textRTL]}>{t('secTonight')}</Text>
           <View style={styles.padded}>
@@ -281,6 +319,8 @@ export default function HomeScreen() {
           <Text style={[styles.padded, styles.disclaimer, isRTL && styles.textRTL]}>
             {t('medicalDisclaimer')}
           </Text>
+          </>
+          )}
         </ScrollView>
       </SafeAreaView>
     </LinearGradient>
@@ -289,6 +329,19 @@ export default function HomeScreen() {
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
+  tipCard: {
+    borderLeftWidth: 0,
+    borderWidth: 1,
+    borderRadius: 18,
+    paddingVertical: 16,
+    paddingHorizontal: 18,
+    backgroundColor: 'rgba(36,17,9,0.6)',
+    marginBottom: 14,
+  },
+  tipKicker: { fontSize: 11.5, fontFamily: FONT.bold, letterSpacing: 1.2, textTransform: 'uppercase', lineHeight: 18, marginBottom: 6 },
+  tipText: { color: NightPalette.textPrimary, fontSize: 15, lineHeight: 25, fontFamily: FONT.regular },
+  showAll: { alignSelf: 'center', paddingVertical: 12, paddingHorizontal: 22, marginTop: 18, borderRadius: 999, borderWidth: 1, borderColor: 'rgba(194,78,26,0.3)' },
+  showAllText: { color: NightPalette.dimText, fontSize: 14, fontFamily: FONT.medium, lineHeight: 20 },
   scroll: { paddingTop: 12, paddingBottom: 28 },
   padded: { paddingHorizontal: 24 },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },

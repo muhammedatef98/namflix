@@ -7,7 +7,7 @@
  * These events exist to understand paywall and subscription conversion.
  */
 
-export type PurchaseSource = 'lock_screen' | 'paywall' | 'cap_message';
+export type PurchaseSource = 'lock_screen' | 'paywall' | 'cap_message' | 'onboarding';
 
 export type AnalyticsEvents = {
   paywall_opened_from_lock: { item_id: string; source: PurchaseSource };

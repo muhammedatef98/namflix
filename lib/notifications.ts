@@ -139,8 +139,15 @@ export async function applyReminders(
   }
 
   await ensureAndroidChannel();
+  // Clear the daily reminders only — a one-off such as the trial-end reminder
+  // ('trial-ending') must survive a reminder-time change.
   try {
-    await Notifications.cancelAllScheduledNotificationsAsync();
+    const scheduled = await Notifications.getAllScheduledNotificationsAsync();
+    await Promise.all(
+      scheduled
+        .filter((n) => n.identifier !== 'trial-ending')
+        .map((n) => Notifications.cancelScheduledNotificationAsync(n.identifier)),
+    );
   } catch {
     // ignore — nothing to cancel
   }

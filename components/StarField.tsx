@@ -4,6 +4,9 @@ import Animated, {
   useSharedValue,
   useAnimatedStyle,
   withTiming,
+  withRepeat,
+  withSequence,
+  withDelay,
   Easing,
   useReducedMotion,
 } from 'react-native-reanimated';
@@ -135,6 +138,37 @@ function Meteor({ initialDelay }: { initialDelay: number }) {
   );
 }
 
+// A handful of stars that "breathe" — a very slow brighten/dim, out of step
+// with each other, so the sky feels alive without anything catching the eye.
+const TWINKLE_INDEXES = [2, 6, 11, 16, 20, 25, 31, 44];
+const TWINKLE_MS = 4200;
+
+function Twinkle({ x, y, size, base, delay }: { x: number; y: number; size: number; base: number; delay: number }) {
+  const o = useSharedValue(base);
+  useEffect(() => {
+    o.value = withDelay(
+      delay,
+      withRepeat(
+        withSequence(
+          withTiming(Math.min(1, base * 2.2), { duration: TWINKLE_MS, easing: Easing.inOut(Easing.sin) }),
+          withTiming(base * 0.6, { duration: TWINKLE_MS, easing: Easing.inOut(Easing.sin) }),
+        ),
+        -1,
+        true,
+      ),
+    );
+  }, [o, base, delay]);
+  const style = useAnimatedStyle(() => ({ opacity: o.value }));
+  return (
+    <Animated.View
+      style={[
+        { position: 'absolute', left: `${x}%`, top: `${y}%`, width: size, height: size, borderRadius: size, backgroundColor: '#FFF' },
+        style,
+      ]}
+    />
+  );
+}
+
 /**
  * A calm field of faint stars — with a rare, realistic shooting star gliding
  * through. Absolute-fills its parent behind content; never intercepts touches.
@@ -145,7 +179,10 @@ export function StarField({ opacity = 0.5 }: { opacity?: number }) {
   const reduceMotion = useReducedMotion();
   return (
     <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-      {STARS.map(([x, y, s], i) => (
+      {STARS.map(([x, y, s], i) =>
+        !reduceMotion && TWINKLE_INDEXES.includes(i) ? (
+          <Twinkle key={i} x={x} y={y} size={s + 0.5} base={opacity * (0.4 + (i % 3) * 0.3)} delay={(i * 977) % 5000} />
+        ) : (
         <View
           key={i}
           style={{
@@ -159,7 +196,8 @@ export function StarField({ opacity = 0.5 }: { opacity?: number }) {
             opacity: opacity * (0.4 + (i % 3) * 0.3),
           }}
         />
-      ))}
+        ),
+      )}
       {!reduceMotion &&
         Array.from({ length: METEOR_COUNT }).map((_, i) => (
           <Meteor key={i} initialDelay={2000 + i * 4000 + Math.random() * 3000} />

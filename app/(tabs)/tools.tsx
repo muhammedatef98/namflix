@@ -17,6 +17,7 @@ const GROUPS: { headingKey: string; tools: ToolEntry[] }[] = [
       { titleKey: 'toolRescueTitle', subKey: 'toolRescueSub', route: '/rescue', accent: true },
       { titleKey: 'toolProgramTitle', subKey: 'toolProgramSub', route: '/program', accent: true },
       { titleKey: 'toolBoringTitle', subKey: 'toolBoringSub', route: '/boring', accent: true },
+      { titleKey: 'toolStoriesTitle', subKey: 'toolStoriesSub', route: '/stories', accent: true },
       { titleKey: 'toolWindowTitle', subKey: 'toolWindowSub', route: '/window' },
       { titleKey: 'toolInsightsTitle', subKey: 'toolInsightsSub', route: '/insights' },
       { titleKey: 'toolMixerTitle', subKey: 'toolMixerNewSub', route: '/mixer' },

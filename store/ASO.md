@@ -29,14 +29,19 @@ highest-volume category terms after it.
 ## iOS keywords field (≤ 100 chars, comma-separated, no spaces)
 
 ```
-sleep,insomnia,sleep sounds,white noise,rain,calm,relax,bedtime,night,sleep story,anxiety,meditation
+insomnia,sleep sounds,white noise,rain,deep sleep,sleep story,relax,calm,anxiety,breathing,bedtime
 ```
+
+(98 chars. "sleep" alone is dropped: the title already carries it.)
 
 Arabic storefront keywords:
 
 ```
-نوم,أرق,أصوات نوم,استرخاء,هدوء,قلق,تأمل,مطر,ضوضاء بيضاء,قصص نوم,راحة,ليل
+أرق,علاج الأرق,نوم عميق,أصوات نوم,صوت مطر,ضوضاء بيضاء,قصص نوم,استرخاء,هدوء,قلق,تأمل,تنفس,راحة
 ```
+
+(93 chars. Adds the high-intent phrases people actually type — «علاج الأرق»،
+«نوم عميق»، «صوت مطر» — and drops «نوم»، already in the title.)
 
 Rules of thumb: no brand name in the keyword field (the title already covers
 it), no plurals that the title/subtitle already contain, no spaces after
@@ -77,6 +82,14 @@ commas (wasted characters).
 - ⏰ Gentle, on-device bedtime & morning reminders
 - 🔒 No ads, no trackers, no account — private by design
 - 🌘 True dark mode: a warm, zero-blue palette tuned for melatonin
+- 🧭 A personal plan from three quick questions on first launch
+- 📜 Slow, uneventful stories to read in calm language (Arabic & English)
+- 💡 A new evidence-based sleep tip every night
+
+**Lead differentiator — say it first, in every surface:** *the sleep app whose
+screen won't wake you up.* Every colour is warm and low-blue by design; no
+other major sleep app is built this way. Arabic: «تطبيق النوم الذي لا يوقظك
+ضوءُ شاشته».
 
 ---
 
@@ -90,6 +103,10 @@ commas (wasted characters).
 - EN: `Download sounds to play with no connection — perfect for the middle of the night. New gentle bedtime & morning reminders (all on-device), a sleep-insights map with streaks, saveable sound blends, and "resume where you left off." Still zero ads, zero tracking.`
 - AR: `نزّل الأصوات لتشغيلها بلا إنترنت — مثالي لمنتصف الليل. تذكيرات لطيفة للنوم والصباح (كلها على جهازك)، وخريطة لرؤى نومك مع العدّات المتتالية، ومزائج صوت قابلة للحفظ، و«تابع من حيث توقّفت». وما زال بلا إعلانات ولا تتبّع.`
 
+### v1.2 — your personal plan
+- EN: `Three quick questions now build a personal plan on first launch. New: slow stories to read in calm language, a sleep tip every night, a calmer bedtime home screen after 9 p.m., and a clear free-trial timeline with a reminder before it ends.`
+- AR: `ثلاثة أسئلة سريعة تبني لك الآن خطّة شخصية عند أول فتح. وجديدنا: قصص هادئة للقراءة بلغة رصينة، ونصيحة نوم كل ليلة، وشاشة رئيسية أهدأ بعد التاسعة مساءً، وخطّ زمني واضح للتجربة المجانية مع تذكير قبل انتهائها.`
+
 ## Category & audience
 
 - Primary: **Health & Fitness**. Alternate: **Lifestyle**.
@@ -98,12 +115,14 @@ commas (wasted characters).
 ## Screenshot plan (6.7" + 6.5" + 5.5" iPhone, 12.9" iPad optional)
 
 Lead with value, one message per frame, large legible captions in EN & AR:
-1. **Home + a sound playing** — caption: "Fall asleep to real soundscapes."
-2. **Offline download** — the player with the downloaded ✓ — caption: "Download once. Sleep anywhere, no signal needed."
-3. **Sleep mixer** — a saved blend — caption: "Blend rain, fire and fans. Save your mix."
-4. **Insights map** — streak + weekly tiles — caption: "See what actually helps you sleep."
-5. **Reminders** — the Settings reminder card — caption: "Gentle wind-down & morning nudges — on-device."
-6. **Privacy frame** — caption: **"No ads · No tracking · No account."**
+1. **Zero-blue frame (new lead)** — home at night — caption: "The sleep app whose screen won't wake you." / «تطبيق النوم الذي لا يوقظك ضوءُ شاشته».
+2. **Personal plan** — the onboarding plan screen — caption: "Three questions. Your own sleep plan." / «ثلاثة أسئلة… وخطّة نومك الخاصة».
+3. **Home + a sound playing** — caption: "Fall asleep to real soundscapes."
+4. **Offline download** — the player with the downloaded ✓ — caption: "Download once. Sleep anywhere, no signal needed."
+5. **Sleep mixer** — a saved blend — caption: "Blend rain, fire and fans. Save your mix."
+6. **Insights map** — streak + weekly tiles — caption: "See what actually helps you sleep."
+7. **Reminders** — the Settings reminder card — caption: "Gentle wind-down & morning nudges — on-device."
+8. **Privacy frame** — caption: **"No ads · No tracking · No account."**
 
 Keep the warm zero-blue palette in every frame; dark, calm, premium.
 

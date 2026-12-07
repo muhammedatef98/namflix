@@ -8,6 +8,7 @@ import { useLocale } from '@/contexts/LocaleContext';
 import { useTheme } from '@/contexts/ThemeContext';
 import { BackButton } from '@/components/BackButton';
 import { StarField } from '@/components/StarField';
+import { Chevron } from '@/components/Chevron';
 import { NightPalette, FONT } from '@/constants/theme';
 import { useRecordTool } from '@/hooks/useRecordTool';
 
@@ -151,7 +152,7 @@ export default function WindowScreen() {
                 <Text style={styles.timeCaption}>{t('windowBed')}</Text>
                 <Text style={[styles.timeValue, { color: accent }]}>{formatClock(bedMins, ar)}</Text>
               </View>
-              <Text style={styles.timeArrow}>{isRTL ? '←' : '→'}</Text>
+              <Chevron color={NightPalette.dimText} isRTL={isRTL} size={18} />
               <View style={styles.timeBox}>
                 <Text style={styles.timeCaption}>{t('windowWake')}</Text>
                 <Text style={[styles.timeValue, { color: accent }]}>{formatClock(wakeMins, ar)}</Text>

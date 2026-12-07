@@ -15,6 +15,7 @@ import { useLocale } from '@/contexts/LocaleContext';
 import { useFeatureGate } from '@/hooks/useFeatureGate';
 import { LanguageToggle } from '@/components/LanguageToggle';
 import { StarField } from '@/components/StarField';
+import { Chevron } from '@/components/Chevron';
 import { NightPalette, FONT } from '@/constants/theme';
 import {
   CATEGORY_META,
@@ -63,12 +64,13 @@ function MethodCard({ method }: { method: SleepMethod }) {
 
           {route && (
             <Pressable
-              style={[styles.openBtn, isRTL && styles.alignSelfEnd]}
+              style={[styles.openBtn, styles.openBtnRow, isRTL && styles.alignSelfEnd, isRTL && styles.rowReverse]}
               onPress={() => openRoute(route)}
             >
               <Text style={styles.openBtnText}>
-                {isLocked(route) ? t('methodOpenLocked') : t('methodOpen')} {isRTL ? '←' : '→'}
+                {isLocked(route) ? t('methodOpenLocked') : t('methodOpen')}
               </Text>
+              <Chevron color={NightPalette.voidBlack} isRTL={isRTL} size={14} strokeWidth={2.4} />
             </Pressable>
           )}
         </View>
@@ -115,6 +117,8 @@ export default function MethodsScreen() {
 }
 
 const styles = StyleSheet.create({
+  openBtnRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  rowReverse: { flexDirection: 'row-reverse' },
   fill: { flex: 1 },
   content: { paddingHorizontal: 20, paddingTop: 16, paddingBottom: 32 },
   topBar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12 },

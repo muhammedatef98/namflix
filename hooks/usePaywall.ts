@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { Alert } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as Haptics from 'expo-haptics';
@@ -7,6 +7,8 @@ import { usePremium } from '@/contexts/PremiumContext';
 import { type PaidPlan, type FreeTrial, canRedeemInApp, redeemOfferCode } from '@/lib/purchases';
 import { useCountdown } from '@/hooks/useCountdown';
 import { track, type PurchaseSource } from '@/lib/analytics';
+import { scheduleTrialReminder } from '@/lib/trialReminder';
+import { loadProfile, recommendPlan, type PlanItem } from '@/lib/onboarding';
 
 /**
  * All paywall container logic — purchase, claim, redeem, restore, and the
@@ -28,7 +30,7 @@ const TRIAL_UNIT_KEYS = {
 
 export function usePaywall() {
   const router = useRouter();
-  const { t } = useLocale();
+  const { t, lang } = useLocale();
   const {
     plan,
     isPremium,
@@ -42,7 +44,16 @@ export function usePaywall() {
 
   const params = useLocalSearchParams<{ source?: string }>();
   const source: PurchaseSource =
-    params.source === 'lock_screen' || params.source === 'cap_message' ? params.source : 'paywall';
+    params.source === 'lock_screen' || params.source === 'cap_message' || params.source === 'onboarding'
+      ? params.source
+      : 'paywall';
+
+  // The personal plan from the first-run quiz, recapped on the paywall so the
+  // offer reads as "unlock your plan" rather than a generic upsell.
+  const [planItems, setPlanItems] = useState<PlanItem[]>([]);
+  useEffect(() => {
+    void loadProfile().then((p) => setPlanItems(p ? recommendPlan(p) : []));
+  }, []);
 
   const lifetimeMode = config.lifetimeMode;
   const deadline = config.freeUntil ? new Date(config.freeUntil) : null;
@@ -103,13 +114,16 @@ export function usePaywall() {
       const res = await purchase(paid);
       if (res.ok) {
         track('purchase_completed', { plan: paid, source });
+        // Keep the timeline's promise: remind before the trial converts.
+        const trial = purchasablePlans.find((p) => p.plan === paid)?.trial;
+        if (trial) void scheduleTrialReminder(trial, lang);
         router.back();
         return;
       }
       if (res.reason === 'cancelled') return;
       Alert.alert(t('premiumTitle'), t('purchaseFailed'));
     },
-    [purchase, source, router, t],
+    [purchase, purchasablePlans, lang, source, router, t],
   );
 
   const submitCode = useCallback(async () => {
@@ -155,8 +169,13 @@ export function usePaywall() {
     Alert.alert(t('premiumTitle'), t('restoreNone'));
   }, [restore, router, t]);
 
+  // The trial the timeline describes: the first subscription that carries one.
+  const timelineTrial = purchasablePlans.find((p) => p.trial != null)?.trial ?? null;
+
   return {
     router,
+    planItems,
+    timelineTrial,
     plan,
     isPremium,
     source,

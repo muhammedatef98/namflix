@@ -1,119 +1,153 @@
-import { useRef, useState } from 'react';
-import {
-  View,
-  Text,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  useWindowDimensions,
-  type NativeSyntheticEvent,
-  type NativeScrollEvent,
-} from 'react-native';
+import { useState } from 'react';
+import { View, Text, Pressable, StyleSheet, ScrollView } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import * as Haptics from 'expo-haptics';
 import { useLocale } from '@/contexts/LocaleContext';
 import { useTheme } from '@/contexts/ThemeContext';
 import { Logo } from '@/components/Logo';
 import { StarField } from '@/components/StarField';
+import { Chevron } from '@/components/Chevron';
 import { NightPalette, FONT } from '@/constants/theme';
-import type { StringKey } from '@/lib/i18n';
+import { arabicDigits, pick } from '@/lib/i18n';
+import {
+  QUESTIONS,
+  recommendPlan,
+  saveProfile,
+  type SleepProfile,
+} from '@/lib/onboarding';
 
-// Set once the first-run walkthrough has been seen, so it never shows again.
+// Set once the first-run flow has been seen, so it never shows again.
 export const WELCOME_SEEN_KEY = 'namflix.welcomeSeen';
 
-type Panel = { titleKey: StringKey; bodyKey: StringKey; showLogo?: boolean };
-
-const PANELS: Panel[] = [
-  { titleKey: 'welcomeTitle1', bodyKey: 'welcomeBody1', showLogo: true },
-  { titleKey: 'welcomeTitle2', bodyKey: 'welcomeBody2' },
-  { titleKey: 'welcomeTitle3', bodyKey: 'welcomeBody3' },
-];
+// Steps: 0 = intro, 1..3 = questions, 4 = personal plan.
+const PLAN_STEP = QUESTIONS.length + 1;
 
 export default function WelcomeScreen() {
   const router = useRouter();
-  const { t, isRTL } = useLocale();
+  const { t, lang, isRTL } = useLocale();
   const { accent } = useTheme();
-  const { width } = useWindowDimensions();
-  const scroller = useRef<ScrollView>(null);
-  const [page, setPage] = useState(0);
+  const [step, setStep] = useState(0);
+  const [answers, setAnswers] = useState<Partial<SleepProfile>>({});
 
-  const isLast = page === PANELS.length - 1;
+  const num = (n: number) => (lang === 'ar' ? arabicDigits(n) : String(n));
 
-  // Mark the walkthrough as seen, then hand off to the paywall (which is itself
-  // skippable) so a first run flows value → offer → app.
+  // Mark the flow as seen, then hand off to the paywall (itself skippable), so
+  // a first run reads value → personal plan → offer → app.
   const finish = () => {
     AsyncStorage.setItem(WELCOME_SEEN_KEY, '1').catch(() => undefined);
-    router.replace('/premium');
+    router.replace('/premium?source=onboarding');
   };
 
-  const next = () => {
+  const answer = (key: keyof SleepProfile, id: string) => {
     Haptics.selectionAsync().catch(() => undefined);
-    if (isLast) {
-      finish();
-      return;
-    }
-    scroller.current?.scrollTo({ x: (page + 1) * width, animated: true });
+    const next = { ...answers, [key]: id } as Partial<SleepProfile>;
+    setAnswers(next);
+    if (step === QUESTIONS.length) void saveProfile(next as SleepProfile);
+    setStep(step + 1);
   };
 
-  const onScrollEnd = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
-    const i = Math.round(e.nativeEvent.contentOffset.x / width);
-    if (i !== page) setPage(i);
-  };
+  const profileComplete = answers.struggle && answers.latency && answers.goal;
+  const plan = profileComplete ? recommendPlan(answers as SleepProfile) : [];
+  const question = step >= 1 && step <= QUESTIONS.length ? QUESTIONS[step - 1] : null;
 
   return (
     <LinearGradient colors={['#4A1A0A', NightPalette.deepEmber, NightPalette.voidBlack]} style={styles.fill}>
       <StarField />
       <SafeAreaView style={styles.fill}>
-        <View style={[styles.skipRow, isRTL && styles.rowRTL]}>
+        <View style={[styles.topRow, isRTL && styles.rowRTL]}>
+          {step > 0 && step < PLAN_STEP ? (
+            <View style={styles.progress}>
+              {QUESTIONS.map((_, i) => (
+                <View
+                  key={i}
+                  style={[styles.progressBar, { backgroundColor: i < step ? accent : 'rgba(242,201,166,0.18)' }]}
+                />
+              ))}
+            </View>
+          ) : (
+            <View />
+          )}
           <Pressable onPress={finish} hitSlop={10} accessibilityRole="button" accessibilityLabel={t('welcomeSkip')}>
             <Text style={styles.skip}>{t('welcomeSkip')}</Text>
           </Pressable>
         </View>
 
-        <ScrollView
-          ref={scroller}
-          horizontal
-          pagingEnabled
-          showsHorizontalScrollIndicator={false}
-          onMomentumScrollEnd={onScrollEnd}
-          style={styles.fill}
-          // RTL readers expect the walkthrough to advance right-to-left.
-          {...(isRTL ? { inverted: true } : {})}
-        >
-          {PANELS.map((p) => (
-            <View key={p.titleKey} style={[styles.panel, { width }]}>
-              {p.showLogo && <Logo size={72} color={accent} />}
-              <Text style={[styles.title, isRTL && styles.rtl]}>{t(p.titleKey)}</Text>
-              <Text style={[styles.body, isRTL && styles.rtl]}>{t(p.bodyKey)}</Text>
+        {step === 0 && (
+          <Animated.View key="intro" entering={FadeIn.duration(500)} exiting={FadeOut.duration(200)} style={styles.center}>
+            <Logo size={76} color={accent} />
+            <Text style={[styles.title, isRTL && styles.rtl]}>{t('welcomeTitle1')}</Text>
+            <Text style={[styles.body, isRTL && styles.rtl]}>{t('welcomeBody1')}</Text>
+            <Text style={[styles.body, styles.bodySoft, isRTL && styles.rtl]}>{t('welcomeBody3')}</Text>
+          </Animated.View>
+        )}
+
+        {question && (
+          <Animated.View key={question.key} entering={FadeIn.duration(450)} exiting={FadeOut.duration(150)} style={styles.questionWrap}>
+            <Text style={[styles.kicker, { color: accent }, isRTL && styles.rtl]}>
+              {`${t('quizStep')} ${num(step)} ${t('quizOf')} ${num(QUESTIONS.length)}`}
+            </Text>
+            <Text style={[styles.qTitle, isRTL && styles.rtl]}>{pick(question.title, lang)}</Text>
+            <View style={styles.options}>
+              {question.options.map((o) => (
+                <Pressable
+                  key={o.id}
+                  onPress={() => answer(question.key, o.id)}
+                  accessibilityRole="button"
+                  style={({ pressed }) => [
+                    styles.option,
+                    isRTL && styles.rowRTL,
+                    pressed && { borderColor: accent, backgroundColor: 'rgba(194,78,26,0.16)' },
+                  ]}
+                >
+                  <Text style={[styles.optionText, isRTL && styles.rtl]}>{pick(o.label, lang)}</Text>
+                  <Chevron color={NightPalette.dimText} isRTL={isRTL} size={18} />
+                </Pressable>
+              ))}
             </View>
-          ))}
-        </ScrollView>
+            <Text style={[styles.privacy, isRTL && styles.rtl]}>{t('quizPrivacy')}</Text>
+          </Animated.View>
+        )}
 
-        <View style={styles.footer}>
-          <View style={styles.dots}>
-            {PANELS.map((_, i) => (
-              <View
-                key={i}
-                style={[
-                  styles.dot,
-                  { backgroundColor: i === page ? accent : 'rgba(242,201,166,0.25)' },
-                  i === page && styles.dotActive,
-                ]}
-              />
-            ))}
+        {step === PLAN_STEP && (
+          <Animated.View key="plan" entering={FadeIn.duration(600)} style={styles.fill}>
+            <ScrollView contentContainerStyle={styles.planScroll} showsVerticalScrollIndicator={false}>
+              <Text style={[styles.kicker, { color: accent }, isRTL && styles.rtl]}>{t('planKicker')}</Text>
+              <Text style={[styles.qTitle, isRTL && styles.rtl]}>{t('planTitle')}</Text>
+              <Text style={[styles.planSub, isRTL && styles.rtl]}>{t('planSub')}</Text>
+              {plan.map((item, i) => (
+                <View key={item.route} style={[styles.planItem, isRTL && styles.rowRTL]}>
+                  <View style={[styles.planNum, { borderColor: accent }]}>
+                    <Text style={[styles.planNumText, { color: accent }]}>{num(i + 1)}</Text>
+                  </View>
+                  <View style={styles.planText}>
+                    <Text style={[styles.planItemTitle, isRTL && styles.rtl]}>{pick(item.title, lang)}</Text>
+                    <Text style={[styles.planItemWhy, isRTL && styles.rtl]}>{pick(item.why, lang)}</Text>
+                  </View>
+                </View>
+              ))}
+            </ScrollView>
+          </Animated.View>
+        )}
+
+        {(step === 0 || step === PLAN_STEP) && (
+          <View style={styles.footer}>
+            <Pressable
+              onPress={() => {
+                Haptics.selectionAsync().catch(() => undefined);
+                if (step === 0) setStep(1);
+                else finish();
+              }}
+              accessibilityRole="button"
+              style={({ pressed }) => [styles.cta, { backgroundColor: accent }, pressed && styles.pressed]}
+            >
+              <Text style={styles.ctaText}>{step === 0 ? t('welcomeStart') : t('planCta')}</Text>
+            </Pressable>
           </View>
-
-          <Pressable
-            onPress={next}
-            accessibilityRole="button"
-            style={({ pressed }) => [styles.cta, { backgroundColor: accent }, pressed && styles.pressed]}
-          >
-            <Text style={styles.ctaText}>{isLast ? t('welcomeStart') : t('welcomeNext')}</Text>
-          </Pressable>
-        </View>
+        )}
       </SafeAreaView>
     </LinearGradient>
   );
@@ -123,16 +157,59 @@ const styles = StyleSheet.create({
   fill: { flex: 1 },
   rowRTL: { flexDirection: 'row-reverse' },
   rtl: { textAlign: 'right', writingDirection: 'rtl' },
-  skipRow: { flexDirection: 'row', justifyContent: 'flex-end', paddingHorizontal: 24, paddingTop: 8 },
+  topRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingHorizontal: 24,
+    paddingTop: 8,
+    minHeight: 40,
+  },
+  progress: { flexDirection: 'row', gap: 6, flex: 1, maxWidth: 160 },
+  progressBar: { flex: 1, height: 3, borderRadius: 2 },
   skip: { color: NightPalette.dimText, fontSize: 14, fontFamily: FONT.medium, lineHeight: 20, padding: 6 },
-  panel: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 36, gap: 18 },
-  title: { color: '#F2C9A6', fontSize: 28, fontFamily: FONT.bold, lineHeight: 40, textAlign: 'center' },
-  body: { color: NightPalette.textPrimary, fontSize: 16, lineHeight: 26, textAlign: 'center', maxWidth: 340, opacity: 0.9 },
-  footer: { paddingHorizontal: 28, paddingBottom: 12, gap: 22 },
-  dots: { flexDirection: 'row', justifyContent: 'center', gap: 8 },
-  dot: { width: 7, height: 7, borderRadius: 4 },
-  dotActive: { width: 22 },
-  cta: { borderRadius: 999, paddingVertical: 16, alignItems: 'center' },
+  center: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 36, gap: 18 },
+  title: { color: '#F2C9A6', fontSize: 30, fontFamily: FONT.bold, lineHeight: 42, textAlign: 'center' },
+  body: { color: NightPalette.textPrimary, fontSize: 16, lineHeight: 26, textAlign: 'center', maxWidth: 340 },
+  bodySoft: { opacity: 0.7, fontSize: 14, lineHeight: 23 },
+  questionWrap: { flex: 1, paddingHorizontal: 24, paddingTop: 40 },
+  kicker: { fontSize: 12, fontFamily: FONT.bold, letterSpacing: 1.2, textTransform: 'uppercase', lineHeight: 18 },
+  qTitle: { color: '#F2C9A6', fontSize: 26, fontFamily: FONT.bold, lineHeight: 38, marginTop: 10 },
+  options: { marginTop: 28, gap: 12 },
+  option: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 12,
+    borderWidth: 1,
+    borderColor: 'rgba(194,78,26,0.28)',
+    backgroundColor: 'rgba(36,17,9,0.7)',
+    borderRadius: 18,
+    paddingVertical: 18,
+    paddingHorizontal: 20,
+  },
+  optionText: { flex: 1, color: NightPalette.textPrimary, fontSize: 16, fontFamily: FONT.medium, lineHeight: 24 },
+  privacy: { color: NightPalette.dimText, fontSize: 12, lineHeight: 18, marginTop: 20, textAlign: 'center' },
+  planScroll: { paddingHorizontal: 24, paddingTop: 32, paddingBottom: 24 },
+  planSub: { color: NightPalette.textPrimary, opacity: 0.8, fontSize: 15, lineHeight: 24, marginTop: 10, marginBottom: 22 },
+  planItem: {
+    flexDirection: 'row',
+    gap: 16,
+    alignItems: 'flex-start',
+    backgroundColor: 'rgba(36,17,9,0.72)',
+    borderRadius: 20,
+    padding: 18,
+    marginBottom: 12,
+    borderWidth: 1,
+    borderColor: 'rgba(194,78,26,0.2)',
+  },
+  planNum: { width: 34, height: 34, borderRadius: 17, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
+  planNumText: { fontSize: 15, fontFamily: FONT.bold, lineHeight: 20 },
+  planText: { flex: 1, gap: 4 },
+  planItemTitle: { color: '#F2C9A6', fontSize: 17, fontFamily: FONT.bold, lineHeight: 26 },
+  planItemWhy: { color: NightPalette.textPrimary, opacity: 0.8, fontSize: 14, lineHeight: 22 },
+  footer: { paddingHorizontal: 28, paddingBottom: 12 },
+  cta: { borderRadius: 999, paddingVertical: 17, alignItems: 'center' },
   ctaText: { color: NightPalette.voidBlack, fontSize: 16, fontFamily: FONT.bold, lineHeight: 22 },
-  pressed: { opacity: 0.85 },
+  pressed: { opacity: 0.85, transform: [{ scale: 0.985 }] },
 });
