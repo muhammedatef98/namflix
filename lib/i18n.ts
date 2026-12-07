@@ -483,10 +483,6 @@ export const STRINGS = {
   planLifetimeNote: { en: 'Launch offer — limited time', ar: 'عرض الإطلاق — لوقت محدود' },
   planLifetimeCta: { en: 'Unlock free for life', ar: 'افتحه مجانًا مدى الحياة' },
   planPaidCta: { en: 'Choose plan', ar: 'اختر الباقة' },
-  planPaidSoon: {
-    en: 'Paid plans arrive with the App Store release. For now, Lifetime is free — enjoy everything.',
-    ar: 'الباقات المدفوعة ستتوفّر مع إصدار المتجر. حاليًا Lifetime مجاني — استمتع بكل شيء.',
-  },
   premiumActive: { en: 'You’re on Lifetime — everything is unlocked. Rest easy.', ar: 'أنت على باقة مدى الحياة — كل شيء مفتوح. نَم مطمئنًّا.' },
   premiumEntry: { en: 'Unlock every method and sound', ar: 'افتح كل الأساليب والأصوات' },
   premiumBadge: { en: 'PREMIUM', ar: 'بريميوم' },
