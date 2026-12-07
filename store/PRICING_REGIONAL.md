@@ -1,62 +1,68 @@
-# Regional pricing — approved 10 Oct 2026 (not yet entered)
+# Regional pricing — LIVE in App Store Connect (verified 7 Dec 2026)
 
-Approved by the owner. **Nothing below has been saved in either console yet.**
-Enter in App Store Connect and Play Console, then tick each row and re-read the
-table after saving (Play bulk edits have silently skipped Tunisia and Libya before).
+These are the **actual prices currently live** on App Store Connect, read row by
+row from each product's pricing table. They supersede the 10 Oct 2026 plan that
+used to live in this file (that plan proposed monthly $7.99 / lifetime $49.99 and
+was never saved — the owner set much cheaper prices instead).
 
-## Global prices
+- **Source of truth is App Store Connect**, not this file, not the local
+  `ios/Namflix.storekit` test config, and not RevenueCat. This file only records
+  what is live so the team doesn't have to re-read every storefront.
+- Every subscription (monthly + yearly) carries a **"Free for the first week"** trial.
+- Lifetime (`namflix.premium.lifetime`) is a **non-consumable**, one-time purchase.
+- 16 Arab storefronts are manually adjusted; all other storefronts follow Apple's
+  automatic tiers off the USD base.
 
-| Product | Global (USD) | Change |
-|---|---|---|
-| `namflix.premium.monthly` | **$7.99** | unchanged |
-| `namflix.premium.yearly` | **$39.99** | unchanged |
-| `namflix.premium.lifetime` | **$49.99** | **cut from $99.99** — product already exists on both stores |
+## Global base (USD)
 
-Rule: Gulf ≈ **50 %** of global, other Arab countries ≈ **25 %**, nearest local
-price point the console allows. Where a cell shows two values it is
-**App Store / Play** (Apple bills those storefronts in USD, Play in local currency).
+| Product | Base price |
+|---|---|
+| `namflix.premium.monthly` | **$3.99** |
+| `namflix.premium.yearly` | **$19.99** |
+| `namflix.premium.lifetime` | **$39.99** |
 
-The new regional rows **replace** every existing override on these countries,
-including Lifetime's old ones (Play: SAR 429.99, AED 384.99, QAR 365, EGP 1,499.99,
-tier B ≈ $49.99, Yemen $37.99; iOS Egypt E£1,299.99) and monthly's old SA / AE / EG
-prices (SAR 34.99, AED 29.99, E£99.99).
-
-## Gulf (~50 %)
-
-| Country | Monthly | Yearly | Lifetime |
-|---|---|---|---|
-| 🇸🇦 SA | 14.99 SAR | 74.99 SAR | 94.99 SAR |
-| 🇦🇪 AE | 14.99 AED | 72.99 AED | 91.99 AED |
-| 🇶🇦 QA | 14.99 QAR | 72.99 QAR | 90.99 QAR |
-| 🇰🇼 KW | $3.99 / 1.250 KWD | $19.99 / 6.150 KWD | $24.99 / 7.650 KWD |
-| 🇧🇭 BH | $3.99 / 1.500 BHD | $19.99 / 7.500 BHD | $24.99 / 9.400 BHD |
-| 🇴🇲 OM | $3.99 / 1.550 OMR | $19.99 / 7.700 OMR | $24.99 / 9.600 OMR |
-
-## Other Arab countries (~25 %)
+## Gulf storefronts
 
 | Country | Monthly | Yearly | Lifetime |
 |---|---|---|---|
-| 🇪🇬 EG | 96.99 EGP | 484.99 EGP | 604.99 EGP |
-| 🇲🇦 MA | $1.99 / 17.99 MAD | $9.99 / 90.99 MAD | $12.49 / 113.99 MAD |
-| 🇩🇿 DZ | $1.99 / 260 DZD | $9.99 / 1,300 DZD | $12.49 / 1,600 DZD |
-| 🇹🇳 TN | $1.99 / 5.900 TND | $9.99 / 29.500 TND | $12.49 / 36.900 TND |
-| 🇯🇴 JO | $1.99 / 1.390 JOD | $9.99 / 7.090 JOD | $12.49 / 8.890 JOD |
-| 🇮🇶 IQ | $1.99 / 2,500 IQD | $9.99 / 13,000 IQD | $12.49 / 16,250 IQD |
-| 🇱🇧 LB | $1.99 | $9.99 | $12.49 |
-| 🇱🇾 LY | $1.99 | $9.99 | $12.49 |
-| 🇾🇪 YE | $1.99 | $9.99 | $12.49 |
-| 🇵🇸 PS | $1.99 (Play only, if offered) | $9.99 | $12.49 |
-| 🇲🇷 MR | $1.99 (App Store only — not a Play billing region) | $9.99 | $12.49 |
-| 🇸🇩 SD, 🇸🇾 SY | not sold (sanctions) | — | — |
+| 🇸🇦 Saudi Arabia (SAR) | SAR 7.49 | SAR 37.99 | SAR 74.99 |
+| 🇦🇪 UAE (AED) | AED 7.49 | AED 36.99 | AED 72.99 |
+| 🇶🇦 Qatar (QAR) | QAR 7.49 | QAR 36.99 | QAR 72.99 |
+| 🇧🇭 Bahrain (USD) | $1.99 | $9.99 | $19.99 |
+| 🇰🇼 Kuwait (USD) | $1.99 | $9.99 | $19.99 |
+| 🇴🇲 Oman (USD) | $1.99 | $9.99 | $19.99 |
 
-Currencies pegged to the dollar (Gulf, JOD) are exact. EGP, MAD, DZD, TND and IQD were
-converted at approximate rates (≈48.5, 9.1, 130, 2.95, 1,310 per USD): pick the nearest
-value the console offers and check it against the console's own conversion.
+## Other Arab storefronts
 
-## Also pending with these prices
+| Country | Monthly | Yearly | Lifetime |
+|---|---|---|---|
+| 🇪🇬 Egypt (EGP) | E£48.99 | E£244.99 | E£479.99 |
+| 🇩🇿 Algeria (USD) | $0.99 | $4.99 | $9.99 |
+| 🇮🇶 Iraq (USD) | $0.99 | $4.99 | $9.99 |
+| 🇯🇴 Jordan (USD) | $0.99 | $4.99 | $9.99 |
+| 🇱🇧 Lebanon (USD) | $0.99 | $4.99 | $9.99 |
+| 🇱🇾 Libya (USD) | $0.99 | $4.99 | $9.99 |
+| 🇲🇷 Mauritania (USD) | $0.99 | $4.99 | $9.99 |
+| 🇲🇦 Morocco (USD) | $0.99 | $4.99 | $9.99 |
+| 🇹🇳 Tunisia (USD) | $0.99 | $4.99 | $9.99 |
+| 🇾🇪 Yemen (USD) | $0.99 | $4.99 | $9.99 |
 
-- RevenueCat: attach the **Play** `namflix.premium.lifetime` to entitlement `premium`
-  and to the `$rc_lifetime` package of the `default` offering. Keep it
-  **non-consumable** (Play: "Allow users to purchase more than one" stays OFF).
-- Update the "Pricing" tables in `HANDOFF.md` and `store/android/PLAY_CONSOLE_SETUP.md`
-  once the prices are saved.
+**Pattern:** Gulf USD storefronts (BH/KW/OM) ≈ half the base; the local-currency
+Gulf storefronts (SA/AE/QA) sit at the console's nearest point to that. Other Arab
+storefronts are the floor — $0.99 / $4.99 / $9.99 — except Egypt, billed in EGP.
+
+## Local test config
+
+`ios/Namflix.storekit` (gitignored, simulator only) uses a single display price
+per product with **no** regional pricing — it cannot model the per-country prices
+above. Its display prices are kept roughly in line with the USD base:
+
+| Product | storekit displayPrice |
+|---|---|
+| monthly | 3.99 |
+| yearly | 19.99 |
+| lifetime | 39.99 |
+
+The free-week trial is not yet modeled in the storekit file (`introductoryOffer`
+is null); the live store has it. Add an introductory offer there only if you need
+to exercise the trial path in the simulator.
