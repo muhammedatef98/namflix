@@ -617,6 +617,85 @@ export const STRINGS = {
     en: 'Could not open the link. Try again from your browser: ko-fi.com/muhammedatef98',
     ar: 'تعذّر فتح الرابط. جرّب من متصفّحك: ko-fi.com/muhammedatef98',
   },
+
+  // settings hub
+  settingsTitle: { en: 'Settings', ar: 'الإعدادات' },
+  settingsSub: { en: 'Reminders, downloads and the basics.', ar: 'التذكيرات والتنزيلات والأساسيات.' },
+  settingsLink: { en: 'Settings', ar: 'الإعدادات' },
+
+  // reminders
+  remindersTitle: { en: 'Sleep reminders', ar: 'تذكيرات النوم' },
+  remindersSub: {
+    en: 'Gentle, on-device nudges. No account, nothing leaves your phone.',
+    ar: 'تنبيهات لطيفة على جهازك. بلا حساب، ولا شيء يغادر هاتفك.',
+  },
+  reminderBedtime: { en: 'Wind-down reminder', ar: 'تذكير التهدئة' },
+  reminderBedtimeSub: { en: 'A nudge to start easing toward sleep.', ar: 'تنبيه لتبدأ الاسترخاء نحو النوم.' },
+  reminderMorning: { en: 'Morning check-in', ar: 'تسجيل الصباح' },
+  reminderMorningSub: { en: 'A nudge to log how you slept.', ar: 'تنبيه لتسجّل كيف كان نومك.' },
+  reminderTime: { en: 'Time', ar: 'الوقت' },
+  reminderDenied: {
+    en: 'Notifications are off for Namflix. Enable them in your phone settings to use reminders.',
+    ar: 'الإشعارات معطّلة لنامفلكس. فعّلها من إعدادات هاتفك لاستخدام التذكيرات.',
+  },
+
+  // downloads / offline
+  download: { en: 'Download', ar: 'تنزيل' },
+  downloading: { en: 'Downloading…', ar: 'جارٍ التنزيل…' },
+  downloaded: { en: 'Downloaded', ar: 'مُنزَّل' },
+  downloadRemove: { en: 'Remove download', ar: 'إزالة التنزيل' },
+  downloadFailed: { en: 'Download failed. Check your connection.', ar: 'تعذّر التنزيل. تحقّق من اتصالك.' },
+  downloadHint: {
+    en: 'Download sounds to play them with no connection — ideal for the middle of the night.',
+    ar: 'نزّل الأصوات لتشغيلها بلا اتصال — مثالي لمنتصف الليل.',
+  },
+  downloadsSection: { en: 'Offline sounds', ar: 'أصوات بلا إنترنت' },
+  downloadsEmpty: { en: 'No downloads yet.', ar: 'لا تنزيلات بعد.' },
+  downloadsClear: { en: 'Clear all downloads', ar: 'مسح كل التنزيلات' },
+  offlineBadge: { en: 'Offline', ar: 'بلا نت' },
+
+  // resume
+  resumeTitle: { en: 'Pick up where you left off', ar: 'تابع من حيث توقّفت' },
+  resumeTrack: { en: 'Resume', ar: 'استئناف' },
+  resumeMix: { en: 'Resume your blend', ar: 'استئناف مزيجك' },
+
+  // insights summary
+  insightsStreak: { en: 'night streak', ar: 'ليلة متتالية' },
+  insightsStreakOne: { en: 'night', ar: 'ليلة' },
+  insightsWeekly: { en: 'this week', ar: 'هذا الأسبوع' },
+  insightsNoData: { en: 'Use a tool tonight to start your map.', ar: 'استخدم أداة الليلة لتبدأ خريطتك.' },
+  trendUp: { en: 'Improving', ar: 'في تحسّن' },
+  trendDown: { en: 'Slipping', ar: 'يتراجع' },
+  trendFlat: { en: 'Steady', ar: 'ثابت' },
+
+  // mixer presets
+  presetSave: { en: 'Save this blend', ar: 'احفظ هذا المزيج' },
+  presetName: { en: 'Name your blend', ar: 'سمِّ مزيجك' },
+  presetSaved: { en: 'Saved blends', ar: 'المزائج المحفوظة' },
+  presetEmpty: { en: 'Save a blend to recall it in one tap.', ar: 'احفظ مزيجًا لتستدعيه بلمسة.' },
+  presetRemove: { en: 'Remove', ar: 'إزالة' },
+  save: { en: 'Save', ar: 'حفظ' },
+  cancel: { en: 'Cancel', ar: 'إلغاء' },
+
+  // diagnostics
+  diagnosticsTitle: { en: 'Diagnostics', ar: 'التشخيص' },
+  diagnosticsSub: {
+    en: 'Recent errors, stored only on this device. Share with support if asked.',
+    ar: 'أخطاء حديثة، محفوظة على هذا الجهاز فقط. شاركها مع الدعم إن طُلب منك.',
+  },
+  diagnosticsEmpty: { en: 'No errors recorded. All good.', ar: 'لا أخطاء مسجّلة. كل شيء على ما يُرام.' },
+  diagnosticsClear: { en: 'Clear log', ar: 'مسح السجل' },
+  diagnosticsCopy: { en: 'Copy', ar: 'نسخ' },
+  copied: { en: 'Copied', ar: 'تم النسخ' },
+
+  // rating prompt
+  rateTitle: { en: 'Enjoying Namflix?', ar: 'هل يعجبك نامفلكس؟' },
+  rateBody: {
+    en: 'A quick rating helps other people who cannot sleep find it.',
+    ar: 'تقييم سريع يساعد غيرك ممن يعانون الأرق على العثور عليه.',
+  },
+  rateNow: { en: 'Rate Namflix', ar: 'قيّم نامفلكس' },
+  rateLater: { en: 'Maybe later', ar: 'ربما لاحقًا' },
 } as const;
 
 export type StringKey = keyof typeof STRINGS;

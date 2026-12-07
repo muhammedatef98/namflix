@@ -1,6 +1,7 @@
 import { View, StyleSheet } from 'react-native';
 import { Tabs } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import * as Haptics from 'expo-haptics';
 import Svg, { Path, Circle } from 'react-native-svg';
 import { useLocale } from '@/contexts/LocaleContext';
 import { useTheme } from '@/contexts/ThemeContext';
@@ -80,6 +81,7 @@ export default function TabsLayout() {
             key={s.name}
             name={s.name}
             options={{ title: s.title, tabBarIcon: ({ color }) => <TabIcon name={s.icon} color={color} /> }}
+            listeners={{ tabPress: () => { Haptics.selectionAsync().catch(() => undefined); } }}
           />
         ))}
       </Tabs>

@@ -1,26 +1,13 @@
-import { useState } from 'react';
-import { View, Text, Pressable, ScrollView, StyleSheet, Alert, Linking, ActivityIndicator, TextInput } from 'react-native';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { View, Text, Pressable, ScrollView, StyleSheet, Linking, ActivityIndicator, TextInput } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import * as Haptics from 'expo-haptics';
 import { useLocale } from '@/contexts/LocaleContext';
 import { useTheme } from '@/contexts/ThemeContext';
-import { usePremium } from '@/contexts/PremiumContext';
-import { type PaidPlan, type FreeTrial, canRedeemInApp, redeemOfferCode } from '@/lib/purchases';
-import { useCountdown } from '@/hooks/useCountdown';
-import { track, type PurchaseSource } from '@/lib/analytics';
+import { usePaywall } from '@/hooks/usePaywall';
 import { BackButton } from '@/components/BackButton';
 import { StarField } from '@/components/StarField';
 import { Logo } from '@/components/Logo';
 import { NightPalette, FONT } from '@/constants/theme';
-
-// How long the "claiming" state lingers so the free unlock reads as a real
-// purchase rather than an instant, unremarkable toggle.
-const CLAIM_PROCESSING_MS = 900;
-const CLAIM_DONE_MS = 850;
-
-type ClaimState = 'idle' | 'processing' | 'done';
 
 /** The value list shown above the plans — same for every tier. */
 const FEATURE_KEYS = ['premiumFeat1', 'premiumFeat2', 'premiumFeat3', 'premiumFeat4'] as const;
@@ -28,14 +15,6 @@ const FEATURE_KEYS = ['premiumFeat1', 'premiumFeat2', 'premiumFeat3', 'premiumFe
 // Apple's standard EULA — satisfies the Terms-of-Use link that auto-renewable
 // subscriptions must show (Guideline 3.1.2).
 const EULA_URL = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
-
-/** i18n keys for a trial period unit, singular and plural. */
-const TRIAL_UNIT_KEYS = {
-  day: ['trialUnitDay1', 'trialUnitDay'],
-  week: ['trialUnitWeek1', 'trialUnitWeek'],
-  month: ['trialUnitMonth1', 'trialUnitMonth'],
-  year: ['trialUnitYear1', 'trialUnitYear'],
-} as const;
 
 /** One two-digit segment of the countdown (days / hours / minutes / seconds). */
 function CdSeg({ value, label }: { value: number; label: string }) {
@@ -48,151 +27,38 @@ function CdSeg({ value, label }: { value: number; label: string }) {
 }
 
 export default function PremiumScreen() {
-  const router = useRouter();
   const { t, isRTL } = useLocale();
   const { accent } = useTheme();
+  // All purchase / claim / redeem / restore logic and store-derived plan data
+  // live in the usePaywall hook; this screen is purely presentational.
   const {
+    router,
     plan,
     isPremium,
-    config,
-    purchasablePlans,
-    unlockLifetimeFree,
-    redeemLifetimeCode,
-    purchase,
-    restore,
-  } = usePremium();
-  // Where the paywall was opened from — lets purchases be attributed to the
-  // lock sheet / daily-cap message vs. the regular paywall.
-  const params = useLocalSearchParams<{ source?: string }>();
-  const source: PurchaseSource =
-    params.source === 'lock_screen' || params.source === 'cap_message' ? params.source : 'paywall';
-
-  const lifetimeMode = config.lifetimeMode;
-  const deadline = config.freeUntil ? new Date(config.freeUntil) : null;
-  const countdown = useCountdown(deadline);
-  // The free Lifetime offer is claimable only while its window is open. Once
-  // the deadline passes the card drops away and the paid plans carry the
-  // paywall — the offer "flips to paid". A null deadline means no expiry.
-  const offerActive = lifetimeMode === 'free' && (deadline === null || !countdown.expired);
-  const showCountdown = offerActive && deadline !== null;
-
-  const [claim, setClaim] = useState<ClaimState>('idle');
-  const [codeOpen, setCodeOpen] = useState(false);
-  const [code, setCode] = useState('');
-  const [codeBusy, setCodeBusy] = useState(false);
-
-  // Paid cards are driven entirely by what the store actually offers, so a
-  // price is never shown without a working purchase behind it. The paid
-  // Lifetime is additionally gated on `lifetime_mode` so it can be switched on
-  // from the dashboard the day the free offer closes — no build, no review.
-  const paidPlans = purchasablePlans.filter(
-    (p) => p.plan !== 'lifetime' || lifetimeMode === 'paid',
-  );
-  const hasPaid = paidPlans.length > 0;
-  // Lifetime is a one-off: no "/mo" or "/yr" suffix belongs next to its price.
-  const perLabel = (p: PaidPlan) =>
-    p === 'lifetime' ? '' : p === 'yearly' ? t('perYear') : t('perMonth');
-  const nameLabel = (p: PaidPlan) =>
-    p === 'lifetime' ? t('planLifetime') : p === 'yearly' ? t('planYearly') : t('planMonthly');
-  const hasTrial = purchasablePlans.some((p) => p.trial != null);
-
-  // The saving is DERIVED from two real StoreKit prices, never written by hand,
-  // so it stays true the moment prices change in App Store Connect — no build,
-  // no OTA, and no way to advertise a discount the store would not honour
-  // (Guideline 2.3.1). Null whenever the maths can't be trusted (a missing
-  // plan, or a yearly price that isn't actually cheaper), and the badge is
-  // simply not rendered.
-  const monthlyPrice = purchasablePlans.find((p) => p.plan === 'monthly')?.price;
-  const yearlyPrice = purchasablePlans.find((p) => p.plan === 'yearly')?.price;
-  const yearlySavingsPct =
-    monthlyPrice != null && yearlyPrice != null && monthlyPrice > 0 && yearlyPrice < monthlyPrice * 12
-      ? Math.round((1 - yearlyPrice / (monthlyPrice * 12)) * 100)
-      : null;
-  const showYearlySaving = yearlySavingsPct !== null && yearlySavingsPct > 0;
-
-  // "7 days free, then $39.99/yr" — built from what the store reported, so the
-  // trial length and the price after it are always the real ones.
-  const trialLabel = (trial: FreeTrial, priceString: string, paid: PaidPlan) => {
-    const [one, many] = TRIAL_UNIT_KEYS[trial.unit];
-    const unit = t(trial.count === 1 ? one : many);
-    return `${trial.count} ${unit} ${t('trialThen')} ${priceString}${perLabel(paid)}`;
-  };
-
-  // Grant the free Lifetime, but dressed as a purchase: a short processing
-  // beat, a success haptic, then a confirmed state before the paywall closes.
-  const claimFree = async () => {
-    if (claim !== 'idle') return;
-    setClaim('processing');
-    Haptics.selectionAsync().catch(() => undefined);
-    await new Promise((resolve) => setTimeout(resolve, CLAIM_PROCESSING_MS));
-    await unlockLifetimeFree();
-    track('purchase_completed', { plan: 'lifetime-free', source });
-    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
-    setClaim('done');
-    setTimeout(() => router.back(), CLAIM_DONE_MS);
-  };
-
-  const claimLabel = claim === 'processing' ? t('claiming') : claim === 'done' ? t('claimed') : t('claimFree');
-
-  const choosePaid = async (paid: PaidPlan) => {
-    const res = await purchase(paid);
-    if (res.ok) {
-      track('purchase_completed', { plan: paid, source });
-      router.back();
-      return;
-    }
-    if (res.reason === 'cancelled') return; // user backed out — stay quiet
-    Alert.alert(t('premiumTitle'), t('purchaseFailed'));
-  };
-
-  // A Namflix lifetime code, checked against the digests in `lib/redeemCodes`
-  // with no network call — the app has no accounts and no server-side user
-  // data, and validating a code remotely would quietly break that promise.
-  const submitCode = async () => {
-    const entered = code.trim();
-    if (codeBusy || entered.length === 0) return;
-    setCodeBusy(true);
-    const ok = await redeemLifetimeCode(entered);
-    setCodeBusy(false);
-    if (!ok) {
-      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error).catch(() => undefined);
-      Alert.alert(t('redeemCode'), t('redeemInvalid'));
-      return;
-    }
-    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
-    setCode('');
-    setCodeOpen(false);
-    Alert.alert(t('redeemCode'), t('redeemLifetimeDone'));
-    router.back();
-  };
-
-  // Offer codes are Apple's own: we never see the code, and it is revoked from
-  // App Store Connect rather than by shipping a build. Android has no in-app
-  // sheet, so there we point at where Play does it.
-  const onRedeem = async () => {
-    if (!canRedeemInApp()) {
-      Alert.alert(t('redeemCode'), t('redeemAndroid'));
-      return;
-    }
-    const res = await redeemOfferCode();
-    if (res.ok) {
-      Alert.alert(t('redeemCode'), t('redeemDone'));
-      await restore(); // pull the new entitlement into app state
-      router.back();
-      return;
-    }
-    if (res.reason === 'unavailable') return;
-    Alert.alert(t('redeemCode'), t('redeemNone'));
-  };
-
-  const onRestore = async () => {
-    const res = await restore();
-    if (res.ok) {
-      router.back();
-      return;
-    }
-    Alert.alert(t('premiumTitle'), t('restoreNone'));
-  };
+    source,
+    offerActive,
+    showCountdown,
+    countdown,
+    claim,
+    claimLabel,
+    claimFree,
+    paidPlans,
+    hasTrial,
+    perLabel,
+    nameLabel,
+    yearlySavingsPct,
+    showYearlySaving,
+    trialLabel,
+    choosePaid,
+    codeOpen,
+    setCodeOpen,
+    code,
+    setCode,
+    codeBusy,
+    submitCode,
+    onRedeem,
+    onRestore,
+  } = usePaywall();
 
   return (
     <LinearGradient colors={['#4A1A0A', NightPalette.deepEmber, NightPalette.voidBlack]} style={styles.fill}>

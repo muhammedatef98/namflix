@@ -10,7 +10,9 @@ import {
 } from 'react';
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
 import { trackById, type SoundTrack } from '@/lib/mediaLibrary';
+import { playableUri } from '@/lib/offlineAudio';
 import { recordToolUse } from '@/lib/nightTracking';
+import { rememberLastTrack } from '@/lib/lastSession';
 
 /**
  * App-wide playback. The player lives here — NOT in the player screen — so a
@@ -138,7 +140,8 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
     releasePlayer();
     setError(false);
     try {
-      const player = createAudioPlayer({ uri: next.audioUrl });
+      // Prefer a downloaded local file (reliable at night), else the stream.
+      const player = createAudioPlayer({ uri: playableUri(next) });
       player.loop = true;
       player.volume = 0; // fade in below
       subRef.current = player.addListener('playbackStatusUpdate', (status) => {
@@ -152,6 +155,7 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
       setTrack(next);
       setPlaying(true);
       void recordToolUse('sound');
+      void rememberLastTrack(next.id);
 
       let step = 0;
       fadeRef.current = setInterval(() => {

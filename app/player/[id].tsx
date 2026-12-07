@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { View, Text, Pressable, StyleSheet } from 'react-native';
+import { View, Text, Pressable, StyleSheet, ActivityIndicator } from 'react-native';
 import Slider from '@react-native-community/slider';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -23,6 +23,25 @@ import { NightPalette, FONT } from '@/constants/theme';
 import { SoundArt } from '@/components/SoundArt';
 import { trackById } from '@/lib/mediaLibrary';
 import { SLEEP_TIPS } from '@/lib/sleepTips';
+import { localUriFor, downloadTrack, removeDownload } from '@/lib/offlineAudio';
+
+type DownloadState = 'idle' | 'busy' | 'done';
+
+/** Download / downloaded control for the active track. */
+function DownloadIcon({ state, color }: { state: DownloadState; color: string }) {
+  if (state === 'done') {
+    return (
+      <Svg width={20} height={20} viewBox="0 0 24 24">
+        <Path d="M5 12.5 L10 17.5 L19 7" stroke={color} strokeWidth={2.2} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      </Svg>
+    );
+  }
+  return (
+    <Svg width={20} height={20} viewBox="0 0 24 24">
+      <Path d="M12 3 V15 M7 10.5 L12 15.5 L17 10.5 M5 19.5 H19" stroke={color} strokeWidth={1.8} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    </Svg>
+  );
+}
 
 function PlayPauseIcon({ playing }: { playing: boolean }) {
   return (
@@ -75,6 +94,7 @@ export default function PlayerScreen() {
   const screenTrack = trackById(id);
 
   const [tipIndex, setTipIndex] = useState(() => Math.floor(Math.random() * SLEEP_TIPS.length));
+  const [downloadState, setDownloadState] = useState<DownloadState>('idle');
   const tipRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const [blackout, setBlackout] = useState(false);
   const blackoutOpacity = useSharedValue(0);
@@ -96,6 +116,26 @@ export default function PlayerScreen() {
 
   const isThisTrack = playback.track?.id === screenTrack?.id;
   const playing = isThisTrack && playback.playing;
+
+  // Reflect on-disk download state for this track.
+  useEffect(() => {
+    if (!screenTrack) return;
+    setDownloadState(localUriFor(screenTrack.id) ? 'done' : 'idle');
+  }, [screenTrack?.id]);
+
+  const onDownloadPress = async () => {
+    if (!screenTrack || downloadState === 'busy') return;
+    Haptics.selectionAsync().catch(() => undefined);
+    if (downloadState === 'done') {
+      await removeDownload(screenTrack.id);
+      setDownloadState('idle');
+      return;
+    }
+    setDownloadState('busy');
+    const ok = await downloadTrack(screenTrack);
+    setDownloadState(ok ? 'done' : 'idle');
+    if (ok) Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
+  };
 
   // Keep the screen awake only while this sound actually plays and we're here.
   useEffect(() => {
@@ -155,16 +195,41 @@ export default function PlayerScreen() {
         <SafeAreaView style={styles.fill}>
           <View style={[styles.topRow, isRTL && styles.rowRTL]}>
             <BackButton />
-            <Pressable
-              onPress={() => toggleFavorite(screenTrack.id)}
-              hitSlop={10}
-              accessibilityRole="button"
-              accessibilityState={{ selected: isFavorite(screenTrack.id) }}
-              accessibilityLabel={isFavorite(screenTrack.id) ? t('removeFavorite') : t('addFavorite')}
-              style={({ pressed }) => [styles.heartBtn, pressed && styles.heartPressed]}
-            >
-              <HeartIcon filled={isFavorite(screenTrack.id)} />
-            </Pressable>
+            <View style={[styles.topActions, isRTL && styles.rowRTL]}>
+              <Pressable
+                onPress={onDownloadPress}
+                hitSlop={10}
+                accessibilityRole="button"
+                accessibilityState={{ busy: downloadState === 'busy', selected: downloadState === 'done' }}
+                accessibilityLabel={
+                  downloadState === 'done'
+                    ? t('downloadRemove')
+                    : downloadState === 'busy'
+                      ? t('downloading')
+                      : t('download')
+                }
+                style={({ pressed }) => [styles.heartBtn, pressed && styles.heartPressed]}
+              >
+                {downloadState === 'busy' ? (
+                  <ActivityIndicator size="small" color={accent} />
+                ) : (
+                  <DownloadIcon state={downloadState} color={downloadState === 'done' ? accent : 'rgba(242,201,166,0.75)'} />
+                )}
+              </Pressable>
+              <Pressable
+                onPress={() => {
+                  Haptics.selectionAsync().catch(() => undefined);
+                  toggleFavorite(screenTrack.id);
+                }}
+                hitSlop={10}
+                accessibilityRole="button"
+                accessibilityState={{ selected: isFavorite(screenTrack.id) }}
+                accessibilityLabel={isFavorite(screenTrack.id) ? t('removeFavorite') : t('addFavorite')}
+                style={({ pressed }) => [styles.heartBtn, pressed && styles.heartPressed]}
+              >
+                <HeartIcon filled={isFavorite(screenTrack.id)} />
+              </Pressable>
+            </View>
           </View>
 
           <View style={styles.body}>
@@ -234,7 +299,12 @@ export default function PlayerScreen() {
               {TIMER_OPTIONS.map((min) => (
                 <Pressable
                   key={min}
-                  onPress={() => playback.setTimer(min)}
+                  onPress={() => {
+                    Haptics.selectionAsync().catch(() => undefined);
+                    playback.setTimer(min);
+                  }}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: playback.timerMin === min }}
                   style={[styles.chip, playback.timerMin === min && styles.chipOn]}
                 >
                   <Text style={[styles.chipText, playback.timerMin === min && styles.chipTextOn]}>
@@ -267,6 +337,7 @@ const styles = StyleSheet.create({
   missingFill: { flex: 1, backgroundColor: NightPalette.voidBlack, alignItems: 'center', justifyContent: 'center' },
   missing: { color: NightPalette.dimText, fontSize: 40 },
   topRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  topActions: { flexDirection: 'row', alignItems: 'center', gap: 10, marginHorizontal: 14 },
   rowRTL: { flexDirection: 'row-reverse' },
   heartBtn: {
     width: 40,
@@ -277,7 +348,6 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(36,17,9,0.6)',
     borderWidth: 1,
     borderColor: 'rgba(140,42,18,0.4)',
-    marginHorizontal: 20,
     marginTop: 6,
   },
   heartPressed: { opacity: 0.7 },

@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { View, Text, Pressable, ScrollView, StyleSheet, Alert, Linking } from 'react-native';
 import Slider from '@react-native-community/slider';
 import Svg, { Path } from 'react-native-svg';
@@ -15,7 +16,9 @@ import { SoundscapeCard } from '@/components/SoundscapeCard';
 import { MorningCheckIn } from '@/components/MorningCheckIn';
 import { LanguageToggle } from '@/components/LanguageToggle';
 import { TrackRow } from '@/components/TrackRow';
-import { tracksForLang } from '@/lib/mediaLibrary';
+import { tracksForLang, trackById } from '@/lib/mediaLibrary';
+import { getLastTrack } from '@/lib/lastSession';
+import { usePlayback } from '@/contexts/PlaybackContext';
 import { SUPPORT_EMAIL } from '@/lib/support';
 
 const HERO_STARS = [
@@ -27,7 +30,16 @@ export default function HomeScreen() {
   const { isPremium, plan } = usePremium();
   const { open, isLocked } = useFeatureGate();
   const { lang, t, tc, isRTL } = useLocale();
+  const playback = usePlayback();
   const router = useRouter();
+
+  // "Resume" — the last sound played, when nothing is playing right now.
+  const [lastTrackId, setLastTrackId] = useState<string | null>(null);
+  useEffect(() => {
+    void getLastTrack().then(setLastTrackId);
+  }, []);
+  const resumeTrack =
+    !playback.track && lastTrackId ? trackById(lastTrackId) : null;
   // Everyone except a paying subscriber (paid plans set the store entitlement,
   // never a local `plan`) — i.e. free users and free-Lifetime holders.
   const showSupport = !isPremium || plan === 'lifetime-free';
@@ -76,6 +88,28 @@ export default function HomeScreen() {
                   </View>
                   <Text style={[styles.premiumText, isRTL && styles.textRTL]}>{t('premiumEntry')}</Text>
                   <Text style={[styles.premiumArrow, { color: accent }]}>{isRTL ? '←' : '→'}</Text>
+                </View>
+              </Pressable>
+            </View>
+          )}
+
+          {/* Resume — pick up the last sound when nothing is playing */}
+          {resumeTrack && (
+            <View style={styles.padded}>
+              <Pressable
+                onPress={() => router.push(`/player/${resumeTrack.id}`)}
+                accessibilityRole="button"
+                accessibilityLabel={`${t('resumeTrack')} · ${tc(resumeTrack.title)}`}
+                style={({ pressed }) => [styles.resumeCard, isRTL && styles.rowRTL, pressed && styles.heroPressed]}
+              >
+                <View style={[styles.resumeIcon, { backgroundColor: accent }]}>
+                  <Svg width={16} height={16} viewBox="0 0 24 24">
+                    <Path d="M8 5.5 L18 12 L8 18.5 Z" fill={NightPalette.voidBlack} />
+                  </Svg>
+                </View>
+                <View style={styles.resumeText}>
+                  <Text style={[styles.resumeKicker, { color: accent }, isRTL && styles.textRTL]}>{t('resumeTitle')}</Text>
+                  <Text style={[styles.resumeTitleText, isRTL && styles.textRTL]}>{tc(resumeTrack.title)}</Text>
                 </View>
               </Pressable>
             </View>
@@ -222,6 +256,12 @@ export default function HomeScreen() {
           <View style={[styles.padded, styles.accountArea]}>
             <View style={[styles.accountRow, isRTL && styles.rowRTL]}>
               <Pressable
+                onPress={() => router.push('/settings')}
+                style={({ pressed }) => [styles.accountBtn, pressed && styles.accountPressed]}
+              >
+                <Text style={styles.accountText}>{t('settingsLink')}</Text>
+              </Pressable>
+              <Pressable
                 onPress={() => router.push('/privacy')}
                 style={({ pressed }) => [styles.accountBtn, pressed && styles.accountPressed]}
               >
@@ -289,6 +329,23 @@ const styles = StyleSheet.create({
   premiumBadgeText: { color: NightPalette.voidBlack, fontSize: 10, fontFamily: FONT.bold, lineHeight: 14 },
   premiumText: { flex: 1, color: '#F2C9A6', fontSize: 13, lineHeight: 19 },
   premiumArrow: { fontSize: 18 },
+
+  resumeCard: {
+    marginTop: 16,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: 'rgba(194,78,26,0.35)',
+    backgroundColor: 'rgba(36,17,9,0.5)',
+    paddingVertical: 13,
+    paddingHorizontal: 16,
+  },
+  resumeIcon: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
+  resumeText: { flex: 1 },
+  resumeKicker: { fontSize: 11, lineHeight: 16, marginBottom: 2 },
+  resumeTitleText: { color: '#F2C9A6', fontSize: 16, fontFamily: FONT.medium, lineHeight: 23 },
 
   hero: {
     marginTop: 20,

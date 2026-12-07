@@ -125,3 +125,18 @@ Support: Namflix.sleep@gmail.com
 - [x] No sign-in gate anywhere — the app opens directly into content.
 - [x] Paid buttons only render when StoreKit actually returns a purchasable
       product, so a price is never shown without a working purchase.
+
+### v1.1 additions (offline, reminders, insights)
+- [x] Notifications are **local only** (expo-notifications DAILY triggers) for
+      optional bedtime / morning reminders. No push token is ever requested,
+      nothing is sent to a server. Reminders are off by default and the
+      permission prompt only appears when the user turns one on in Settings.
+- [x] Offline downloads save sounds to the app's own Documents dir via
+      expo-file-system. No new network destinations — the same Supabase CDN the
+      app already streams from. Nothing is uploaded.
+- [x] The sleep-insights map and all reminder/download/preset state are stored
+      on-device (AsyncStorage / local files) — `NSPrivacyCollectedDataTypes`
+      stays EMPTY.
+- [x] The rating prompt uses `SKStoreReviewController` via expo-store-review,
+      shown at most once, only after the user reports sleeping well — never on
+      launch and never repeatedly.

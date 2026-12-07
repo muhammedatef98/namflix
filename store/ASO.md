@@ -69,9 +69,12 @@ commas (wasted characters).
 ### Feature bullets (reusable in both stores)
 
 - 🌙 Real sleep soundscapes, 8-hour mixes and a layered sound mixer
+- 📥 Download sounds for offline play — no signal needed at 3 a.m.
 - 📖 Sleep stories and NSDR / body-scan sessions
 - 🫁 4·7·8 breathing, cognitive shuffle and a 3 a.m. Night Rescue — all free
 - 📅 A 14-night CBT-I program with a personal sleep window
+- 📊 A personal sleep-insights map: streaks and what actually helps you
+- ⏰ Gentle, on-device bedtime & morning reminders
 - 🔒 No ads, no trackers, no account — private by design
 - 🌘 True dark mode: a warm, zero-blue palette tuned for melatonin
 
@@ -79,12 +82,38 @@ commas (wasted characters).
 
 ## What's New (release note template)
 
+### v1.0 — ad-free launch
 - EN: `Namflix is now completely ad-free and tracking-free. We also added an onboarding walkthrough, smoother playback with a retry if a sound fails to load, and reduced-motion + screen-reader support.`
 - AR: `أصبح نامفلكس خاليًا تمامًا من الإعلانات والتتبّع. وأضفنا شاشة ترحيب، وتشغيلًا أكثر سلاسة مع إعادة محاولة عند فشل تحميل الصوت، ودعمًا لتقليل الحركة وقارئ الشاشة.`
+
+### v1.1 — offline, reminders & a personal map
+- EN: `Download sounds to play with no connection — perfect for the middle of the night. New gentle bedtime & morning reminders (all on-device), a sleep-insights map with streaks, saveable sound blends, and "resume where you left off." Still zero ads, zero tracking.`
+- AR: `نزّل الأصوات لتشغيلها بلا إنترنت — مثالي لمنتصف الليل. تذكيرات لطيفة للنوم والصباح (كلها على جهازك)، وخريطة لرؤى نومك مع العدّات المتتالية، ومزائج صوت قابلة للحفظ، و«تابع من حيث توقّفت». وما زال بلا إعلانات ولا تتبّع.`
 
 ## Category & audience
 
 - Primary: **Health & Fitness**. Alternate: **Lifestyle**.
 - Age rating: 4+ / Everyone.
-- Screenshots should lead with the home screen and a playing sound, and
-  include one frame whose caption states **"No ads · No tracking · No account."**
+
+## Screenshot plan (6.7" + 6.5" + 5.5" iPhone, 12.9" iPad optional)
+
+Lead with value, one message per frame, large legible captions in EN & AR:
+1. **Home + a sound playing** — caption: "Fall asleep to real soundscapes."
+2. **Offline download** — the player with the downloaded ✓ — caption: "Download once. Sleep anywhere, no signal needed."
+3. **Sleep mixer** — a saved blend — caption: "Blend rain, fire and fans. Save your mix."
+4. **Insights map** — streak + weekly tiles — caption: "See what actually helps you sleep."
+5. **Reminders** — the Settings reminder card — caption: "Gentle wind-down & morning nudges — on-device."
+6. **Privacy frame** — caption: **"No ads · No tracking · No account."**
+
+Keep the warm zero-blue palette in every frame; dark, calm, premium.
+
+## In-app events & seasonal (App Store "In-App Events" / Play "Promotional content")
+
+Short, recurring events that lift discovery without new builds (content already ships):
+- **Ramadan — nights of calm**: pre-dawn wind-down before suhoor; surface Night Rescue + short sessions. (Arabic-first; big in MENA.)
+- **Exam season (Jan / May–Jun)**: "Sleep through exam stress" — breathing + cognitive shuffle.
+- **Winter / long nights (Dec–Feb)**: "Darker evenings, deeper sleep" — fire & rain blends.
+- **New Year**: "14 nights to better sleep" — the CBT-I program as a resolution.
+- **World Sleep Day (mid-March)**: a themed event highlighting the insights map.
+
+Each event = a localized card (EN/AR) pointing at existing content; no code change required.

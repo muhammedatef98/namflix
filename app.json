@@ -15,7 +15,14 @@
       "expo-router",
       "@react-native-community/datetimepicker",
       "expo-font",
-      "expo-localization"
+      "expo-localization",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/adaptive-monochrome.png",
+          "color": "#C24E1A"
+        }
+      ]
     ],
     "icon": "./assets/icon.png",
     "ios": {

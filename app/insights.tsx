@@ -11,11 +11,14 @@ import { NightPalette, FONT } from '@/constants/theme';
 import {
   toolStats,
   recentNights,
+  sleepSummary,
   TOOL_LABEL,
   type ToolStats,
   type NightRecord,
   type SleepRating,
+  type SleepSummary,
 } from '@/lib/nightTracking';
+import { arabicDigits } from '@/lib/i18n';
 
 // Below this many rated nights a percentage would be noise, not signal.
 const MIN_RATED_FOR_SCORE = 3;
@@ -33,6 +36,7 @@ export default function InsightsScreen() {
   const [stats, setStats] = useState<ToolStats[]>([]);
   const [totalRated, setTotalRated] = useState(0);
   const [history, setHistory] = useState<NightRecord[]>([]);
+  const [summary, setSummary] = useState<SleepSummary | null>(null);
 
   useFocusEffect(
     useCallback(() => {
@@ -43,6 +47,7 @@ export default function InsightsScreen() {
         setTotalRated(r.totalRated);
       });
       void recentNights().then((n) => alive && setHistory(n));
+      void sleepSummary().then((s) => alive && setSummary(s));
       return () => {
         alive = false;
       };
@@ -53,6 +58,11 @@ export default function InsightsScreen() {
     const l = TOOL_LABEL[toolId];
     return l ? tc(l) : toolId;
   };
+
+  const num = (n: number) => (lang === 'ar' ? arabicDigits(n) : String(n));
+  const trendLabel = (tr: SleepSummary['trend']) =>
+    tr === 'up' ? t('trendUp') : tr === 'down' ? t('trendDown') : tr === 'flat' ? t('trendFlat') : null;
+  const hasSummary = summary && (summary.streak > 0 || summary.weeklyScore !== null);
 
   const scored = stats.filter((s) => s.ratedNights >= MIN_RATED_FOR_SCORE);
   const gathering = stats.filter((s) => s.ratedNights < MIN_RATED_FOR_SCORE);
@@ -65,6 +75,31 @@ export default function InsightsScreen() {
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}>
           <Text style={[styles.title, isRTL && styles.textRTL]}>{t('insightsTitle')}</Text>
           <Text style={[styles.sub, isRTL && styles.textRTL]}>{t('insightsSub')}</Text>
+
+          {hasSummary && summary && (
+            <View style={[styles.tiles, isRTL && styles.rowRTL]}>
+              <View style={styles.tile}>
+                <Text style={[styles.tileValue, { color: accent }]}>{num(summary.streak)}</Text>
+                <Text style={styles.tileLabel} numberOfLines={2}>
+                  {summary.streak === 1 ? t('insightsStreakOne') : t('insightsStreak')}
+                </Text>
+              </View>
+              <View style={styles.tile}>
+                <Text style={[styles.tileValue, { color: accent }]}>
+                  {summary.weeklyScore !== null ? `${num(summary.weeklyScore)}%` : '—'}
+                </Text>
+                <Text style={styles.tileLabel} numberOfLines={2}>{t('insightsWeekly')}</Text>
+              </View>
+              {trendLabel(summary.trend) && (
+                <View style={styles.tile}>
+                  <Text style={styles.tileTrend}>
+                    {summary.trend === 'up' ? '↗' : summary.trend === 'down' ? '↘' : '→'}
+                  </Text>
+                  <Text style={styles.tileLabel} numberOfLines={2}>{trendLabel(summary.trend)}</Text>
+                </View>
+              )}
+            </View>
+          )}
 
           {totalRated === 0 && (
             <View style={styles.emptyBox}>
@@ -169,6 +204,21 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     opacity: 0.85,
   },
+  tiles: { flexDirection: 'row', gap: 10, marginTop: 18 },
+  tile: {
+    flex: 1,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: 'rgba(140,42,18,0.3)',
+    backgroundColor: 'rgba(36,17,9,0.55)',
+    paddingVertical: 16,
+    paddingHorizontal: 10,
+    alignItems: 'center',
+    gap: 4,
+  },
+  tileValue: { fontSize: 28, fontFamily: FONT.bold, lineHeight: 34 },
+  tileTrend: { fontSize: 28, lineHeight: 34, color: '#E0A84A' },
+  tileLabel: { color: NightPalette.dimText, fontSize: 11, lineHeight: 15, textAlign: 'center' },
   emptyBox: {
     marginTop: 24,
     borderRadius: 16,

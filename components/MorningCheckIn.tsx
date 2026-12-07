@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 import { Text, View, Pressable, StyleSheet } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
+import * as Haptics from 'expo-haptics';
 import { useLocale } from '@/contexts/LocaleContext';
 import { useTheme } from '@/contexts/ThemeContext';
 import { NightPalette, FONT } from '@/constants/theme';
@@ -11,6 +12,7 @@ import {
   type NightRecord,
   type SleepRating,
 } from '@/lib/nightTracking';
+import { registerGoodNightAndMaybePrompt } from '@/lib/rating';
 
 // Only greet in the morning-ish hours; late at night the card would be noise.
 const SHOW_FROM_HOUR = 4;
@@ -53,8 +55,11 @@ export function MorningCheckIn() {
     .join(' · ');
 
   const choose = (rating: SleepRating) => {
+    Haptics.selectionAsync().catch(() => undefined);
     void rateNight(night.night, rating);
     setThanked(true);
+    // Only ever consider a review prompt after a genuinely good night.
+    if (rating === 'easy') void registerGoodNightAndMaybePrompt();
   };
 
   if (thanked) {

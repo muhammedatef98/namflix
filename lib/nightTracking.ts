@@ -150,3 +150,75 @@ export async function recentNights(limit = 14): Promise<NightRecord[]> {
   const nights = await loadNights();
   return [...nights].reverse().slice(0, limit);
 }
+
+/** One calendar day earlier than the given YYYY-MM-DD night key. */
+function previousNightKey(key: string): string {
+  const [y, m, d] = key.split('-').map(Number);
+  const date = new Date(y, m - 1, d);
+  date.setDate(date.getDate() - 1);
+  const yy = date.getFullYear();
+  const mm = String(date.getMonth() + 1).padStart(2, '0');
+  const dd = String(date.getDate()).padStart(2, '0');
+  return `${yy}-${mm}-${dd}`;
+}
+
+export interface SleepSummary {
+  /** Consecutive nights (ending today or yesterday) that used at least one tool. */
+  streak: number;
+  /** 0..100 average score over rated nights in the last 7 nights, or null. */
+  weeklyScore: number | null;
+  /** How many of the last 7 nights were rated. */
+  weeklyRated: number;
+  /** Total nights with any recorded activity. */
+  totalNights: number;
+  /** 'up' | 'down' | 'flat' | null — last 3 rated vs the 3 before. */
+  trend: 'up' | 'down' | 'flat' | null;
+}
+
+function averageScore(records: NightRecord[]): number | null {
+  const scores = records
+    .filter((n) => n.rating !== undefined)
+    .map((n) => RATING_SCORE[n.rating as SleepRating]);
+  if (scores.length === 0) return null;
+  return Math.round(scores.reduce((a, b) => a + b, 0) / scores.length);
+}
+
+/** Rolled-up stats for the Insights header (streak, weekly score, trend). */
+export async function sleepSummary(): Promise<SleepSummary> {
+  const nights = await loadNights();
+  const byKey = new Map(nights.map((n) => [n.night, n]));
+
+  // Streak: walk back from the current night while each night used a tool.
+  // Allow the current night to be empty (the evening may be young) and start
+  // counting from the most recent night that actually has activity.
+  let streak = 0;
+  let cursor = nightKey();
+  if (!byKey.get(cursor)?.tools.length) cursor = previousNightKey(cursor);
+  while (byKey.get(cursor)?.tools.length) {
+    streak += 1;
+    cursor = previousNightKey(cursor);
+  }
+
+  const chronological = [...nights].sort((a, b) => (a.night < b.night ? -1 : 1));
+  const last7 = chronological.slice(-7);
+  const weeklyScore = averageScore(last7);
+  const weeklyRated = last7.filter((n) => n.rating !== undefined).length;
+
+  const rated = chronological.filter((n) => n.rating !== undefined);
+  let trend: SleepSummary['trend'] = null;
+  if (rated.length >= 4) {
+    const recent = averageScore(rated.slice(-3));
+    const prior = averageScore(rated.slice(-6, -3));
+    if (recent !== null && prior !== null) {
+      trend = recent > prior ? 'up' : recent < prior ? 'down' : 'flat';
+    }
+  }
+
+  return {
+    streak,
+    weeklyScore,
+    weeklyRated,
+    totalNights: nights.filter((n) => n.tools.length > 0).length,
+    trend,
+  };
+}

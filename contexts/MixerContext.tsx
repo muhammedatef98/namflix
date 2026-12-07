@@ -10,6 +10,8 @@ import {
 } from 'react';
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
 import { SOUND_TRACKS, type SoundTrack } from '@/lib/mediaLibrary';
+import { playableUri } from '@/lib/offlineAudio';
+import { rememberLastMix } from '@/lib/lastSession';
 
 /**
  * App-wide sound mixer. Like PlaybackContext, the players live HERE — not in
@@ -47,12 +49,15 @@ export function MixerProvider({ children }: { children: ReactNode }) {
   // Imperative players live outside React state; keyed by track id.
   const playersRef = useRef<Map<string, AudioPlayer>>(new Map());
   const playingRef = useRef(true);
-  // Bumped on every real mix change so a stale suspend() can't resume.
-  const versionRef = useRef(0);
 
   useEffect(() => {
     playingRef.current = playing;
   }, [playing]);
+
+  // Remember the current blend so the home screen can offer "resume".
+  useEffect(() => {
+    if (layers.length > 0) void rememberLastMix(layers.map((l) => l.track.id));
+  }, [layers]);
 
   useEffect(() => {
     setAudioModeAsync({ playsInSilentMode: true, shouldPlayInBackground: true }).catch(
@@ -68,7 +73,7 @@ export function MixerProvider({ children }: { children: ReactNode }) {
   const addLayer = useCallback((track: SoundTrack) => {
     setLayers((prev) => {
       if (prev.length >= MAX_LAYERS || prev.some((l) => l.track.id === track.id)) return prev;
-      const player = createAudioPlayer({ uri: track.audioUrl });
+      const player = createAudioPlayer({ uri: playableUri(track) });
       player.loop = true;
       player.volume = DEFAULT_VOLUME;
       player.play();
@@ -94,7 +99,6 @@ export function MixerProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const toggle = useCallback(() => {
-    versionRef.current += 1;
     setPlaying((prev) => {
       const next = !prev;
       for (const p of playersRef.current.values()) {
@@ -106,14 +110,13 @@ export function MixerProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const applyPreset = useCallback((trackIds: string[]) => {
-    versionRef.current += 1;
     for (const p of playersRef.current.values()) p.release();
     playersRef.current.clear();
     const fresh: MixLayer[] = trackIds
       .map((id) => SOUND_TRACKS.find((tr) => tr.id === id))
       .filter((tr): tr is SoundTrack => tr !== undefined)
       .map((track) => {
-        const player = createAudioPlayer({ uri: track.audioUrl });
+        const player = createAudioPlayer({ uri: playableUri(track) });
         player.loop = true;
         player.volume = DEFAULT_VOLUME;
         player.play();
@@ -125,7 +128,6 @@ export function MixerProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const clear = useCallback(() => {
-    versionRef.current += 1;
     for (const p of playersRef.current.values()) p.release();
     playersRef.current.clear();
     setLayers([]);
