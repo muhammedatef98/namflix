@@ -204,11 +204,15 @@ export default function PremiumScreen() {
             <Logo size={52} color={accent} />
             <Text style={[styles.title, isRTL && styles.rtl]}>{t('premiumTitle')}</Text>
             <Text style={[styles.sub, isRTL && styles.rtl]}>{t('premiumSub')}</Text>
-            <View style={[styles.benefit, isRTL && styles.rowRTL]}>
-              <Text style={[styles.benefitTick, { color: accent }]}>✓</Text>
-              <Text style={[styles.benefitText, isRTL && styles.rtl]}>{t('premiumNoAds')}</Text>
-            </View>
           </View>
+
+          {/* When the paywall was reached by tapping a locked item, name why —
+              it reads as a natural next step rather than an interruption. */}
+          {source === 'lock_screen' && !isPremium && (
+            <View style={[styles.lockBanner, { borderColor: accent }]}>
+              <Text style={[styles.lockBannerText, isRTL && styles.rtl]}>{t('lockTitle')}</Text>
+            </View>
+          )}
 
           {/* What the price buys. Apple requires the purchase screen itself to
               describe the value delivered, not just the amount charged. */}
@@ -413,9 +417,15 @@ const styles = StyleSheet.create({
   sub: { fontSize: 14, lineHeight: 22, color: NightPalette.dimText, textAlign: 'center', marginTop: 8, maxWidth: 320 },
   rtl: { textAlign: 'right', writingDirection: 'rtl' },
   rowRTL: { flexDirection: 'row-reverse' },
-  benefit: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 12 },
-  benefitTick: { fontSize: 14, fontFamily: FONT.bold, lineHeight: 20 },
-  benefitText: { color: '#F2C9A6', fontSize: 13, lineHeight: 20 },
+  lockBanner: {
+    borderWidth: 1,
+    borderRadius: 14,
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    marginBottom: 18,
+    backgroundColor: 'rgba(74,26,10,0.4)',
+  },
+  lockBannerText: { color: '#F2C9A6', fontSize: 14, lineHeight: 21, textAlign: 'center' },
 
   includes: { marginBottom: 20 },
   includesTitle: {

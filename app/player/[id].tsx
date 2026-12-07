@@ -5,6 +5,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
+import * as Haptics from 'expo-haptics';
 import Svg, { Path, Rect } from 'react-native-svg';
 import Animated, {
   useSharedValue,
@@ -157,6 +158,9 @@ export default function PlayerScreen() {
             <Pressable
               onPress={() => toggleFavorite(screenTrack.id)}
               hitSlop={10}
+              accessibilityRole="button"
+              accessibilityState={{ selected: isFavorite(screenTrack.id) }}
+              accessibilityLabel={isFavorite(screenTrack.id) ? t('removeFavorite') : t('addFavorite')}
               style={({ pressed }) => [styles.heartBtn, pressed && styles.heartPressed]}
             >
               <HeartIcon filled={isFavorite(screenTrack.id)} />
@@ -169,14 +173,34 @@ export default function PlayerScreen() {
               <Text style={styles.subtitle}>{tc(screenTrack.subtitle)}</Text>
             </View>
 
-            {/* Rotating, calming caption drawn from the app's methods. */}
-            <View style={styles.tipArea}>
-              <Animated.Text style={[styles.tip, tipStyle]}>{tc(SLEEP_TIPS[tipIndex])}</Animated.Text>
-            </View>
+            {isThisTrack && playback.error ? (
+              <View style={styles.errorBox} accessibilityRole="alert">
+                <Text style={[styles.errorText, isRTL && styles.rtl]}>{t('audioError')}</Text>
+                <Pressable
+                  onPress={() => playback.retry()}
+                  accessibilityRole="button"
+                  accessibilityLabel={t('retry')}
+                  style={({ pressed }) => [styles.retryBtn, { borderColor: accent }, pressed && styles.heartPressed]}
+                >
+                  <Text style={[styles.retryText, { color: accent }]}>{t('retry')}</Text>
+                </Pressable>
+              </View>
+            ) : (
+              /* Rotating, calming caption drawn from the app's methods. */
+              <View style={styles.tipArea}>
+                <Animated.Text style={[styles.tip, tipStyle]}>{tc(SLEEP_TIPS[tipIndex])}</Animated.Text>
+              </View>
+            )}
 
             <Pressable
               style={styles.playBtn}
-              onPress={() => (isThisTrack ? playback.toggle() : playback.play(screenTrack.id))}
+              accessibilityRole="button"
+              accessibilityLabel={playing ? t('pause') : t('play')}
+              onPress={() => {
+                Haptics.selectionAsync().catch(() => undefined);
+                if (isThisTrack) playback.toggle();
+                else playback.play(screenTrack.id);
+              }}
             >
               <PlayPauseIcon playing={playing} />
             </Pressable>
@@ -263,6 +287,11 @@ const styles = StyleSheet.create({
   subtitle: { color: NightPalette.dimText, fontSize: 14, marginTop: 6, lineHeight: 22, textAlign: 'center' },
   tipArea: { minHeight: 72, justifyContent: 'center', marginTop: 20, marginBottom: 6 },
   tip: { color: NightPalette.textPrimary, fontSize: 17, lineHeight: 28, fontFamily: FONT.medium, textAlign: 'center' },
+  rtl: { textAlign: 'right', writingDirection: 'rtl' },
+  errorBox: { minHeight: 72, justifyContent: 'center', alignItems: 'center', gap: 12, marginTop: 20, marginBottom: 6 },
+  errorText: { color: NightPalette.dimText, fontSize: 14, lineHeight: 22, textAlign: 'center', paddingHorizontal: 20 },
+  retryBtn: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 22, paddingVertical: 9 },
+  retryText: { fontSize: 14, fontFamily: FONT.bold, lineHeight: 20 },
   playBtn: {
     alignSelf: 'center',
     marginTop: 10,

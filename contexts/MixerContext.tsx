@@ -37,8 +37,6 @@ type MixerValue = {
   applyPreset: (trackIds: string[]) => void;
   /** Full stop: releases every layer and clears the mix. */
   clear: () => void;
-  /** Pause for an interruption (e.g. an ad); returns a function restoring the exact mix. */
-  suspend: () => () => void;
 };
 
 const MixerContext = createContext<MixerValue | null>(null);
@@ -134,18 +132,6 @@ export function MixerProvider({ children }: { children: ReactNode }) {
     setPlaying(true);
   }, []);
 
-  const suspend = useCallback(() => {
-    const players = [...playersRef.current.values()];
-    if (players.length === 0 || !playingRef.current) return () => undefined;
-    for (const p of players) p.pause();
-    const version = versionRef.current;
-    return () => {
-      if (versionRef.current !== version) return;
-      // Same players, same volumes — the mix comes back exactly as it was.
-      for (const p of players) if ([...playersRef.current.values()].includes(p)) p.play();
-    };
-  }, []);
-
   const value = useMemo<MixerValue>(
     () => ({
       layers,
@@ -157,9 +143,8 @@ export function MixerProvider({ children }: { children: ReactNode }) {
       toggle,
       applyPreset,
       clear,
-      suspend,
     }),
-    [layers, playing, addLayer, removeLayer, setVolume, toggle, applyPreset, clear, suspend],
+    [layers, playing, addLayer, removeLayer, setVolume, toggle, applyPreset, clear],
   );
 
   return <MixerContext.Provider value={value}>{children}</MixerContext.Provider>;

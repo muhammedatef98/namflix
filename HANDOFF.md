@@ -331,13 +331,14 @@ cd /Users/mohamed/Desktop/namflix/namflix-app && npx eas-cli build --platform al
 
 ## Decisions worth not relitigating
 
-- ~~**No ads.**~~ **Reversed (Oct 2026): optional rewarded ads for free users only.**
-  On a locked item a free user may watch one short AdMob ad to open it for 24h (3/day).
-  No app-open ads, no banners, interstitials off (`ENABLE_INTERSTITIALS`). Nothing ad-related
-  runs at launch; Premium of any kind (including `lifetime-free` / redeemed codes) makes no
-  ad requests. The in-app and hosted privacy policies, `app.json` privacy manifest,
-  `store/ios/REVIEW_NOTES.md` and `store/android/PLAY_CONSOLE_SETUP.md` §3/§4b were updated
-  to disclose it. See `ADS_SETUP.md`.
+- **No ads — final (Dec 2026).** All advertising was removed: the AdMob SDK
+  (`react-native-google-mobile-ads`), App Tracking Transparency (`expo-tracking-transparency`),
+  the whole `lib/ads/` layer, `AdsContext`, the rewarded-unlock sheet and the interstitial
+  path are gone. Locked content is now Premium-only; tapping a locked item routes straight to
+  `/premium`. The in-app and hosted privacy policies, `app.json` privacy manifest
+  (`NSPrivacyTracking: false`, no Third-Party Advertising data types), `store/ios/REVIEW_NOTES.md`
+  and `store/android/PLAY_CONSOLE_SETUP.md` were updated to declare **no ads / no tracking**.
+  The permanently free tier (`lib/freeTier.ts`) is unchanged.
 - **Keep the free tier** (`lib/freeTier.ts` — breathing, cognitive shuffle, Night Rescue, 6 sounds). It is the word-of-mouth engine.
 - **Lifetime at 2.5× yearly**, not a token price. A cheap permanent unlock cannibalises the subscription forever.
 - **No hand-rolled redeem codes.** A code shipped in the bundle is extractable and cannot be revoked without a new build. Apple Offer Codes solve both.

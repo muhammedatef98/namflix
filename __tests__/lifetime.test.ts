@@ -8,7 +8,6 @@ jest.mock('@/lib/supabase', () => ({
 jest.mock('react-native-purchases', () => ({ default: {} }));
 
 import { DEFAULT_CONFIG, fetchAppConfig } from '@/lib/remoteConfig';
-import { DEFAULT_AD_POLICY } from '@/lib/ads/policy';
 import { findPackage } from '@/lib/purchases';
 
 describe('Lifetime remote config', () => {
@@ -16,7 +15,6 @@ describe('Lifetime remote config', () => {
 
   it("defaults to 'off' — never free", () => {
     expect(DEFAULT_CONFIG.lifetimeMode).toBe('off');
-    expect(DEFAULT_CONFIG.ads).toEqual(DEFAULT_AD_POLICY);
   });
 
   it("a network failure falls back to 'off'", async () => {
@@ -42,15 +40,13 @@ describe('Lifetime remote config', () => {
     }
   });
 
-  it('reads free_until and the ad policy from the same row', async () => {
+  it('reads free_until from the row', async () => {
     mockSingle.mockResolvedValue({
-      data: { id: 1, lifetime_mode: 'paid', free_until: '2026-12-31T00:00:00Z', ads_rewarded_daily_cap: 5 },
+      data: { id: 1, lifetime_mode: 'paid', free_until: '2026-12-31T00:00:00Z' },
       error: null,
     });
     const cfg = await fetchAppConfig();
     expect(cfg.freeUntil).toBe('2026-12-31T00:00:00Z');
-    expect(cfg.ads.rewardedDailyCap).toBe(5);
-    expect(cfg.ads.enableInterstitials).toBe(false);
   });
 });
 

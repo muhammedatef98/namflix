@@ -29,20 +29,21 @@ type PlaybackValue = {
   playing: boolean;
   volume: number;
   timerMin: number | null;
+  /**
+   * True when the current track failed to load/play (e.g. no network or a bad
+   * stream). The player screen surfaces this with a Retry; `retry()` clears it.
+   */
+  error: boolean;
   /** Start (or switch to) a track, with a gentle fade-in. */
   play: (trackId: string) => void;
   toggle: () => void;
+  /** Re-load the current track after a playback error. */
+  retry: () => void;
   /** Full stop: releases audio and clears the mini player. */
   stop: () => void;
   setVolume: (v: number) => void;
   /** Sleep timer; pass null (or the active value) to cancel. */
   setTimer: (min: number | null) => void;
-  /**
-   * Pause for an interruption (e.g. a rewarded ad) and return a function that
-   * resumes exactly where it was — unless the user or the sleep timer changed
-   * playback in between, in which case it leaves things alone.
-   */
-  suspend: () => () => void;
 };
 
 const PlaybackContext = createContext<PlaybackValue | null>(null);
@@ -52,14 +53,14 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
   const [playing, setPlaying] = useState(false);
   const [volume, setVolumeState] = useState(1);
   const [timerMin, setTimerMin] = useState<number | null>(null);
+  const [error, setError] = useState(false);
 
   const playerRef = useRef<AudioPlayer | null>(null);
+  const subRef = useRef<{ remove: () => void } | null>(null);
   const fadeRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const volumeRef = useRef(1);
   const playingRef = useRef(false);
-  // Bumped on every real playback change so a stale suspend() can't resume.
-  const versionRef = useRef(0);
 
   useEffect(() => {
     playingRef.current = playing;
@@ -72,6 +73,7 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
     return () => {
       if (fadeRef.current) clearInterval(fadeRef.current);
       if (timerRef.current) clearTimeout(timerRef.current);
+      subRef.current?.remove();
       playerRef.current?.release();
     };
   }, []);
@@ -79,6 +81,15 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
   const clearFade = () => {
     if (fadeRef.current) clearInterval(fadeRef.current);
     fadeRef.current = null;
+  };
+
+  // Tear down the current player + its status listener. Used before loading a
+  // new track and on full stop, so a failed or replaced player never lingers.
+  const releasePlayer = () => {
+    subRef.current?.remove();
+    subRef.current = null;
+    playerRef.current?.release();
+    playerRef.current = null;
   };
 
   const clearTimer = useCallback(() => {
@@ -94,11 +105,10 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const stop = useCallback(() => {
-    versionRef.current += 1;
     clearFade();
     clearTimer();
-    playerRef.current?.release();
-    playerRef.current = null;
+    releasePlayer();
+    setError(false);
     setTrack(null);
     setPlaying(false);
   }, [clearTimer]);
@@ -112,7 +122,6 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
       if (playerRef.current) playerRef.current.volume = v;
       if (v <= 0) {
         clearFade();
-        versionRef.current += 1;
         playerRef.current?.pause();
         if (playerRef.current) playerRef.current.volume = volumeRef.current;
         setPlaying(false);
@@ -122,23 +131,22 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
     }, FADE_OUT_MS / FADE_OUT_STEPS);
   }, []);
 
-  const play = useCallback(
-    (trackId: string) => {
-      const next = trackById(trackId);
-      if (!next) return;
-      versionRef.current += 1;
-      if (track?.id === trackId && playerRef.current) {
-        if (!playing) {
-          playerRef.current.play();
-          setPlaying(true);
-        }
-        return;
-      }
-      clearFade();
-      playerRef.current?.release();
+  // Create a fresh player for a track, wire its status listener (to catch load
+  // failures), and fade it in. Any synchronous failure flips `error` too.
+  const loadAndPlay = useCallback((next: SoundTrack) => {
+    clearFade();
+    releasePlayer();
+    setError(false);
+    try {
       const player = createAudioPlayer({ uri: next.audioUrl });
       player.loop = true;
       player.volume = 0; // fade in below
+      subRef.current = player.addListener('playbackStatusUpdate', (status) => {
+        // A failed stream reports an 'error' playback state; surface it so the
+        // player screen can offer Retry instead of sitting silently.
+        if (status.playbackState === 'error') setError(true);
+        else if (status.isLoaded) setError(false);
+      });
       player.play();
       playerRef.current = player;
       setTrack(next);
@@ -152,14 +160,38 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
         if (playerRef.current) playerRef.current.volume = v;
         if (step >= FADE_IN_STEPS) clearFade();
       }, FADE_IN_MS / FADE_IN_STEPS);
+    } catch {
+      releasePlayer();
+      setTrack(next);
+      setPlaying(false);
+      setError(true);
+    }
+  }, []);
+
+  const play = useCallback(
+    (trackId: string) => {
+      const next = trackById(trackId);
+      if (!next) return;
+      // Same track already loaded and healthy — just resume.
+      if (track?.id === trackId && playerRef.current && !error) {
+        if (!playing) {
+          playerRef.current.play();
+          setPlaying(true);
+        }
+        return;
+      }
+      loadAndPlay(next);
     },
-    [track, playing],
+    [track, playing, error, loadAndPlay],
   );
+
+  const retry = useCallback(() => {
+    if (track) loadAndPlay(track);
+  }, [track, loadAndPlay]);
 
   const toggle = useCallback(() => {
     const player = playerRef.current;
     if (!player) return;
-    versionRef.current += 1;
     clearFade();
     player.volume = volumeRef.current;
     if (playing) {
@@ -185,21 +217,9 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
     [timerMin, startFadeOut],
   );
 
-  const suspend = useCallback(() => {
-    const player = playerRef.current;
-    if (!player || !playingRef.current) return () => undefined;
-    // Only pause — any fade or sleep timer keeps running, so a timer that ends
-    // during the interruption still ends the night's sound.
-    player.pause();
-    const version = versionRef.current;
-    return () => {
-      if (versionRef.current === version && playerRef.current === player) player.play();
-    };
-  }, []);
-
   const value = useMemo<PlaybackValue>(
-    () => ({ track, playing, volume, timerMin, play, toggle, stop, setVolume: applyVolume, setTimer, suspend }),
-    [track, playing, volume, timerMin, play, toggle, stop, applyVolume, setTimer, suspend],
+    () => ({ track, playing, volume, timerMin, error, play, toggle, retry, stop, setVolume: applyVolume, setTimer }),
+    [track, playing, volume, timerMin, error, play, toggle, retry, stop, applyVolume, setTimer],
   );
 
   return <PlaybackContext.Provider value={value}>{children}</PlaybackContext.Provider>;

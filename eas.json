@@ -6,17 +6,11 @@
   "build": {
     "development": {
       "developmentClient": true,
-      "distribution": "internal",
-      "env": {
-        "ADS_USE_TEST_IDS": "1"
-      }
+      "distribution": "internal"
     },
     "preview": {
       "distribution": "internal",
-      "channel": "preview",
-      "env": {
-        "ADS_USE_TEST_IDS": "1"
-      }
+      "channel": "preview"
     },
     "production": {
       "autoIncrement": true,

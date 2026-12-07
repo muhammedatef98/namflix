@@ -20,7 +20,6 @@ import { PremiumProvider, usePremium } from '@/contexts/PremiumContext';
 import { FavoritesProvider } from '@/contexts/FavoritesContext';
 import { PlaybackProvider } from '@/contexts/PlaybackContext';
 import { MixerProvider } from '@/contexts/MixerContext';
-import { AdsProvider } from '@/contexts/AdsContext';
 import { LocaleProvider } from '@/contexts/LocaleContext';
 import { WarmthOverlay } from '@/components/WarmthOverlay';
 import { SplashLogo } from '@/components/SplashLogo';
@@ -29,31 +28,48 @@ import { NightPalette } from '@/constants/theme';
 // Set once the launch offer has been shown on entry, so it never interrupts
 // again on later launches.
 const OFFER_SEEN_KEY = 'namflix.offerSeen';
+// Mirror of app/welcome.tsx's key — kept inline so the layout doesn't import a
+// screen module. First run shows the walkthrough, which then routes to the
+// (skippable) paywall itself.
+const WELCOME_SEEN_KEY = 'namflix.welcomeSeen';
 
 function RootNavigator() {
   const { isPremium, loading: premiumLoading } = usePremium();
   const segments = useSegments();
   const router = useRouter();
-  const offerShown = useRef(false);
+  const firstRunHandled = useRef(false);
 
-  // Surface the launch offer ONCE per install, right after first entry. It is
-  // always skippable (the paywall renders a "Not now" control), and the flag
-  // means we never nag on later launches — after that the offer lives in the
-  // home banner and behind each locked feature.
+  // First entry per install: show the onboarding walkthrough once, then the
+  // launch offer once — both skippable, neither shown again on later launches.
+  // After that the offer lives in the home banner and behind each locked
+  // feature. The welcome screen marks its own flag and hands off to the paywall.
   useEffect(() => {
     if (premiumLoading || isPremium) return;
-    if (offerShown.current) return;
-    if (segments[0] === 'premium') return;
+    if (firstRunHandled.current) return;
+    if (segments[0] === 'premium' || segments[0] === 'welcome') return;
 
-    offerShown.current = true;
-    AsyncStorage.getItem(OFFER_SEEN_KEY)
-      .then((seen) => {
-        if (seen) return;
-        return AsyncStorage.setItem(OFFER_SEEN_KEY, '1').then(() => {
+    firstRunHandled.current = true;
+    (async () => {
+      try {
+        const [welcomeSeen, offerSeen] = await Promise.all([
+          AsyncStorage.getItem(WELCOME_SEEN_KEY),
+          AsyncStorage.getItem(OFFER_SEEN_KEY),
+        ]);
+        if (!welcomeSeen) {
+          // Welcome → paywall is one flow; mark the offer seen so it never
+          // double-shows after the walkthrough hands off to /premium.
+          await AsyncStorage.setItem(OFFER_SEEN_KEY, '1');
+          router.push('/welcome');
+          return;
+        }
+        if (!offerSeen) {
+          await AsyncStorage.setItem(OFFER_SEEN_KEY, '1');
           router.push('/premium');
-        });
-      })
-      .catch(() => undefined);
+        }
+      } catch {
+        // Storage unavailable — skip the first-run flow rather than loop.
+      }
+    })();
   }, [premiumLoading, isPremium, segments, router]);
 
   return (
@@ -100,9 +116,7 @@ function AppTree() {
             <PlaybackProvider>
               <MixerProvider>
                 <StatusBar style="light" />
-                <AdsProvider>
-                  <RootNavigator />
-                </AdsProvider>
+                <RootNavigator />
                 <WarmthOverlay />
                 {!splashDone && <SplashLogo onDone={() => setSplashDone(true)} />}
               </MixerProvider>

@@ -3,6 +3,7 @@ import { FONT } from '@/constants/theme';
 import { Text, StyleSheet } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import * as Haptics from 'expo-haptics';
 import Svg, { Path, Circle, G } from 'react-native-svg';
 import Animated, {
   useSharedValue,
@@ -48,8 +49,14 @@ export default function BreatheScreen() {
   useEffect(() => {
     const ease = Easing.inOut(Easing.ease);
 
+    // A soft haptic tick marks the start of inhale and exhale — a gentle cue to
+    // follow the breath with eyes closed. Never during the quiet hold. Failures
+    // (no haptics engine) are swallowed so the cycle keeps running regardless.
+    const tick = () => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => undefined);
+
     const runInhale = () => {
       setPhase('inhale');
+      tick();
       opacity.value = 1;
       offset.value = ORION.length; // reset (instant) before drawing
       offset.value = withTiming(0, { duration: INHALE, easing: ease });
@@ -63,6 +70,7 @@ export default function BreatheScreen() {
     };
     const runExhale = () => {
       setPhase('exhale');
+      tick();
       glow.value = withTiming(0, { duration: EXHALE });
       opacity.value = withTiming(0.15, { duration: EXHALE, easing: ease });
       timers.current.push(setTimeout(runInhale, EXHALE));
@@ -79,7 +87,9 @@ export default function BreatheScreen() {
   return (
     <LinearGradient colors={[SKY, '#0A0000']} style={styles.fill}>
       <SafeAreaView style={styles.fill}>
-        <Text style={styles.phase}>{LABEL[phase]}</Text>
+        <Text style={styles.phase} accessibilityRole="text" accessibilityLiveRegion="polite">
+          {LABEL[phase]}
+        </Text>
 
         <Svg viewBox="0 0 300 420" style={styles.svg}>
           <AnimatedG animatedProps={groupProps}>

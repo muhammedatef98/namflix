@@ -14,17 +14,21 @@ import { NightPalette, FONT } from '@/constants/theme';
  * sound ever ends besides the sleep timer).
  */
 export function MiniPlayer({ bottom }: { bottom: number }) {
-  const { track, playing, toggle, stop } = usePlayback();
-  const { tc, isRTL } = useLocale();
+  const { track, playing, error, toggle, retry, stop } = usePlayback();
+  const { t, tc, isRTL } = useLocale();
   const { accent } = useTheme();
   const router = useRouter();
 
   // No single track loaded → fall back to the mixer bar (if a blend is on).
   if (!track) return <MixBar bottom={bottom} />;
 
+  const ctlLabel = error ? t('retry') : playing ? t('pause') : t('play');
+
   return (
     <Pressable
       onPress={() => router.push(`/player/${track.id}`)}
+      accessibilityRole="button"
+      accessibilityLabel={tc(track.title)}
       style={({ pressed }) => [styles.bar, { bottom }, pressed && styles.pressed]}
     >
       <View style={[styles.row, isRTL && styles.rowRTL]}>
@@ -32,12 +36,18 @@ export function MiniPlayer({ bottom }: { bottom: number }) {
           <SoundArt type={track.art} animated={false} />
         </View>
         <Text style={[styles.title, isRTL && styles.textRTL]} numberOfLines={1}>
-          {tc(track.title)}
+          {error ? t('audioError') : tc(track.title)}
         </Text>
 
-        <Pressable onPress={toggle} hitSlop={10} style={[styles.ctl, { backgroundColor: accent }]}>
+        <Pressable
+          onPress={error ? retry : toggle}
+          hitSlop={10}
+          accessibilityRole="button"
+          accessibilityLabel={ctlLabel}
+          style={[styles.ctl, { backgroundColor: accent }]}
+        >
           <Svg width={16} height={16} viewBox="0 0 24 24">
-            {playing ? (
+            {playing && !error ? (
               <>
                 <Rect x="6" y="5" width="4" height="14" rx="1.5" fill={NightPalette.voidBlack} />
                 <Rect x="14" y="5" width="4" height="14" rx="1.5" fill={NightPalette.voidBlack} />
@@ -48,7 +58,7 @@ export function MiniPlayer({ bottom }: { bottom: number }) {
           </Svg>
         </Pressable>
 
-        <Pressable onPress={stop} hitSlop={10} style={styles.stopBtn}>
+        <Pressable onPress={stop} hitSlop={10} accessibilityRole="button" accessibilityLabel={t('stop')} style={styles.stopBtn}>
           <Svg width={13} height={13} viewBox="0 0 24 24">
             <Path
               d="M6 6 L18 18 M18 6 L6 18"

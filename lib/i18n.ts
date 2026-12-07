@@ -18,6 +18,26 @@ export function pick(value: Localized, lang: Lang): string {
 }
 
 export const STRINGS = {
+  // onboarding (first run)
+  welcomeTitle1: { en: 'Welcome to Namflix', ar: 'أهلًا بك في نامفلكس' },
+  welcomeBody1: {
+    en: 'Sleep is a skill. Night after night, the calm, science-backed way.',
+    ar: 'النوم مهارة. ليلةً بعد ليلة، بالطريقة الهادئة المدعومة بالعلم.',
+  },
+  welcomeTitle2: { en: 'Sounds & stories', ar: 'أصوات وقصص' },
+  welcomeBody2: {
+    en: 'Real soundscapes, sleep stories and 8-hour mixes to quiet a racing mind.',
+    ar: 'أصوات حقيقية، وقصص نوم، ومزائج ٨ ساعات تهدّئ العقل المتسارع.',
+  },
+  welcomeTitle3: { en: 'Tools that work', ar: 'أدوات تنفع فعلًا' },
+  welcomeBody3: {
+    en: 'Breathing, body scans and a 14-night program drawn from CBT-I.',
+    ar: 'تنفّس، ومسح للجسد، وبرنامج ١٤ ليلة مستمدّ من العلاج المعرفي السلوكي للأرق.',
+  },
+  welcomeStart: { en: 'Start', ar: 'ابدأ' },
+  welcomeNext: { en: 'Next', ar: 'التالي' },
+  welcomeSkip: { en: 'Skip', ar: 'تخطٍّ' },
+
   // shared
   back: { en: 'back', ar: 'رجوع' },
   whyThisWorks: { en: 'why this works', ar: 'لماذا ينجح هذا' },
@@ -399,6 +419,12 @@ export const STRINGS = {
   sleepTimer: { en: 'Sleep timer', ar: 'مؤقّت النوم' },
   screenOff: { en: 'Screen off', ar: 'إطفاء الشاشة' },
   tapToWake: { en: 'tap to wake screen', ar: 'المس لإيقاظ الشاشة' },
+  audioError: { en: "This sound couldn't load — check your connection.", ar: 'تعذّر تحميل هذا الصوت — تحقّق من اتصالك.' },
+  retry: { en: 'Try again', ar: 'حاول مرة أخرى' },
+  play: { en: 'Play', ar: 'تشغيل' },
+  pause: { en: 'Pause', ar: 'إيقاف مؤقّت' },
+  addFavorite: { en: 'Add to favourites', ar: 'أضف إلى المفضّلة' },
+  removeFavorite: { en: 'Remove from favourites', ar: 'أزِل من المفضّلة' },
 
   // breathe screen
   breatheIn: { en: 'Breathe in', ar: 'شهيق' },
@@ -436,8 +462,8 @@ export const STRINGS = {
     ar: 'برنامج الـ١٤ ليلة للعلاج المعرفي السلوكي، ونافذة النوم، وتحليلك الشخصي',
   },
   premiumFeat4: {
-    en: 'No ads and no tracking — restore it on any of your devices',
-    ar: 'بلا إعلانات ولا تتبّع — استعِدْه على أي جهاز من أجهزتك',
+    en: 'No tracking — restore it on any of your devices',
+    ar: 'بلا تتبّع — استعِدْه على أي جهاز من أجهزتك',
   },
   planMonthly: { en: 'Monthly', ar: 'شهري' },
   planYearly: { en: 'Yearly', ar: 'سنوي' },
@@ -532,23 +558,13 @@ export const STRINGS = {
   claiming: { en: 'Activating…', ar: 'جارٍ التفعيل…' },
   claimed: { en: 'Activated ✓', ar: 'تم التفعيل ✓' },
 
-  premiumNoAds: { en: 'Remove all ads', ar: 'إزالة كل الإعلانات' },
-
-  // locked content — rewarded unlock (free users only)
+  // locked content
   lockTitle: { en: 'This one is for members', ar: 'هذا المحتوى للمشتركين' },
   lockSub: {
-    en: 'Open it with Premium, or watch one short ad to open it for {hours}.',
-    ar: 'افتحه مع بريميوم، أو شاهد إعلانًا قصيرًا ليبقى مفتوحًا لك {hours}.',
+    en: 'Open it with Premium — everything unlocked.',
+    ar: 'افتحه مع بريميوم — كل المحتوى مفتوح.',
   },
   unlockWithPremium: { en: 'Unlock with Premium', ar: 'افتحه مع بريميوم' },
-  // {hours} → hoursPhrase(), e.g. "24 hours" / "٢٤ ساعة"
-  watchAdUnlock: { en: 'Watch a short ad to unlock this for {hours}', ar: 'شاهد إعلانًا قصيرًا وافتح هذا لمدة {hours}' },
-  goPremiumNoAds: { en: 'Go Premium — everything unlocked, no ads', ar: 'اشترك في بريميوم واستمتع بكل المحتوى بلا إعلانات' },
-  adLoading: { en: 'Getting a short ad ready…', ar: 'نُجهّز إعلانًا قصيرًا…' },
-  adNoFill: { en: 'No ad available right now, please try again later', ar: 'لا يتوفّر إعلان الآن، جرّب مرة أخرى بعد قليل' },
-  adDailyCap: { en: 'Daily limit reached — unlock everything with Premium', ar: 'وصلتَ إلى الحدّ اليومي — افتح كل شيء مع بريميوم' },
-  adNotNow: { en: 'Not now', ar: 'ليس الآن' },
-  adPrivacyChoices: { en: 'Ad privacy choices', ar: 'خيارات خصوصية الإعلانات' },
 
   // descent rationale
   descentWhy: { en: 'Why this path', ar: 'لماذا هذا المسار' },
@@ -616,22 +632,3 @@ export function arabicDigits(n: number): string {
   return String(n).replace(/[0-9]/g, (d) => AR_DIGITS[Number(d)]);
 }
 
-/** "24 hours" / "٢٤ ساعة" — Arabic follows number–noun agreement. */
-export function hoursPhrase(h: number, lang: Lang): string {
-  if (lang === 'en') return h === 1 ? '1 hour' : `${h} hours`;
-  if (h === 1) return 'ساعة واحدة';
-  if (h === 2) return 'ساعتين';
-  if (h <= 10) return `${arabicDigits(h)} ساعات`;
-  return `${arabicDigits(h)} ساعة`;
-}
-
-/**
- * Small "time left" badge for a temporarily unlocked item: "18h left" /
- * "متاح لمدة ١٨ ساعة". Rounds up, so it never claims less time than remains.
- * Arabic follows the number–noun agreement rules (ساعة / ساعتين / ساعات).
- */
-export function hoursLeftLabel(remainingMs: number, lang: Lang): string {
-  if (remainingMs < 60 * 60 * 1000) return lang === 'ar' ? 'متاح لأقل من ساعة' : '<1h left';
-  const h = Math.ceil(remainingMs / (60 * 60 * 1000));
-  return lang === 'en' ? `${h}h left` : `متاح لمدة ${hoursPhrase(h, lang)}`;
-}

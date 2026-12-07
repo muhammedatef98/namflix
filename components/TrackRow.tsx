@@ -8,11 +8,10 @@ import { SoundArt } from '@/components/SoundArt';
 import type { SoundTrack } from '@/lib/mediaLibrary';
 
 function TrackCard({ track }: { track: SoundTrack }) {
-  const { open, isLocked, unlockBadge } = useFeatureGate();
+  const { open, isLocked } = useFeatureGate();
   const { tc, isRTL } = useLocale();
   const route = `/player/${track.id}`;
   const locked = isLocked(route);
-  const badge = unlockBadge(route);
 
   return (
     <Pressable
@@ -29,11 +28,7 @@ function TrackCard({ track }: { track: SoundTrack }) {
           <View style={styles.durationPill}>
             <Text style={styles.durationText}>{tc(track.duration)}</Text>
           </View>
-          {badge ? (
-            <View style={styles.timePill}>
-              <Text style={styles.timeText}>{badge}</Text>
-            </View>
-          ) : locked && (
+          {locked && (
             <View style={styles.lockPill}>
               <Svg width={11} height={11} viewBox="0 0 24 24">
                 <Path d="M7 10 V7 a5 5 0 0 1 10 0 V10" stroke="#F2C9A6" strokeWidth={2.4} fill="none" strokeLinecap="round" />
@@ -120,14 +115,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: 'rgba(10,5,3,0.55)',
   },
-  timePill: {
-    backgroundColor: 'rgba(10,5,3,0.55)',
-    borderRadius: 999,
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    flexShrink: 1,
-  },
-  timeText: { color: '#E0A878', fontSize: 10, lineHeight: 15 },
   durationText: { color: NightPalette.textPrimary, fontSize: 10, lineHeight: 15 },
   title: { color: '#F2C9A6', fontSize: 15, fontFamily: FONT.bold, lineHeight: 22 },
   subtitle: { color: '#E0A878', fontSize: 11, marginTop: 3, lineHeight: 17 },

@@ -5,6 +5,7 @@ import Animated, {
   useAnimatedStyle,
   withTiming,
   Easing,
+  useReducedMotion,
 } from 'react-native-reanimated';
 import Svg, {
   Defs,
@@ -139,6 +140,9 @@ function Meteor({ initialDelay }: { initialDelay: number }) {
  * through. Absolute-fills its parent behind content; never intercepts touches.
  */
 export function StarField({ opacity = 0.5 }: { opacity?: number }) {
+  // Respect the OS "Reduce Motion" setting: keep the calm static stars, but
+  // drop the streaking meteors so nothing darts across the screen at bedtime.
+  const reduceMotion = useReducedMotion();
   return (
     <View pointerEvents="none" style={StyleSheet.absoluteFill}>
       {STARS.map(([x, y, s], i) => (
@@ -156,9 +160,10 @@ export function StarField({ opacity = 0.5 }: { opacity?: number }) {
           }}
         />
       ))}
-      {Array.from({ length: METEOR_COUNT }).map((_, i) => (
-        <Meteor key={i} initialDelay={2000 + i * 4000 + Math.random() * 3000} />
-      ))}
+      {!reduceMotion &&
+        Array.from({ length: METEOR_COUNT }).map((_, i) => (
+          <Meteor key={i} initialDelay={2000 + i * 4000 + Math.random() * 3000} />
+        ))}
     </View>
   );
 }

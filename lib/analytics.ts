@@ -4,18 +4,12 @@
  * provider in one place with `setAnalyticsSink()` (and update the privacy
  * policy / store data-safety forms when you do).
  *
- * These events exist to compare ad revenue against subscription conversion.
+ * These events exist to understand paywall and subscription conversion.
  */
 
 export type PurchaseSource = 'lock_screen' | 'paywall' | 'cap_message';
 
 export type AnalyticsEvents = {
-  rewarded_offer_shown: { item_id: string };
-  rewarded_started: { item_id: string };
-  rewarded_completed: { item_id: string };
-  rewarded_failed: { item_id: string; reason: string };
-  rewarded_daily_cap_hit: { item_id: string; cap: number };
-  interstitial_shown: { trigger: string };
   paywall_opened_from_lock: { item_id: string; source: PurchaseSource };
   purchase_completed: { plan: string; source: PurchaseSource };
 };
