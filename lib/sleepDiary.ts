@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { nightKey } from '@/lib/nightTracking';
+import { socialJetlag, type JetlagResult, type MidsleepNight } from '@/lib/socialJetlag';
 
 /**
  * Sleep diary — the measurement at the heart of CBT-I.
@@ -34,6 +35,17 @@ export interface DiaryEntry {
   se: number | null;
   tib?: number;
   tst?: number;
+  /** Bedtime and sleep latency, kept so mid-sleep (social jetlag) can be computed. */
+  bedMin?: number;
+  latencyMin?: number;
+  /** True when the morning after this night was a day off. */
+  freeDay?: boolean;
+}
+
+export interface DiaryTiming {
+  bedMin: number;
+  latencyMin: number;
+  freeDay: boolean;
 }
 
 export type EfficiencyBand = 'high' | 'mid' | 'low';
@@ -72,13 +84,30 @@ export async function loadDiary(): Promise<DiaryEntry[]> {
 }
 
 /** Save (or replace) last night's entry. Returns the updated newest-first list. */
-export async function saveDiaryEntry(result: DiaryResult, now: Date = new Date()): Promise<DiaryEntry[]> {
+export async function saveDiaryEntry(
+  result: DiaryResult,
+  timing?: DiaryTiming,
+  now: Date = new Date(),
+): Promise<DiaryEntry[]> {
   // The diary is filled in the morning about the night just ended.
   const yesterday = new Date(now.getTime() - 12 * 60 * 60 * 1000);
   const night = nightKey(yesterday);
-  const entry: DiaryEntry = { night, se: result.se, tib: result.tib, tst: result.tst };
+  const entry: DiaryEntry = { night, se: result.se, tib: result.tib, tst: result.tst, ...timing };
   const rest = (await loadDiary()).filter((e) => e.night !== night);
   const next = [entry, ...rest].slice(0, MAX_ENTRIES);
   await AsyncStorage.setItem(STORE_KEY, JSON.stringify(next));
   return next;
+}
+
+/** Social jetlag over the entries that carry timing data (older entries do not). */
+export function diaryJetlag(entries: readonly DiaryEntry[]): JetlagResult | null {
+  const nights: MidsleepNight[] = entries.flatMap((e) =>
+    typeof e.bedMin === 'number' &&
+    typeof e.latencyMin === 'number' &&
+    typeof e.tst === 'number' &&
+    typeof e.freeDay === 'boolean'
+      ? [{ bedMin: e.bedMin, latencyMin: e.latencyMin, tst: e.tst, freeDay: e.freeDay }]
+      : [],
+  );
+  return socialJetlag(nights);
 }

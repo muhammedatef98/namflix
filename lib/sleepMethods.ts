@@ -289,6 +289,24 @@ export const SLEEP_METHODS: SleepMethod[] = [
     route: '/imagery',
   },
   {
+    id: 'articulatory-suppression',
+    category: 'cognitive',
+    name: L('Silent Repetition', 'التكرار الصامت'),
+    summary: L(
+      'Repeat a meaningless word in your head to crowd out wordy thoughts.',
+      'كرّر في ذهنك كلمة بلا معنى لتزاحم الأفكار الكلامية.',
+    ),
+    how: L(
+      'Every couple of seconds, silently say a short meaningless word such as "the". Do not focus on it or try hard — just keep the rhythm going until you drift.',
+      'كل ثانيتين تقريبًا قُل في ذهنك كلمة قصيرة بلا معنى مثل «ال». لا تركّز عليها ولا تجتهد، بل حافظ على الإيقاع حتى تغفو.',
+    ),
+    evidence: L(
+      'Articulatory suppression (Levey et al., 1991, Behaviour Research and Therapy) occupies the verbal loop of working memory. Evidence is early — a small case series suggesting it may help most with waking in the night.',
+      'الكبت النُّطقي (ليفي وزملاؤه، ١٩٩١) يشغل الحلقة الكلامية في الذاكرة العاملة. والدليل عليه أوّلي: سلسلة حالات صغيرة تشير إلى أنه قد يفيد أكثر عند الاستيقاظ في منتصف الليل.',
+    ),
+    route: '/suppress',
+  },
+  {
     id: 'cognitive-refocusing',
     category: 'cognitive',
     name: L('Articulatory Suppression', 'الكبت النُّطقي'),
@@ -582,7 +600,10 @@ export const SLEEP_METHODS: SleepMethod[] = [
 export const EXTRA_ROUTES: Record<string, string> = {
   'stimulus-control': '/rescue',
   'sleep-restriction': '/window',
-  'cognitive-restructuring': '/worry',
+  'cognitive-restructuring': '/beliefs',
+  'warm-bath': '/bath',
+  'caffeine-cutoff': '/caffeine',
+  'fixed-wake-time': '/diary',
   diaphragmatic: '/breathe',
   autogenic: '/autogenic',
   'body-scan': '/bodyscan',

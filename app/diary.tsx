@@ -14,8 +14,10 @@ import { Chevron } from '@/components/Chevron';
 import { ChipRow, type ChipOption } from '@/components/ChipRow';
 import { NightPalette, FONT, KICKER_TRACKING } from '@/constants/theme';
 import { arNum, formatDuration, formatHour } from '@/lib/clock';
+import { NOTABLE_JETLAG_MIN } from '@/lib/socialJetlag';
 import {
   averageEfficiency,
+  diaryJetlag,
   efficiencyBand,
   loadDiary,
   saveDiaryEntry,
@@ -48,6 +50,7 @@ export default function DiaryScreen() {
   const [wakeM, setWakeM] = useState(0);
   const [latency, setLatency] = useState(20);
   const [awake, setAwake] = useState(10);
+  const [freeDay, setFreeDay] = useState(false);
   const [entries, setEntries] = useState<DiaryEntry[]>([]);
   const [saved, setSaved] = useState(false);
 
@@ -86,6 +89,11 @@ export default function DiaryScreen() {
   );
   const band = result.se === null ? null : efficiencyBand(result.se);
   const avg = averageEfficiency(entries, AVG_NIGHTS);
+  const jetlag = diaryJetlag(entries);
+  const dayOpts: ChipOption<boolean>[] = [
+    { value: false, label: t('diaryDayWork') },
+    { value: true, label: t('diaryDayFree') },
+  ];
 
   const touch = <T,>(set: (v: T) => void) => (v: T) => {
     set(v);
@@ -95,7 +103,8 @@ export default function DiaryScreen() {
   const save = async () => {
     if (result.se === null) return;
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
-    setEntries(await saveDiaryEntry(result));
+    const timing = { bedMin: bedH * 60 + bedM, latencyMin: latency, freeDay };
+    setEntries(await saveDiaryEntry(result, timing));
     setSaved(true);
   };
 
@@ -125,6 +134,9 @@ export default function DiaryScreen() {
 
           {q('diaryQAwake')}
           <ChipRow options={durationOpts} selected={awake} onSelect={touch(setAwake)} accent={accent} isRTL={isRTL} />
+
+          {q('diaryQDay')}
+          <ChipRow options={dayOpts} selected={freeDay} onSelect={touch(setFreeDay)} accent={accent} isRTL={isRTL} />
 
           {/* Result */}
           <View style={[styles.result, { borderColor: accent }]}>
@@ -179,7 +191,25 @@ export default function DiaryScreen() {
             </Pressable>
           </View>
 
+          {/* Social jetlag: work-day vs free-day mid-sleep */}
+          <View style={styles.avgCard}>
+            <View style={[styles.avgRow, isRTL && styles.rowRTL]}>
+              <Text style={[styles.avgLabel, isRTL && styles.textRTL]}>{t('jetlagLabel')}</Text>
+              {jetlag !== null && (
+                <Text style={[styles.avgValue, { color: accent }]}>{formatDuration(jetlag.minutes, ar)}</Text>
+              )}
+            </View>
+            <Text style={[styles.avgEmpty, isRTL && styles.textRTL]}>
+              {jetlag === null
+                ? t('jetlagNoData')
+                : jetlag.minutes >= NOTABLE_JETLAG_MIN
+                  ? t('jetlagHigh')
+                  : t('jetlagLow')}
+            </Text>
+          </View>
+
           <Text style={[styles.evidence, isRTL && styles.textRTL]}>{t('diaryEvidence')}</Text>
+          <Text style={[styles.evidence, isRTL && styles.textRTL]}>{t('jetlagEvidence')}</Text>
         </ScrollView>
       </SafeAreaView>
     </LinearGradient>

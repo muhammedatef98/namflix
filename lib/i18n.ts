@@ -831,6 +831,101 @@ export const STRINGS = {
 
   // tools — new habits group
   toolsGroupHabits: { en: 'Nightly habits', ar: 'عادات الليل' },
+  // ── Sleep-belief check ──────────────────────────────────────────────────
+  toolBeliefsTitle: { en: 'Sleep Beliefs', ar: 'معتقدات النوم' },
+  toolBeliefsSub: {
+    en: 'Rethink the ideas that keep sleep anxious',
+    ar: 'راجِع الأفكار التي تُبقي نومك قلِقًا',
+  },
+  beliefsTitle: { en: 'What do you believe about sleep?', ar: 'بمَ تؤمن عن النوم؟' },
+  beliefsSub: {
+    en: 'Rate how true each statement feels to you. Wherever you agree strongly, a reframe grounded in sleep science opens beneath it.',
+    ar: 'قيّم مدى صدق كل عبارة عندك. وحيثما وافقتَ بقوة، ينفتح تحتها ردٌّ قائم على علم النوم.',
+  },
+  beliefAgree0: { en: 'Not at all', ar: 'إطلاقًا' },
+  beliefAgree1: { en: 'A little', ar: 'قليلًا' },
+  beliefAgree2: { en: 'Somewhat', ar: 'إلى حدٍّ ما' },
+  beliefAgree3: { en: 'Mostly', ar: 'غالبًا' },
+  beliefAgree4: { en: 'Completely', ar: 'تمامًا' },
+  beliefsProgress: { en: '{done} of {total} rated', ar: 'قيّمتَ {done} من {total}' },
+  beliefReframeLabel: { en: 'A more accurate view', ar: 'نظرة أدقّ' },
+  beliefsSummaryNone: {
+    en: 'None of these beliefs has a strong hold on you — a solid footing for sleep.',
+    ar: 'لا يتملّكك أيٌّ من هذه المعتقدات بقوة، وهذا أساس متين للنوم.',
+  },
+  beliefsSummarySome: {
+    en: '{n} of these beliefs hold you strongly. Reread their reframes on hard nights — loosening them lowers the arousal that keeps you awake.',
+    ar: 'يتملّكك {n} من هذه المعتقدات بقوة. أعِد قراءة الردود عليها في الليالي الصعبة، فتخفيف قبضتها يخفّض الاستثارة التي تُبقيك مستيقظًا.',
+  },
+  beliefsEvidence: {
+    en: 'Questioning unhelpful sleep beliefs is the cognitive half of CBT-I. In a study of 1,384 people, those with insomnia held these beliefs more strongly than good sleepers (Carney et al., 2010). These statements are written for Namflix; this is a self-check, not a diagnosis.',
+    ar: 'مراجعة المعتقدات غير المفيدة عن النوم هي النصف المعرفي من العلاج المعرفي السلوكي للأرق. ففي دراسة شملت ١٣٨٤ شخصًا كان المصابون بالأرق أشدّ تمسّكًا بهذه المعتقدات من جيّدي النوم (كارني وزملاؤه، ٢٠١٠). صيغت هذه العبارات لنامفلكس، وهي فحص ذاتي لا تشخيص.',
+  },
+
+  // ── Warm-bath timer ─────────────────────────────────────────────────────
+  toolBathTitle: { en: 'Warm-Bath Timer', ar: 'موعد الحمّام الدافئ' },
+  toolBathSub: { en: 'The right window to warm up, then cool into sleep', ar: 'النافذة الصحيحة لتدفأ ثم تبرد نحو النوم' },
+  bathTitle: { en: 'Warm-bath timer', ar: 'موعد الحمّام الدافئ' },
+  bathSub: {
+    en: 'A warm shower or bath at the right hour helps your body drop its core temperature — the same signal it uses to start sleep.',
+    ar: 'حمّام أو دُش دافئ في الساعة المناسبة يساعد جسدك على خفض حرارته الداخلية، وهي الإشارة نفسها التي يبدأ بها النوم.',
+  },
+  bathResultLabel: { en: 'Step in between', ar: 'ادخل الحمّام بين' },
+  bathTempLabel: { en: 'water temperature', ar: 'حرارة الماء' },
+  bathTempValue: { en: '{min}–{max} °C', ar: '{min} إلى {max}°' },
+  bathDurationValue: { en: '{n} min', ar: '{n} دقائق' },
+  bathDurationLabel: { en: 'at least', ar: 'على الأقل' },
+  bathWhy: {
+    en: 'Warm water draws blood to your hands and feet. Afterwards they shed heat, your core cools, and sleep comes more easily. Too close to bed and you are still warm — that is why the window ends an hour before.',
+    ar: 'يجذب الماء الدافئ الدم إلى يديك وقدميك، فتطرحان الحرارة بعد ذلك وتبرد حرارتك الداخلية ويأتي النوم أسهل. أمّا قُرب موعد النوم فتبقى دافئًا، ولهذا تنتهي النافذة قبله بساعة.',
+  },
+  bathEvidence: {
+    en: 'A meta-analysis of 17 studies (Haghayegh et al., 2019, Sleep Medicine Reviews) found water at 40–42.5 °C, 1–2 hours before bed, for as little as 10 minutes, shortened the time to fall asleep and improved sleep quality.',
+    ar: 'وجد تحليل بَعدي لسبع عشرة دراسة (هاغاييغ وزملاؤه، ٢٠١٩) أن الماء بحرارة ٤٠ إلى ٤٢٫٥ درجة، قبل النوم بساعة إلى ساعتين، ولعشر دقائق فقط، قصّر زمن الدخول في النوم وحسّن جودته.',
+  },
+
+  // ── Social jetlag (diary) ───────────────────────────────────────────────
+  diaryQDay: { en: 'Was this morning a work day or a day off?', ar: 'هل كان صباح اليوم يوم عمل أم يوم عطلة؟' },
+  diaryDayWork: { en: 'Work / study', ar: 'عمل أو دراسة' },
+  diaryDayFree: { en: 'Day off', ar: 'عطلة' },
+  jetlagLabel: { en: 'Social jetlag', ar: 'فارق التوقيت الاجتماعي' },
+  jetlagNoData: {
+    en: 'Log at least two work days and two days off to see how far your body clock shifts between them.',
+    ar: 'سجّل يومَي عمل ويومَي عطلة على الأقل لترى كم تنزاح ساعتك البيولوجية بينها.',
+  },
+  jetlagHigh: {
+    en: 'Your sleep shifts by more than an hour on days off — like flying across time zones every weekend. Keep your wake time within an hour on days off.',
+    ar: 'ينزاح نومك أكثر من ساعة في أيام العطلة، كأنك تسافر عبر المناطق الزمنية كل أسبوع. أبقِ موعد استيقاظك في العطلة ضمن ساعة من موعده المعتاد.',
+  },
+  jetlagLow: {
+    en: 'Your rhythm stays steady between work days and days off — keep it that way.',
+    ar: 'إيقاعك ثابت بين أيام العمل وأيام العطلة، فحافظ عليه.',
+  },
+  jetlagEvidence: {
+    en: 'Social jetlag is the gap between your mid-sleep on days off and on work days. Larger gaps are linked to poorer sleep and wellbeing (Wittmann, Roenneberg et al., 2006). Simplified from the Munich ChronoType Questionnaire.',
+    ar: 'فارق التوقيت الاجتماعي هو الفرق بين منتصف نومك في أيام العطلة وفي أيام العمل، وترتبط الفروق الكبيرة بنوم أسوأ وراحة نفسية أقلّ (ويتمان وروينبرغ وزملاؤهما، ٢٠٠٦). وهو هنا مبسّط عن استبيان ميونخ للنمط الزمني.',
+  },
+
+  // ── Silent repetition (articulatory suppression) ────────────────────────
+  toolSuppressTitle: { en: 'Silent Repetition', ar: 'التكرار الصامت' },
+  toolSuppressSub: { en: 'Fill the inner voice so thoughts cannot run', ar: 'اشغل الصوت الداخلي فلا تجري الأفكار' },
+  suppressTitle: { en: 'Silent repetition', ar: 'التكرار الصامت' },
+  suppressBadge: { en: 'Experimental', ar: 'تجريبي' },
+  suppressLead: {
+    en: 'Each time the word glows, say it once in your head — no meaning, no effort, just the word. Keep going until you drift.',
+    ar: 'كلما توهّجت الكلمة قُلها مرة في ذهنك، بلا معنى ولا جهد، مجرّد الكلمة. واصِل حتى تغفو.',
+  },
+  suppressStart: { en: 'Begin', ar: 'ابدأ' },
+  suppressStop: { en: 'Stop', ar: 'إيقاف' },
+  suppressHint: { en: 'repeat silently · tap to stop', ar: 'كرّرها بصمت · المس للإيقاف' },
+  suppressScience: {
+    en: 'Racing thoughts are mostly made of words, and they use the "inner voice" of working memory. Repeating a meaningless word occupies that voice, so wordy worries have less room to run.',
+    ar: 'الأفكار المتسارعة مصنوعة في أغلبها من كلمات، وتستعمل «الصوت الداخلي» في الذاكرة العاملة. وتكرار كلمة بلا معنى يشغل هذا الصوت، فلا يبقى للهموم الكلامية مجال واسع لتجري.',
+  },
+  suppressBasis: {
+    en: 'Articulatory suppression — Levey et al., 1991, Behaviour Research and Therapy, based on Baddeley’s working-memory model. Evidence is early (a small case series), so treat it as an experiment.',
+    ar: 'الكبت النُّطقي — ليفي وزملاؤه، ١٩٩١، مستندًا إلى نموذج الذاكرة العاملة لبادلي. والدليل عليه أوّلي (سلسلة حالات صغيرة)، فتعامَل معه بوصفه تجربة.',
+  },
 } as const;
 
 export type StringKey = keyof typeof STRINGS;

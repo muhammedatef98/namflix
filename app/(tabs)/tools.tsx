@@ -29,15 +29,18 @@ const GROUPS: { headingKey: string; tools: ToolEntry[] }[] = [
     tools: [
       { titleKey: 'toolWinddownTitle', subKey: 'toolWinddownSub', route: '/winddown' },
       { titleKey: 'toolCaffeineTitle', subKey: 'toolCaffeineSub', route: '/caffeine' },
+      { titleKey: 'toolBathTitle', subKey: 'toolBathSub', route: '/bath' },
     ],
   },
   {
     headingKey: 'toolsGroupMind',
     tools: [
+      { titleKey: 'toolBeliefsTitle', subKey: 'toolBeliefsSub', route: '/beliefs' },
       { titleKey: 'toolShuffleTitle', subKey: 'toolShuffleSub', route: '/shuffle' },
       { titleKey: 'toolImageryTitle', subKey: 'toolImagerySub', route: '/imagery' },
       { titleKey: 'toolParadoxTitle', subKey: 'toolParadoxSub', route: '/paradox' },
       { titleKey: 'toolCountTitle', subKey: 'toolCountSub', route: '/count' },
+      { titleKey: 'toolSuppressTitle', subKey: 'toolSuppressSub', route: '/suppress' },
       { titleKey: 'toolWorryTitle', subKey: 'toolWorrySub', route: '/worry' },
     ],
   },

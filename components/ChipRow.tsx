@@ -14,19 +14,27 @@ type Props<T> = {
   accent: string;
   isRTL: boolean;
   label?: string; // accessible group name
+  /** 'segmented' keeps every option on one row at equal width (for scales). */
+  variant?: 'wrap' | 'segmented';
 };
 
 /** A wrap-row of single-select pills — the app's standard picker. */
-export function ChipRow<T extends string | number>({
+export function ChipRow<T extends string | number | boolean>({
   options,
   selected,
   onSelect,
   accent,
   isRTL,
   label,
+  variant = 'wrap',
 }: Props<T>) {
+  const seg = variant === 'segmented';
   return (
-    <View accessibilityRole="radiogroup" accessibilityLabel={label} style={[styles.row, isRTL && styles.rowRTL]}>
+    <View
+      accessibilityRole="radiogroup"
+      accessibilityLabel={label}
+      style={[styles.row, seg && styles.rowSeg, isRTL && styles.rowRTL]}
+    >
       {options.map((o) => {
         const on = o.value === selected;
         return (
@@ -40,11 +48,14 @@ export function ChipRow<T extends string | number>({
             }}
             style={({ pressed }) => [
               styles.chip,
+              seg && styles.chipSeg,
               on && { backgroundColor: accent, borderColor: accent },
               pressed && styles.pressed,
             ]}
           >
-            <Text style={[styles.text, on && styles.textOn]}>{o.label}</Text>
+            <Text style={[styles.text, seg && styles.textSeg, on && styles.textOn]} numberOfLines={seg ? 2 : undefined}>
+              {o.label}
+            </Text>
           </Pressable>
         );
       })}
@@ -54,6 +65,7 @@ export function ChipRow<T extends string | number>({
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  rowSeg: { flexWrap: 'nowrap', gap: 6 },
   rowRTL: { flexDirection: 'row-reverse' },
   chip: {
     borderRadius: 999,
@@ -64,6 +76,18 @@ const styles = StyleSheet.create({
     paddingHorizontal: 15,
     marginBottom: 8,
   },
+  chipSeg: {
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: 0,
+    minWidth: 0,
+    borderRadius: 14,
+    paddingHorizontal: 2,
+    paddingVertical: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  textSeg: { fontSize: 12.5, lineHeight: 18, textAlign: 'center' },
   pressed: { transform: [{ scale: 0.96 }], opacity: 0.85 },
   text: { color: NightPalette.dimText, fontSize: 14, lineHeight: 21 },
   textOn: { color: NightPalette.voidBlack, fontFamily: FONT.bold },
