@@ -9,7 +9,7 @@ import { useTheme, THEMES } from '@/contexts/ThemeContext';
 import { usePremium } from '@/contexts/PremiumContext';
 import { useFeatureGate } from '@/hooks/useFeatureGate';
 import { useLocale } from '@/contexts/LocaleContext';
-import { NightPalette, FONT, WORDMARK } from '@/constants/theme';
+import { NightPalette, FONT, WORDMARK, KICKER_TRACKING } from '@/constants/theme';
 import { Logo } from '@/components/Logo';
 import { StarField } from '@/components/StarField';
 import { SoundscapeCard } from '@/components/SoundscapeCard';
@@ -163,7 +163,7 @@ export default function HomeScreen() {
           {/* Tip of the night — one practical habit, new each evening */}
           <View style={styles.padded}>
             <View style={[styles.tipCard, { borderColor: accent }]}>
-              <Text style={[styles.tipKicker, { color: accent }, isRTL && styles.textRTL]}>{t('tipOfNight')}</Text>
+              <Text style={[styles.tipKicker, { color: accent }, !isRTL && KICKER_TRACKING, isRTL && styles.textRTL]}>{t('tipOfNight')}</Text>
               <Text style={[styles.tipText, isRTL && styles.textRTL]}>{pick(tip, lang)}</Text>
             </View>
           </View>
@@ -338,7 +338,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(36,17,9,0.6)',
     marginBottom: 14,
   },
-  tipKicker: { fontSize: 11.5, fontFamily: FONT.bold, letterSpacing: 1.2, textTransform: 'uppercase', lineHeight: 18, marginBottom: 6 },
+  tipKicker: { fontSize: 11.5, fontFamily: FONT.bold, lineHeight: 18, marginBottom: 6 },
   tipText: { color: NightPalette.textPrimary, fontSize: 15, lineHeight: 25, fontFamily: FONT.regular },
   showAll: { alignSelf: 'center', paddingVertical: 12, paddingHorizontal: 22, marginTop: 18, borderRadius: 999, borderWidth: 1, borderColor: 'rgba(194,78,26,0.3)' },
   showAllText: { color: NightPalette.dimText, fontSize: 14, fontFamily: FONT.medium, lineHeight: 20 },

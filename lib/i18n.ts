@@ -740,6 +740,97 @@ export const STRINGS = {
   storyTextSize: { en: 'Text size', ar: 'حجم الخط' },
   toolStoriesTitle: { en: 'Stories to read', ar: 'قصص للقراءة' },
   toolStoriesSub: { en: 'Slow, uneventful stories for the last minutes', ar: 'قصص هادئة بلا أحداث للدقائق الأخيرة' },
+
+  // breathe — pacing modes
+  breathePaceResonant: { en: 'Resonant · 6/min', ar: 'رنيني · ٦/دقيقة' },
+  breathePace478: { en: '4·7·8', ar: '٤·٧·٨' },
+  breatheResonantNote: {
+    en: 'Even 5.5-second breaths, in and out — the pace that lifts heart-rate variability most.',
+    ar: 'أنفاسٌ متساوية من خمسٍ ونصف ثانية، شهيقًا وزفيرًا — الإيقاع الذي يرفع تغيّر معدّل ضربات القلب أكثر من غيره.',
+  },
+
+  // sleep diary (CBT-I core — sleep efficiency)
+  toolDiaryTitle: { en: 'Sleep diary', ar: 'مذكّرة النوم' },
+  toolDiarySub: { en: 'Log last night and track your sleep efficiency', ar: 'سجّل ليلتك الماضية وتابع كفاءة نومك' },
+  diaryTitle: { en: 'Last night', ar: 'الليلة الماضية' },
+  diarySub: {
+    en: 'A few taps. Sleep efficiency is the heart of CBT-I — it tells your window when to widen.',
+    ar: 'لمساتٌ قليلة. كفاءة النوم هي محور العلاج المعرفي السلوكي للأرق — وهي التي تُخبر نافذتك متى تتّسع.',
+  },
+  diaryQBed: { en: 'When did you get into bed?', ar: 'متى دخلت الفراش؟' },
+  diaryQWake: { en: 'When did you get up for good?', ar: 'متى نهضت نهائيًّا؟' },
+  diaryQLatency: { en: 'How long to fall asleep?', ar: 'كم استغرقت حتى نمت؟' },
+  diaryQAwake: { en: 'Time awake during the night?', ar: 'كم بقيت مستيقظًا أثناء الليل؟' },
+  diaryMinUnit: { en: 'min', ar: 'دقيقة' },
+  diaryLog: { en: 'Save last night', ar: 'احفظ الليلة الماضية' },
+  diarySaved: { en: 'Saved. Sleep well tonight.', ar: 'تم الحفظ. نَم جيدًا الليلة.' },
+  diaryResultLabel: { en: 'Sleep efficiency', ar: 'كفاءة النوم' },
+  diaryTST: { en: 'Asleep', ar: 'نوم فعلي' },
+  diaryTIB: { en: 'In bed', ar: 'في الفراش' },
+  diaryAvgLabel: { en: '7-night average', ar: 'متوسّط ٧ ليالٍ' },
+  diaryNoData: { en: 'Log a night or two and your average appears here.', ar: 'سجّل ليلةً أو ليلتين ليظهر متوسّطك هنا.' },
+  diaryGuideHigh: {
+    en: 'Above 85% — your sleep is well consolidated. You can widen your window by 15 minutes.',
+    ar: 'فوق ٨٥٪ — نومك متماسك جيدًا. يمكنك توسيع نافذتك خمس عشرة دقيقة.',
+  },
+  diaryGuideMid: {
+    en: '83–85% — hold your current window steady for another week.',
+    ar: '٨٣–٨٥٪ — حافظ على نافذتك الحالية ثابتةً أسبوعًا آخر.',
+  },
+  diaryGuideLow: {
+    en: 'Below 83% — keep your window tight so sleep pressure can build.',
+    ar: 'دون ٨٣٪ — أبقِ نافذتك ضيّقة حتى يتراكم ضغط النوم.',
+  },
+  diaryOpenWindow: { en: 'Adjust your sleep window', ar: 'عدّل نافذة نومك' },
+  diaryEvidence: {
+    en: 'Sleep efficiency = time asleep ÷ time in bed. The core measure behind sleep-restriction therapy.',
+    ar: 'كفاءة النوم = النوم الفعلي ÷ الوقت في الفراش. وهي المقياس الجوهري في علاج تقييد النوم.',
+  },
+
+  // caffeine cutoff
+  toolCaffeineTitle: { en: 'Caffeine cutoff', ar: 'موعد وقف الكافيين' },
+  toolCaffeineSub: { en: 'The last hour to drink coffee tonight', ar: 'آخر ساعة لاحتساء القهوة الليلة' },
+  caffeineTitle: { en: 'Caffeine cutoff', ar: 'موعد وقف الكافيين' },
+  caffeineSub: {
+    en: 'Caffeine has a long tail. Set your bedtime and we’ll find the last safe cup.',
+    ar: 'للكافيين أثرٌ طويل. حدّد موعد نومك ونجد لك آخر فنجانٍ آمن.',
+  },
+  caffeineQBed: { en: 'When do you want to be asleep?', ar: 'متى تريد أن تكون نائمًا؟' },
+  caffeineResultLabel: { en: 'Last caffeine by', ar: 'آخر كافيين قبل' },
+  caffeineWhy: {
+    en: 'Caffeine’s half-life is about 5 hours, so even a cup eight hours before bed leaves about a third of it in your blood at lights-out.',
+    ar: 'عمر النصف للكافيين نحو خمس ساعات، فحتى الفنجان قبل النوم بثماني ساعات يترك نحو ثُلثه في دمك عند إطفاء الضوء.',
+  },
+  caffeineEvidence: {
+    en: 'Caffeine taken even 6 hours before bed measurably cuts total sleep. We use an 8-hour margin to be safe.',
+    ar: 'الكافيين حتى قبل النوم بست ساعات يقلّل مجموع النوم بوضوح. نعتمد هامش ثماني ساعات للأمان.',
+  },
+
+  // wind-down checklist (stimulus control + sleep hygiene)
+  toolWinddownTitle: { en: 'Wind-down', ar: 'التهدئة قبل النوم' },
+  toolWinddownSub: { en: 'A short, science-based pre-sleep routine', ar: 'روتينٌ قصير قبل النوم مبنيٌّ على العلم' },
+  winddownTitle: { en: 'Wind-down', ar: 'التهدئة قبل النوم' },
+  winddownSub: {
+    en: 'Six steps, each one studied. Tap as you go — the list starts fresh each evening.',
+    ar: 'ست خطوات، كلٌّ منها مدروسة. المِس كلًّا منها وأنت تمضي — تبدأ القائمة من جديد كل مساء.',
+  },
+  winddown1: { en: 'Dim the lights an hour before bed', ar: 'خفِّف الإضاءة قبل النوم بساعة' },
+  winddown1Why: { en: 'Bright light at night suppresses melatonin and pushes your clock later.', ar: 'الضوء الساطع ليلًا يُثبِّط الميلاتونين ويؤخّر ساعتك البيولوجية.' },
+  winddown2: { en: 'Cool the room to around 18°C', ar: 'برِّد الغرفة إلى نحو ١٨ درجة' },
+  winddown2Why: { en: 'Your core temperature must fall to start sleep; a cool room helps it drop.', ar: 'يجب أن تنخفض حرارة جسمك الأساسية ليبدأ النوم؛ والغرفة الباردة تعين على ذلك.' },
+  winddown3: { en: 'Put screens away 30 minutes before', ar: 'أبعِد الشاشات قبل النوم بنصف ساعة' },
+  winddown3Why: { en: 'Blue light and alerting content both delay the onset of sleep.', ar: 'الضوء الأزرق والمحتوى المُنبِّه كلاهما يؤخّر بدء النوم.' },
+  winddown4: { en: 'Don’t watch the clock', ar: 'لا تُراقب الساعة' },
+  winddown4Why: { en: 'Checking the time raises arousal and feeds sleep anxiety.', ar: 'النظر إلى الوقت يرفع التيقّظ ويغذّي قلق النوم.' },
+  winddown5: { en: 'Lie down only when sleepy', ar: 'لا تستلقِ إلا حين تنعس' },
+  winddown5Why: { en: 'It keeps the bed a cue for sleep, not for lying awake.', ar: 'يُبقي الفراش إشارةً للنوم لا للاستلقاء مستيقظًا.' },
+  winddown6: { en: 'Awake over 20 minutes? Get up until drowsy', ar: 'مستيقظ أكثر من ٢٠ دقيقة؟ انهض حتى تنعس' },
+  winddown6Why: { en: 'Stimulus control: leaving the bed breaks the link between bed and wakefulness.', ar: 'ضبط المُثير: مغادرة الفراش تكسر الارتباط بين الفراش واليقظة.' },
+  winddownDone: { en: 'All set — lights down, mind down.', ar: 'كل شيء جاهز — خَفَتَ الضوء وهدأ الذهن.' },
+  winddownReset: { en: 'The list starts fresh each evening.', ar: 'تبدأ القائمة من جديد كل مساء.' },
+
+  // tools — new habits group
+  toolsGroupHabits: { en: 'Nightly habits', ar: 'عادات الليل' },
 } as const;
 
 export type StringKey = keyof typeof STRINGS;

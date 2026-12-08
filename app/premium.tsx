@@ -9,7 +9,7 @@ import { StarField } from '@/components/StarField';
 import { Logo } from '@/components/Logo';
 import { TrialTimeline } from '@/components/TrialTimeline';
 import { pick } from '@/lib/i18n';
-import { NightPalette, FONT } from '@/constants/theme';
+import { NightPalette, FONT, KICKER_TRACKING } from '@/constants/theme';
 
 /** The value list shown above the plans — same for every tier. */
 const FEATURE_KEYS = ['premiumFeat1', 'premiumFeat2', 'premiumFeat3', 'premiumFeat4'] as const;
@@ -88,7 +88,7 @@ export default function PremiumScreen() {
               unlocking *their* plan. Only shown when a profile exists. */}
           {planItems.length > 0 && !isPremium && (
             <View style={[styles.planRecap, { borderColor: accent }]}>
-              <Text style={[styles.planRecapKicker, { color: accent }, isRTL && styles.rtl]}>{t('planForYou')}</Text>
+              <Text style={[styles.planRecapKicker, { color: accent }, !isRTL && KICKER_TRACKING, isRTL && styles.rtl]}>{t('planForYou')}</Text>
               {planItems.map((item) => (
                 <Text key={item.route} style={[styles.planRecapItem, isRTL && styles.rtl]}>
                   {`·  ${pick(item.title, lang)}`}
@@ -330,7 +330,7 @@ const styles = StyleSheet.create({
     marginBottom: 18,
     backgroundColor: 'rgba(194,78,26,0.08)',
   },
-  planRecapKicker: { fontSize: 12, fontFamily: FONT.bold, letterSpacing: 1, textTransform: 'uppercase', lineHeight: 18, marginBottom: 6 },
+  planRecapKicker: { fontSize: 12, fontFamily: FONT.bold, lineHeight: 18, marginBottom: 6 },
   planRecapItem: { color: NightPalette.textPrimary, fontSize: 15, lineHeight: 25, fontFamily: FONT.medium },
   includesTitle: {
     color: NightPalette.amber,

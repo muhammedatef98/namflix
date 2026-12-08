@@ -29,7 +29,9 @@ export interface NightRecord {
 export const TOOL_LABEL: Record<string, Localized> = {
   descent: { en: 'Drift', ar: 'السكينة' },
   rescue: { en: 'Night Rescue', ar: 'الإنقاذ الليلي' },
-  breathe: { en: '4·7·8 Breathing', ar: 'تنفّس ٤·٧·٨' },
+  breathe: { en: 'Breathing', ar: 'التنفّس' },
+  stories: { en: 'Stories', ar: 'القصص' },
+  winddown: { en: 'Wind-down', ar: 'التهدئة' },
   pmr: { en: 'Muscle Release', ar: 'ترخية العضلات' },
   bodyscan: { en: 'Body Scan', ar: 'مسح الجسد' },
   grounding: { en: 'Sensory Grounding', ar: 'التأريض الحسّي' },

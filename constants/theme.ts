@@ -33,6 +33,13 @@ export const FONT = {
 } as const;
 
 /**
+ * Small-caps tracking for kicker labels — LATIN ONLY. Letter-spacing breaks
+ * Arabic's cursive joins ("كفاءة النوم" → "كفاءة ا لنوم"), so apply it as
+ * `!isRTL && KICKER_TRACKING`, never in a base style.
+ */
+export const KICKER_TRACKING = { letterSpacing: 1.2, textTransform: 'uppercase' } as const;
+
+/**
  * Display face reserved for the "Namflix" wordmark only. Fraunces is a warm,
  * high-contrast editorial serif with real character — it makes the brand read
  * premium and intentional next to the crescent logo, without touching the

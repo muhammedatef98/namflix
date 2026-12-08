@@ -11,6 +11,7 @@ import { StarField } from '@/components/StarField';
 import { Chevron } from '@/components/Chevron';
 import { NightPalette, FONT } from '@/constants/theme';
 import { useRecordTool } from '@/hooks/useRecordTool';
+import { arNum, formatClock } from '@/lib/clock';
 
 /**
  * Sleep-window calculator — an interactive taste of Sleep Restriction Therapy
@@ -26,9 +27,6 @@ const SLEEP_CHOICES = [5.5, 6, 6.5, 7, 7.5, 8, 8.5];
 const WAKE_HOURS = [4, 5, 6, 7, 8, 9, 10, 11];
 const WAKE_MINUTES = [0, 15, 30, 45];
 
-const AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
-const arNum = (s: string) => s.replace(/[0-9]/g, (d) => AR_DIGITS[Number(d)]);
-
 interface WindowSettings {
   sleepHours: number;
   wakeHour: number;
@@ -36,16 +34,6 @@ interface WindowSettings {
 }
 
 const DEFAULTS: WindowSettings = { sleepHours: 7, wakeHour: 7, wakeMinute: 0 };
-
-function formatClock(totalMinutes: number, ar: boolean): string {
-  const mins = ((totalMinutes % 1440) + 1440) % 1440;
-  const h24 = Math.floor(mins / 60);
-  const m = mins % 60;
-  const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
-  const suffix = ar ? (h24 < 12 ? 'ص' : 'م') : h24 < 12 ? 'AM' : 'PM';
-  const raw = `${h12}:${String(m).padStart(2, '0')}`;
-  return `${ar ? arNum(raw) : raw} ${suffix}`;
-}
 
 export default function WindowScreen() {
   useRecordTool('window');

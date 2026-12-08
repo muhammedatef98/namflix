@@ -1,8 +1,9 @@
 import { View, Text, Pressable, StyleSheet } from 'react-native';
 import Svg, { Path, Rect } from 'react-native-svg';
+import * as Haptics from 'expo-haptics';
 import { useLocale } from '@/contexts/LocaleContext';
 import { useTheme } from '@/contexts/ThemeContext';
-import { NightPalette } from '@/constants/theme';
+import { NightPalette, FONT } from '@/constants/theme';
 
 type Props = {
   title: string;
@@ -48,13 +49,20 @@ export function SoundscapeCard({ title, subtitle, onPress, accent = false, locke
   const { isRTL } = useLocale();
   const { accent: accentColor } = useTheme();
 
+  const press = () => {
+    Haptics.selectionAsync().catch(() => undefined);
+    onPress?.();
+  };
+
   return (
     <Pressable
-      onPress={onPress}
+      onPress={press}
+      accessibilityRole="button"
+      accessibilityLabel={`${title}. ${subtitle}`}
       style={({ pressed }) => [
         styles.card,
         accent && styles.accentCard,
-        accent && { borderColor: accentColor },
+        accent && { borderColor: accentColor, shadowColor: accentColor },
         isRTL && styles.cardRTL,
         pressed && styles.pressed,
       ]}
@@ -90,16 +98,22 @@ const styles = StyleSheet.create({
     paddingHorizontal: 18,
     paddingVertical: 18,
     marginBottom: 16,
-    borderRadius: 18,
+    borderRadius: 20,
     backgroundColor: 'rgba(36,17,9,0.6)',
     borderWidth: 1,
     borderColor: 'rgba(140,42,18,0.3)',
+    // A faintly lit top edge reads as a surface catching light — depth, not decoration.
+    borderTopColor: 'rgba(242,201,166,0.14)',
   },
   accentCard: {
     backgroundColor: 'rgba(74,26,10,0.55)',
+    // Warm glow lifts the featured journeys off the page (shadowColor = accent, set inline).
+    shadowOpacity: 0.28,
+    shadowRadius: 16,
+    shadowOffset: { width: 0, height: 6 },
   },
   cardRTL: { flexDirection: 'row-reverse' },
-  pressed: { opacity: 0.7 },
+  pressed: { transform: [{ scale: 0.98 }], opacity: 0.88 },
   glyph: {
     width: 38,
     height: 38,
@@ -110,7 +124,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(140,42,18,0.12)',
   },
   text: { flex: 1 },
-  title: { fontSize: 16, color: NightPalette.textPrimary, lineHeight: 24 },
+  title: { fontSize: 16, fontFamily: FONT.medium, color: NightPalette.textPrimary, lineHeight: 24 },
   subtitle: { fontSize: 12, color: NightPalette.dimText, marginTop: 2, lineHeight: 18 },
   textRTL: { textAlign: 'right', writingDirection: 'rtl' },
 });

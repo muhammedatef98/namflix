@@ -11,7 +11,7 @@ import { useTheme } from '@/contexts/ThemeContext';
 import { Logo } from '@/components/Logo';
 import { StarField } from '@/components/StarField';
 import { Chevron } from '@/components/Chevron';
-import { NightPalette, FONT } from '@/constants/theme';
+import { NightPalette, FONT, KICKER_TRACKING } from '@/constants/theme';
 import { arabicDigits, pick } from '@/lib/i18n';
 import {
   QUESTIONS,
@@ -87,7 +87,7 @@ export default function WelcomeScreen() {
 
         {question && (
           <Animated.View key={question.key} entering={FadeIn.duration(450)} exiting={FadeOut.duration(150)} style={styles.questionWrap}>
-            <Text style={[styles.kicker, { color: accent }, isRTL && styles.rtl]}>
+            <Text style={[styles.kicker, { color: accent }, !isRTL && KICKER_TRACKING, isRTL && styles.rtl]}>
               {`${t('quizStep')} ${num(step)} ${t('quizOf')} ${num(QUESTIONS.length)}`}
             </Text>
             <Text style={[styles.qTitle, isRTL && styles.rtl]}>{pick(question.title, lang)}</Text>
@@ -115,7 +115,7 @@ export default function WelcomeScreen() {
         {step === PLAN_STEP && (
           <Animated.View key="plan" entering={FadeIn.duration(600)} style={styles.fill}>
             <ScrollView contentContainerStyle={styles.planScroll} showsVerticalScrollIndicator={false}>
-              <Text style={[styles.kicker, { color: accent }, isRTL && styles.rtl]}>{t('planKicker')}</Text>
+              <Text style={[styles.kicker, { color: accent }, !isRTL && KICKER_TRACKING, isRTL && styles.rtl]}>{t('planKicker')}</Text>
               <Text style={[styles.qTitle, isRTL && styles.rtl]}>{t('planTitle')}</Text>
               <Text style={[styles.planSub, isRTL && styles.rtl]}>{t('planSub')}</Text>
               {plan.map((item, i) => (
@@ -173,7 +173,7 @@ const styles = StyleSheet.create({
   body: { color: NightPalette.textPrimary, fontSize: 16, lineHeight: 26, textAlign: 'center', maxWidth: 340 },
   bodySoft: { opacity: 0.7, fontSize: 14, lineHeight: 23 },
   questionWrap: { flex: 1, paddingHorizontal: 24, paddingTop: 40 },
-  kicker: { fontSize: 12, fontFamily: FONT.bold, letterSpacing: 1.2, textTransform: 'uppercase', lineHeight: 18 },
+  kicker: { fontSize: 12, fontFamily: FONT.bold, lineHeight: 18 },
   qTitle: { color: '#F2C9A6', fontSize: 26, fontFamily: FONT.bold, lineHeight: 38, marginTop: 10 },
   options: { marginTop: 28, gap: 12 },
   option: {

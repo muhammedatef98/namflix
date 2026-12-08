@@ -19,8 +19,16 @@ const GROUPS: { headingKey: string; tools: ToolEntry[] }[] = [
       { titleKey: 'toolBoringTitle', subKey: 'toolBoringSub', route: '/boring', accent: true },
       { titleKey: 'toolStoriesTitle', subKey: 'toolStoriesSub', route: '/stories', accent: true },
       { titleKey: 'toolWindowTitle', subKey: 'toolWindowSub', route: '/window' },
+      { titleKey: 'toolDiaryTitle', subKey: 'toolDiarySub', route: '/diary' },
       { titleKey: 'toolInsightsTitle', subKey: 'toolInsightsSub', route: '/insights' },
       { titleKey: 'toolMixerTitle', subKey: 'toolMixerNewSub', route: '/mixer' },
+    ],
+  },
+  {
+    headingKey: 'toolsGroupHabits',
+    tools: [
+      { titleKey: 'toolWinddownTitle', subKey: 'toolWinddownSub', route: '/winddown' },
+      { titleKey: 'toolCaffeineTitle', subKey: 'toolCaffeineSub', route: '/caffeine' },
     ],
   },
   {
