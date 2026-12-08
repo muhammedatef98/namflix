@@ -1,5 +1,3 @@
 {
-  "ios": {
-    "NSUserTrackingUsageDescription": "Namflix is free thanks to a few optional ads. Allowing tracking lets them be more relevant to you — you'll see ads either way, and Premium removes them."
-  }
+  "ios": {}
 }
