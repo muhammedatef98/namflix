@@ -926,6 +926,27 @@ export const STRINGS = {
     en: 'Articulatory suppression — Levey et al., 1991, Behaviour Research and Therapy, based on Baddeley’s working-memory model. Evidence is early (a small case series), so treat it as an experiment.',
     ar: 'الكبت النُّطقي — ليفي وزملاؤه، ١٩٩١، مستندًا إلى نموذج الذاكرة العاملة لبادلي. والدليل عليه أوّلي (سلسلة حالات صغيرة)، فتعامَل معه بوصفه تجربة.',
   },
+
+  // "Right now" card on the home screen — one step that fits the time of day.
+  nowMorning: { en: 'This morning', ar: 'هذا الصباح' },
+  nowDiaryTitle: { en: 'Log last night', ar: 'سجّل ليلتك الماضية' },
+  nowDiarySub: {
+    en: 'One minute while it is fresh. Your diary shows your sleep efficiency and your social jetlag.',
+    ar: 'دقيقة واحدة ما دامت حاضرة في ذهنك. يُظهر لك السجلّ كفاءة نومك وفارق توقيتك الاجتماعي.',
+  },
+  nowAfternoon: { en: 'This afternoon', ar: 'بعد الظهر' },
+  nowCaffeineTitle: { en: 'Your last coffee of the day', ar: 'آخر قهوة في يومك' },
+  nowCaffeineSub: {
+    en: 'Find the latest time caffeine can still clear before your bedtime.',
+    ar: 'اعرف آخر موعد يمكن فيه أن يزول الكافيين من جسمك قبل موعد نومك.',
+  },
+  nowEvening: { en: 'This evening', ar: 'هذا المساء' },
+  nowWinddownTitle: { en: 'Start winding down', ar: 'ابدأ التهدئة' },
+  nowWinddownSub: {
+    en: 'A short routine, the same each night, becomes a cue your body learns to follow.',
+    ar: 'روتين قصير بالخطوات نفسها كل ليلة يصبح إشارة يتعلّم جسدك اتّباعها.',
+  },
+  loadingLabel: { en: 'Loading', ar: 'جارٍ التحميل' },
 } as const;
 
 export type StringKey = keyof typeof STRINGS;

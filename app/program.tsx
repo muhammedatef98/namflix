@@ -8,6 +8,7 @@ import { useLocale } from '@/contexts/LocaleContext';
 import { useTheme } from '@/contexts/ThemeContext';
 import { BackButton } from '@/components/BackButton';
 import { StarField } from '@/components/StarField';
+import { Skeleton } from '@/components/Skeleton';
 import { NightPalette, FONT } from '@/constants/theme';
 import { useRecordTool } from '@/hooks/useRecordTool';
 import {
@@ -77,6 +78,8 @@ export default function ProgramScreen() {
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}>
           <Text style={[styles.title, isRTL && styles.textRTL]}>{t('programTitle')}</Text>
           <Text style={[styles.sub, isRTL && styles.textRTL]}>{t('programSub')}</Text>
+
+          {!loaded && <Skeleton cards={3} />}
 
           {loaded && !progress && (
             <View style={[styles.introCard, { borderColor: accent }]}>

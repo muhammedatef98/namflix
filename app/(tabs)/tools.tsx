@@ -1,4 +1,4 @@
-import { Text, View, ScrollView, StyleSheet } from 'react-native';
+import { Text, ScrollView, StyleSheet } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocale } from '@/contexts/LocaleContext';
@@ -6,6 +6,7 @@ import { useFeatureGate } from '@/hooks/useFeatureGate';
 import { SoundscapeCard } from '@/components/SoundscapeCard';
 import { StarField } from '@/components/StarField';
 import { NightPalette, FONT } from '@/constants/theme';
+import { Reveal } from '@/components/Reveal';
 
 type ToolEntry = { titleKey: string; subKey: string; route: string; accent?: boolean };
 
@@ -68,8 +69,8 @@ export default function ToolsScreen() {
           <Text style={[styles.title, isRTL && styles.textRTL]}>{t('toolsTitle')}</Text>
           <Text style={[styles.sub, isRTL && styles.textRTL]}>{t('toolsSub')}</Text>
 
-          {GROUPS.map((group) => (
-            <View key={group.headingKey}>
+          {GROUPS.map((group, gi) => (
+            <Reveal key={group.headingKey} index={gi}>
               <Text style={[styles.groupHeading, isRTL && styles.textRTL]}>
                 {t(group.headingKey as never)}
               </Text>
@@ -83,7 +84,7 @@ export default function ToolsScreen() {
                   onPress={() => open(tool.route)}
                 />
               ))}
-            </View>
+            </Reveal>
           ))}
         </ScrollView>
       </SafeAreaView>

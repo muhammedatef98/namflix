@@ -89,14 +89,22 @@ export async function saveDiaryEntry(
   timing?: DiaryTiming,
   now: Date = new Date(),
 ): Promise<DiaryEntry[]> {
-  // The diary is filled in the morning about the night just ended.
-  const yesterday = new Date(now.getTime() - 12 * 60 * 60 * 1000);
-  const night = nightKey(yesterday);
+  const night = lastNightKey(now);
   const entry: DiaryEntry = { night, se: result.se, tib: result.tib, tst: result.tst, ...timing };
   const rest = (await loadDiary()).filter((e) => e.night !== night);
   const next = [entry, ...rest].slice(0, MAX_ENTRIES);
   await AsyncStorage.setItem(STORE_KEY, JSON.stringify(next));
   return next;
+}
+
+/** The diary is filled in the morning about the night that has just ended. */
+function lastNightKey(now: Date): string {
+  return nightKey(new Date(now.getTime() - 12 * 60 * 60 * 1000));
+}
+
+/** True when the newest entry is for the night that has just ended. */
+export function hasLoggedLastNight(entries: readonly DiaryEntry[], now: Date = new Date()): boolean {
+  return entries[0]?.night === lastNightKey(now);
 }
 
 /** Social jetlag over the entries that carry timing data (older entries do not). */

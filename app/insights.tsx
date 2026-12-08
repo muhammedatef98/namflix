@@ -7,6 +7,7 @@ import { useLocale } from '@/contexts/LocaleContext';
 import { useTheme } from '@/contexts/ThemeContext';
 import { BackButton } from '@/components/BackButton';
 import { StarField } from '@/components/StarField';
+import { Skeleton } from '@/components/Skeleton';
 import { NightPalette, FONT } from '@/constants/theme';
 import {
   toolStats,
@@ -37,17 +38,20 @@ export default function InsightsScreen() {
   const [totalRated, setTotalRated] = useState(0);
   const [history, setHistory] = useState<NightRecord[]>([]);
   const [summary, setSummary] = useState<SleepSummary | null>(null);
+  // Until storage answers, show placeholders rather than the empty state.
+  const [loaded, setLoaded] = useState(false);
 
   useFocusEffect(
     useCallback(() => {
       let alive = true;
-      void toolStats().then((r) => {
+      void Promise.all([toolStats(), recentNights(), sleepSummary()]).then(([r, n, s]) => {
         if (!alive) return;
         setStats(r.stats);
         setTotalRated(r.totalRated);
+        setHistory(n);
+        setSummary(s);
+        setLoaded(true);
       });
-      void recentNights().then((n) => alive && setHistory(n));
-      void sleepSummary().then((s) => alive && setSummary(s));
       return () => {
         alive = false;
       };
@@ -101,7 +105,9 @@ export default function InsightsScreen() {
             </View>
           )}
 
-          {totalRated === 0 && (
+          {!loaded && <Skeleton cards={3} />}
+
+          {loaded && totalRated === 0 && (
             <View style={styles.emptyBox}>
               <Text style={[styles.emptyText, isRTL && styles.textRTL]}>{t('insightsEmpty')}</Text>
             </View>

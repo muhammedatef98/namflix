@@ -23,6 +23,8 @@ import { SUPPORT_EMAIL } from '@/lib/support';
 import { Chevron } from '@/components/Chevron';
 import { isNightTime, tipForNight } from '@/lib/nightTips';
 import { pick } from '@/lib/i18n';
+import { NowCard } from '@/components/NowCard';
+import { Reveal } from '@/components/Reveal';
 
 const HERO_STARS = [
   [14, 24], [82, 16], [40, 32], [68, 46], [24, 64], [90, 72], [54, 80], [10, 86],
@@ -83,30 +85,22 @@ export default function HomeScreen() {
             </View>
           </View>
 
-          <Text style={[styles.padded, styles.intro, isRTL && styles.textRTL]}>
-            {compact ? t('nightGreeting') : t('homeIntro')}
-          </Text>
+          <Reveal index={0}>
+            <Text style={[styles.padded, styles.intro, isRTL && styles.textRTL]}>
+              {compact ? t('nightGreeting') : t('homeIntro')}
+            </Text>
+          </Reveal>
 
-          {!isPremium && !compact && (
-            <View style={styles.padded}>
-              <Pressable
-                onPress={() => router.push('/premium')}
-                style={({ pressed }) => [styles.premiumBanner, { borderColor: accent }, pressed && styles.heroPressed]}
-              >
-                <View style={[styles.premiumRow, isRTL && styles.rowRTL]}>
-                  <View style={[styles.premiumBadge, { backgroundColor: accent }]}>
-                    <Text style={styles.premiumBadgeText}>{t('premiumBadge')}</Text>
-                  </View>
-                  <Text style={[styles.premiumText, isRTL && styles.textRTL]}>{t('premiumEntry')}</Text>
-                  <Chevron color={accent} isRTL={isRTL} size={18} />
-                </View>
-              </Pressable>
-            </View>
+          {/* Right now — one step that fits the time of day */}
+          {!compact && (
+            <Reveal index={1} style={styles.padded}>
+              <NowCard />
+            </Reveal>
           )}
 
           {/* Resume — pick up the last sound when nothing is playing */}
           {resumeTrack && (
-            <View style={styles.padded}>
+            <Reveal index={2} style={styles.padded}>
               <Pressable
                 onPress={() => router.push(`/player/${resumeTrack.id}`)}
                 accessibilityRole="button"
@@ -123,11 +117,11 @@ export default function HomeScreen() {
                   <Text style={[styles.resumeTitleText, isRTL && styles.textRTL]}>{tc(resumeTrack.title)}</Text>
                 </View>
               </Pressable>
-            </View>
+            </Reveal>
           )}
 
           {/* Hero — Your Path Tonight / مسارك الليلة */}
-          <View style={styles.padded}>
+          <Reveal index={3} style={styles.padded}>
             <Pressable
               onPress={() => open('/descent')}
               style={({ pressed }) => [styles.hero, pressed && styles.heroPressed]}
@@ -158,15 +152,33 @@ export default function HomeScreen() {
                 </View>
               </LinearGradient>
             </Pressable>
-          </View>
+          </Reveal>
+
+          {!isPremium && !compact && (
+            <Reveal index={4} style={styles.padded}>
+              <Pressable
+                onPress={() => router.push('/premium')}
+                style={({ pressed }) => [styles.premiumBanner, { borderColor: accent }, pressed && styles.heroPressed]}
+              >
+                <View style={[styles.premiumRow, isRTL && styles.rowRTL]}>
+                  <View style={[styles.premiumBadge, { backgroundColor: accent }]}>
+                    <Text style={styles.premiumBadgeText}>{t('premiumBadge')}</Text>
+                  </View>
+                  <Text style={[styles.premiumText, isRTL && styles.textRTL]}>{t('premiumEntry')}</Text>
+                  <Chevron color={accent} isRTL={isRTL} size={18} />
+                </View>
+              </Pressable>
+            </Reveal>
+          )}
+
 
           {/* Tip of the night — one practical habit, new each evening */}
-          <View style={styles.padded}>
-            <View style={[styles.tipCard, { borderColor: accent }]}>
+          <Reveal index={5} style={styles.padded}>
+            <View style={styles.tipCard}>
               <Text style={[styles.tipKicker, { color: accent }, !isRTL && KICKER_TRACKING, isRTL && styles.textRTL]}>{t('tipOfNight')}</Text>
               <Text style={[styles.tipText, isRTL && styles.textRTL]}>{pick(tip, lang)}</Text>
             </View>
-          </View>
+          </Reveal>
 
           {/* Morning check-in — the one question that powers the personal map */}
           {!compact && (
@@ -176,7 +188,7 @@ export default function HomeScreen() {
           )}
 
           {/* Night Rescue — the 3 a.m. mode, the app's signature differentiator */}
-          <View style={styles.padded}>
+          <Reveal index={6} style={styles.padded}>
             <Pressable
               onPress={() => open('/rescue')}
               style={({ pressed }) => [styles.rescue, isRTL && styles.rowRTL, pressed && styles.heroPressed]}
@@ -194,7 +206,7 @@ export default function HomeScreen() {
                 <Text style={[styles.rescueSub, isRTL && styles.textRTL]}>{t('rescueEntrySub')}</Text>
               </View>
             </Pressable>
-          </View>
+          </Reveal>
 
           {/* Real sounds stay visible at night — they are what people reach for. */}
           {compact && (
@@ -330,13 +342,13 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   fill: { flex: 1 },
   tipCard: {
-    borderLeftWidth: 0,
+    marginTop: 14,
     borderWidth: 1,
+    borderColor: 'rgba(140,42,18,0.3)',
     borderRadius: 18,
     paddingVertical: 16,
     paddingHorizontal: 18,
     backgroundColor: 'rgba(36,17,9,0.6)',
-    marginBottom: 14,
   },
   tipKicker: { fontSize: 11.5, fontFamily: FONT.bold, lineHeight: 18, marginBottom: 6 },
   tipText: { color: NightPalette.textPrimary, fontSize: 15, lineHeight: 25, fontFamily: FONT.regular },
@@ -370,7 +382,7 @@ const styles = StyleSheet.create({
   exitPressed: { opacity: 0.6 },
   intro: { marginTop: 18, fontSize: 14, lineHeight: 22, color: NightPalette.dimText },
   premiumBanner: {
-    marginTop: 16,
+    marginTop: 14,
     borderRadius: 16,
     borderWidth: 1,
     paddingVertical: 14,
