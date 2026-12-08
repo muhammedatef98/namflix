@@ -28,51 +28,58 @@ export interface ProgramNight {
   route?: string;
 }
 
-const L = (en: string, ar: string): Localized => ({ en, ar });
+const L = (en: string, ar: string, eg?: string): Localized => ({ en, ar, eg });
 
 export const PROGRAM: ProgramNight[] = [
   {
     n: 1,
-    title: L('Just watch', 'راقِب فقط'),
+    title: L('Just watch', 'راقِب فقط', 'راقب بس'),
     action: L(
       'Change nothing tonight. Note roughly when you got into bed, how long falling asleep felt, and when you woke. No precision needed — impressions are enough.',
       'لا تغيّر شيئًا الليلة. لاحِظ تقريبًا متى دخلت السرير، وكم بدا لك زمن الدخول في النوم، ومتى استيقظت. لا حاجة للدقة — الانطباعات تكفي.',
+      'ما تغيّرش حاجة الليلة. لاحظ تقريبًا دخلت السرير إمتى، وحسّيت إنك أخدت قدّ إيه لحد ما نمت، وصحيت إمتى. مش لازم دقّة، الإحساس كفاية.',
     ),
     why: L(
       'CBT-I always begins with a sleep diary: you cannot adjust what you have not measured.',
       'يبدأ العلاج المعرفي السلوكي دائمًا بمذكرة نوم: لا يمكنك ضبط ما لم تقسه.',
+      'العلاج المعرفي السلوكي دايمًا بيبدأ بمذكّرة نوم: ماتقدرش تظبط حاجة ماقستهاش.',
     ),
   },
   {
     n: 2,
-    title: L('Anchor the morning', 'ثبّت الصباح'),
+    title: L('Anchor the morning', 'ثبّت الصباح', 'ثبّت الصبح'),
     action: L(
       'Pick ONE wake-up time you can keep every day — including weekends — and set that alarm now. Tonight, sleep whenever you feel sleepy.',
       'اختر موعد استيقاظ واحدًا تستطيع الالتزام به كل يوم — حتى نهاية الأسبوع — واضبط المنبّه الآن. أما الليلة فنَم متى شعرت بالنعاس.',
+      'اختار ميعاد صحيان واحد تقدر تلتزم بيه كل يوم، حتى في الأجازة، واظبط المنبّه دلوقتي. أمّا الليلة فنام لمّا تنعس.',
     ),
     why: L(
       'A fixed wake time is the strongest single lever on the body clock; bedtime follows it, not the reverse.',
       'موعد الاستيقاظ الثابت أقوى رافعة منفردة لساعة الجسد؛ وموعد النوم يتبعه لا العكس.',
+      'ميعاد الصحيان الثابت أقوى حاجة لوحدها بتظبط ساعة جسمك؛ وميعاد النوم بيمشي وراه مش العكس.',
     ),
   },
   {
     n: 3,
-    title: L('Morning light', 'ضوء الصباح'),
+    title: L('Morning light', 'ضوء الصباح', 'نور الصبح'),
     action: L(
       'Within an hour of waking, get 10–30 minutes of bright light — sunlight if possible, a balcony or window seat counts.',
       'خلال ساعة من استيقاظك، احصل على ١٠–٣٠ دقيقة من ضوء ساطع — الشمس إن أمكن، وتكفي شرفة أو مقعد قرب النافذة.',
+      'في أول ساعة بعد ما تصحى، خد من ١٠ لـ٣٠ دقيقة نور قوي، الشمس لو ينفع، وبلكونة أو كرسي جنب الشبّاك كفاية.',
     ),
     why: L(
       'Morning light advances and stabilises the circadian clock, making sleepiness arrive on time at night.',
       'ضوء الصباح يقدّم الساعة اليومية ويثبّتها، فيصل النعاس في موعده ليلًا.',
+      'نور الصبح بيقدّم ساعتك اليومية ويثبّتها، فالنعاس ييجي في ميعاده بالليل.',
     ),
   },
   {
     n: 4,
-    title: L('Caffeine curfew', 'حظر الكافيين'),
+    title: L('Caffeine curfew', 'حظر الكافيين', 'وقف الكافيين'),
     action: L(
       'No caffeine after roughly 2 p.m. today — coffee, tea, cola, and energy drinks all count.',
       'لا كافيين بعد نحو الثانية ظهرًا اليوم — القهوة والشاي والكولا ومشروبات الطاقة كلها محسوبة.',
+      'مفيش كافيين بعد الساعة ٢ الضهر تقريبًا النهارده، القهوة والشاي والكولا ومشروبات الطاقة كلهم محسوبين.',
     ),
     why: L(
       "Caffeine's half-life is ~5–6 hours; an afternoon cup still occupies its receptors at midnight.",
@@ -81,10 +88,11 @@ export const PROGRAM: ProgramNight[] = [
   },
   {
     n: 5,
-    title: L('The bed is for sleep', 'السرير للنوم'),
+    title: L('The bed is for sleep', 'السرير للنوم', 'السرير للنوم'),
     action: L(
       'From tonight: no phone, work, or eating in bed. Bed = sleep (and intimacy) only. If you want to scroll, do it in a chair.',
       'من الليلة: لا هاتف ولا عمل ولا أكل في السرير. السرير = نوم (وعلاقة زوجية) فقط. إن أردت التصفّح فمن كرسيّ.',
+      'من الليلة: لا موبايل ولا شغل ولا أكل في السرير. السرير = نوم (وعلاقة زوجية) وبس. لو عايز تقلّب في الموبايل اقعد على كرسي.',
     ),
     why: L(
       'Stimulus control (Bootzin, 1972): the brain learns by association — a bed used only for sleep starts triggering sleep.',
@@ -93,7 +101,7 @@ export const PROGRAM: ProgramNight[] = [
   },
   {
     n: 6,
-    title: L('The 20-minute rule', 'قاعدة العشرين دقيقة'),
+    title: L('The 20-minute rule', 'قاعدة العشرين دقيقة', 'قاعدة العشرين دقيقة'),
     action: L(
       "If you're awake and frustrated for what feels like ~20 minutes, leave the bed. Sit in dim light, do something dull, return only when your eyes are heavy.",
       'إذا بقيت مستيقظًا منزعجًا لما يشبه ٢٠ دقيقة، فغادر السرير. اجلس في ضوء خافت، وافعل شيئًا مملًّا، ولا تعُد إلا حين تثقل عيناك.',
@@ -101,27 +109,31 @@ export const PROGRAM: ProgramNight[] = [
     why: L(
       'Lying awake teaches the brain that bed = wakefulness. Leaving breaks the association; sleepiness brings you back honestly.',
       'البقاء مستيقظًا في السرير يعلّم الدماغ أن السرير = يقظة. المغادرة تكسر هذا الاقتران، والنعاس يعيدك بصدق.',
+      'إنك تفضل صاحي في السرير بيعلّم دماغك إن السرير = صحيان. لمّا تقوم بتكسر الربط ده، والنعاس هو اللي بيرجّعك بجد.',
     ),
     route: '/rescue',
   },
   {
     n: 7,
-    title: L('Wind-down hour', 'ساعة التهدئة'),
+    title: L('Wind-down hour', 'ساعة التهدئة', 'ساعة التهدية'),
     action: L(
       'Build a fixed last hour: lights dimmed, screens away or warm-filtered, one quiet routine (shower, reading, stretching) in the same order.',
       'ابنِ ساعة أخيرة ثابتة: أضواء خافتة، وشاشات بعيدة أو بمرشّح دافئ، وروتين هادئ واحد (استحمام، قراءة، تمدّد) بالترتيب نفسه.',
+      'اعمل آخر ساعة ثابتة: نور خافت، وشاشات بعيد أو بفلتر دافي، وروتين هادي واحد (دُش، قراية، فرد جسم) بنفس الترتيب.',
     ),
     why: L(
       'A repeated pre-sleep sequence becomes a conditioned cue — the routine itself starts making you sleepy.',
       'التسلسل المتكرّر قبل النوم يصبح إشارة شرطية — فالروتين نفسه يبدأ بجلب النعاس.',
+      'لمّا تعمل نفس الخطوات كل ليلة قبل النوم بتبقى إشارة، والروتين نفسه بيبدأ يجيب النعاس.',
     ),
   },
   {
     n: 8,
-    title: L('Unload the mind — early', 'أفرِغ العقل مبكرًا'),
+    title: L('Unload the mind — early', 'أفرِغ العقل مبكرًا', 'فضّي دماغك بدري'),
     action: L(
       'Two hours before bed, take 10 minutes with paper: dump every worry and tomorrow-task, and give each one a next step. Close the notebook with the day.',
       'قبل النوم بساعتين، خذ ١٠ دقائق مع ورقة: أفرِغ كل همّ ومهمة غد، واكتب لكلٍّ خطوة تالية. ثم أغلق الدفتر مع اليوم.',
+      'قبل النوم بساعتين، خد ١٠ دقايق مع ورقة: فضّي كل همّ وكل مشوار لبكرة، واكتب لكل واحد الخطوة الجاية. وبعدين اقفل الكشكول مع اليوم.',
     ),
     why: L(
       '"Constructive worry" (scheduled worry time) reliably reduces pre-sleep cognitive arousal in trials.',
@@ -131,10 +143,11 @@ export const PROGRAM: ProgramNight[] = [
   },
   {
     n: 9,
-    title: L('Body night', 'ليلة الجسد'),
+    title: L('Body night', 'ليلة الجسد', 'ليلة الجسم'),
     action: L(
       'In bed tonight, run one full body practice: muscle release or a slow body scan. Nothing else to achieve.',
       'في السرير الليلة، طبّق ممارسة جسدية كاملة واحدة: ترخية العضلات أو مسح الجسد البطيء. لا شيء آخر مطلوب.',
+      'في السرير الليلة، اعمل تمرين جسم واحد كامل: إرخاء العضلات أو مسح الجسم البطيء. مفيش حاجة تانية مطلوبة.',
     ),
     why: L(
       'Relaxation therapies are "standard" treatments in AASM practice parameters for chronic insomnia.',
@@ -144,36 +157,41 @@ export const PROGRAM: ProgramNight[] = [
   },
   {
     n: 10,
-    title: L('Breath night', 'ليلة النفَس'),
+    title: L('Breath night', 'ليلة النفَس', 'ليلة النفَس'),
     action: L(
       'Lights out, then ten slow 4·7·8 cycles — inhale 4, hold 7, exhale 8. If the mind wanders, return to counting.',
       'أطفئ الضوء ثم عشر دورات بطيئة ٤·٧·٨ — شهيق ٤، إمساك ٧، زفير ٨. إن شرد الذهن فعُد إلى العدّ.',
+      'اطفي النور وبعدين عشر لفّات بطيئة ٤·٧·٨: شهيق ٤، كتم ٧، زفير ٨. لو سرحت ارجع للعدّ.',
     ),
     why: L(
       'Long exhalations engage the parasympathetic system and slow the heart — the physiology of "safe to sleep".',
       'الزفير الطويل يشغّل الجهاز نظير الودّي ويبطّئ القلب — وهي فسيولوجيا «الأمان للنوم».',
+      'الزفير الطويل بيشغّل الجهاز اللي بيهدّي الجسم وبيبطّأ القلب، وده إحساس «انت في أمان، نام».',
     ),
     route: '/breathe',
   },
   {
     n: 11,
-    title: L('Quiet the mind', 'تهدئة العقل'),
+    title: L('Quiet the mind', 'تهدئة العقل', 'هدّي دماغك'),
     action: L(
       'Tonight, replace trying-to-sleep with a cognitive tool: the shuffle, one neutral scene, or slow counting. Pick one and stay with it.',
       'الليلة، استبدل محاولةَ النوم بأداة ذهنية: الخلط الذهني، أو مشهد محايد واحد، أو عدّ بطيء. اختر واحدة والزمها.',
+      'الليلة، بدل ما تحاول تنام، استخدم أداة للدماغ: اللخبطة الذهنية، أو منظر محايد واحد، أو عدّ بطيء. اختار واحدة وامسك فيها.',
     ),
     why: L(
       'Racing thought blocks sleep onset; giving attention a boring, low-stakes task lets sleep arrive uninvited.',
       'التفكير المتسارع يمنع بدء النوم؛ ومنح الانتباه مهمة مملّة بلا رهانات يدَع النوم يصل دون دعوة.',
+      'التفكير اللي بيجري بيمنع النوم يبدأ؛ ولمّا تدّي انتباهك حاجة مملّة مالهاش لازمة، النوم بييجي من غير ما تناديه.',
     ),
     route: '/shuffle',
   },
   {
     n: 12,
-    title: L('Right-size the night', 'ضبط حجم الليل'),
+    title: L('Right-size the night', 'ضبط حجم الليل', 'ظبّط طول الليل'),
     action: L(
       'Estimate honestly: how many hours do you actually SLEEP (not lie in bed)? Tonight go to bed only that many hours before your fixed wake time — not earlier. Never under 5½ hours.',
       'قدّر بصدق: كم ساعة تنامها فعلًا (لا التي تقضيها في السرير)؟ الليلة ادخل السرير قبل موعد استيقاظك الثابت بهذا القدر فقط — لا أبكر. ولا تنزل عن ٥ ساعات ونصف أبدًا.',
+      'قدّر بصراحة: بتنام كام ساعة فعلًا (مش اللي بتقضيها في السرير)؟ الليلة ادخل السرير قبل ميعاد صحيانك الثابت بالمدّة دي بس، مش بدري عن كده. وما تنزلش عن ٥ ساعات ونص أبدًا.',
     ),
     why: L(
       'A gentle taste of sleep restriction — the most effective single CBT-I component: less time in bed compresses sleep and deepens it.',
@@ -182,7 +200,7 @@ export const PROGRAM: ProgramNight[] = [
   },
   {
     n: 13,
-    title: L('Befriend the wobble', 'صادِق التعثّر'),
+    title: L('Befriend the wobble', 'صادِق التعثّر', 'صاحب الليلة الوحشة'),
     action: L(
       "Expect a rough night sometimes — it isn't relapse, it's weather. Tonight, if sleep is slow, say: 'resting is enough' and stay with a calm practice instead of fighting.",
       'توقّع ليلة متعثّرة أحيانًا — ليست انتكاسة بل تقلّب جوّ. الليلة، إن تباطأ النوم فقل: «الراحة تكفي» والزم ممارسة هادئة بدل القتال.',
@@ -195,10 +213,11 @@ export const PROGRAM: ProgramNight[] = [
   },
   {
     n: 14,
-    title: L('Your own protocol', 'بروتوكولك الخاص'),
+    title: L('Your own protocol', 'بروتوكولك الخاص', 'البروتوكول بتاعك'),
     action: L(
       'Open your personal map and pick the 2–3 practices with your best record. Write your protocol: fixed wake time + wind-down hour + your top tools. That is your plan now.',
       'افتح خريطتك الشخصية واختر أفضل ممارستين أو ثلاث في سجلّك. اكتب بروتوكولك: موعد استيقاظ ثابت + ساعة تهدئة + أدواتك الأنجح. هذه خطتك الآن.',
+      'افتح خريطتك الشخصية واختار أحسن حاجتين أو تلاتة في سجلّك. اكتب البروتوكول بتاعك: ميعاد صحيان ثابت + ساعة تهدية + الأدوات اللي نفعت معاك. دي خطّتك دلوقتي.',
     ),
     why: L(
       'Maintenance is personalised: what you measured on yourself beats any generic list. If insomnia persists most nights beyond a month, see a clinician for full CBT-I.',

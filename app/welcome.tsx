@@ -12,7 +12,7 @@ import { Logo } from '@/components/Logo';
 import { StarField } from '@/components/StarField';
 import { Chevron } from '@/components/Chevron';
 import { NightPalette, FONT, KICKER_TRACKING } from '@/constants/theme';
-import { arabicDigits, pick } from '@/lib/i18n';
+import { arabicDigits } from '@/lib/i18n';
 import {
   QUESTIONS,
   recommendPlan,
@@ -28,7 +28,7 @@ const PLAN_STEP = QUESTIONS.length + 1;
 
 export default function WelcomeScreen() {
   const router = useRouter();
-  const { t, lang, isRTL } = useLocale();
+  const { t, tc, lang, isRTL } = useLocale();
   const { accent } = useTheme();
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Partial<SleepProfile>>({});
@@ -90,7 +90,7 @@ export default function WelcomeScreen() {
             <Text style={[styles.kicker, { color: accent }, !isRTL && KICKER_TRACKING, isRTL && styles.rtl]}>
               {`${t('quizStep')} ${num(step)} ${t('quizOf')} ${num(QUESTIONS.length)}`}
             </Text>
-            <Text style={[styles.qTitle, isRTL && styles.rtl]}>{pick(question.title, lang)}</Text>
+            <Text style={[styles.qTitle, isRTL && styles.rtl]}>{tc(question.title)}</Text>
             <View style={styles.options}>
               {question.options.map((o) => (
                 <Pressable
@@ -103,7 +103,7 @@ export default function WelcomeScreen() {
                     pressed && { borderColor: accent, backgroundColor: 'rgba(194,78,26,0.16)' },
                   ]}
                 >
-                  <Text style={[styles.optionText, isRTL && styles.rtl]}>{pick(o.label, lang)}</Text>
+                  <Text style={[styles.optionText, isRTL && styles.rtl]}>{tc(o.label)}</Text>
                   <Chevron color={NightPalette.dimText} isRTL={isRTL} size={18} />
                 </Pressable>
               ))}
@@ -124,8 +124,8 @@ export default function WelcomeScreen() {
                     <Text style={[styles.planNumText, { color: accent }]}>{num(i + 1)}</Text>
                   </View>
                   <View style={styles.planText}>
-                    <Text style={[styles.planItemTitle, isRTL && styles.rtl]}>{pick(item.title, lang)}</Text>
-                    <Text style={[styles.planItemWhy, isRTL && styles.rtl]}>{pick(item.why, lang)}</Text>
+                    <Text style={[styles.planItemTitle, isRTL && styles.rtl]}>{tc(item.title)}</Text>
+                    <Text style={[styles.planItemWhy, isRTL && styles.rtl]}>{tc(item.why)}</Text>
                   </View>
                 </View>
               ))}

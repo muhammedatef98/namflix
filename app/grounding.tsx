@@ -14,10 +14,10 @@ import { useRecordTool } from '@/hooks/useRecordTool';
 // Eyes-closed adaptation of 5-4-3-2-1 grounding, tuned for lying in the dark:
 // hearing → touch → breath → whole body.
 const SENSES: { count: number; prompt: Localized }[] = [
-  { count: 4, prompt: { en: 'sounds you can hear, near or far', ar: 'أصوات تسمعها، قريبة أو بعيدة' } },
-  { count: 3, prompt: { en: 'places your body touches the bed', ar: 'مواضع يلامس فيها جسدك السرير' } },
-  { count: 2, prompt: { en: 'slow breaths you can feel moving', ar: 'نفَسان بطيئان تشعر بحركتهما' } },
-  { count: 1, prompt: { en: 'feeling of your whole body, heavy and still', ar: 'إحساس بجسدك كلّه، ثقيلًا ساكنًا' } },
+  { count: 4, prompt: { en: 'sounds you can hear, near or far', ar: 'أصوات تسمعها، قريبة أو بعيدة', eg: 'أصوات سامعها، قريبة أو بعيدة' } },
+  { count: 3, prompt: { en: 'places your body touches the bed', ar: 'مواضع يلامس فيها جسدك السرير', eg: 'أماكن جسمك لامس فيها السرير' } },
+  { count: 2, prompt: { en: 'slow breaths you can feel moving', ar: 'نفَسان بطيئان تشعر بحركتهما', eg: 'نفَسين بالراحة حاسس بحركتهم' } },
+  { count: 1, prompt: { en: 'feeling of your whole body, heavy and still', ar: 'إحساس بجسدك كلّه، ثقيلًا ساكنًا', eg: 'إحساس بجسمك كله، تقيل وهادي' } },
 ];
 
 const AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];

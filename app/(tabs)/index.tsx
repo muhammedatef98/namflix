@@ -22,7 +22,6 @@ import { usePlayback } from '@/contexts/PlaybackContext';
 import { SUPPORT_EMAIL } from '@/lib/support';
 import { Chevron } from '@/components/Chevron';
 import { isNightTime, tipForNight } from '@/lib/nightTips';
-import { pick } from '@/lib/i18n';
 import { NowCard } from '@/components/NowCard';
 import { Reveal } from '@/components/Reveal';
 
@@ -176,7 +175,7 @@ export default function HomeScreen() {
           <Reveal index={5} style={styles.padded}>
             <View style={styles.tipCard}>
               <Text style={[styles.tipKicker, { color: accent }, !isRTL && KICKER_TRACKING, isRTL && styles.textRTL]}>{t('tipOfNight')}</Text>
-              <Text style={[styles.tipText, isRTL && styles.textRTL]}>{pick(tip, lang)}</Text>
+              <Text style={[styles.tipText, isRTL && styles.textRTL]}>{tc(tip)}</Text>
             </View>
           </Reveal>
 

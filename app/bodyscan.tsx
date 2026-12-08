@@ -23,18 +23,18 @@ const KEEP_AWAKE_TAG = 'namflix-bodyscan';
 
 // Toes-to-crown attention cues — no tensing, only soft noticing.
 const CUES: Localized[] = [
-  { en: 'Bring your attention to your toes. Just notice them… and let them soften.', ar: 'انقل انتباهك إلى أصابع قدميك. لاحظها فحسب… ودَعها تلين.' },
-  { en: 'Your feet and ankles. Feel their weight sink into the bed.', ar: 'قدماك وكاحلاك. اشعر بثقلهما يغوص في السرير.' },
-  { en: 'Your calves and shins. Warm, heavy, held.', ar: 'بطّتا ساقيك وقصبتاهما. دافئتان، ثقيلتان، مسنودتان.' },
-  { en: 'Your knees and thighs. Nothing for them to do tonight.', ar: 'ركبتاك وفخذاك. لا شيء عليهما فعله الليلة.' },
-  { en: 'Your hips and lower back. Let the mattress carry them completely.', ar: 'وركاك وأسفل ظهرك. دَع الفراش يحملهما تمامًا.' },
-  { en: 'Your belly. Watch it rise and fall on its own.', ar: 'بطنك. راقبه يعلو ويهبط من تلقاء نفسه.' },
-  { en: 'Your chest and heart. Each breath a little slower.', ar: 'صدرك وقلبك. كلّ نفَسٍ أبطأ قليلًا.' },
-  { en: 'Your hands and fingers. Loose, open, resting.', ar: 'يداك وأصابعك. مرتخية، مفتوحة، مستريحة.' },
-  { en: 'Your arms and shoulders. Let them drop away from your ears.', ar: 'ذراعاك وكتفاك. دَعهما يهبطان بعيدًا عن أذنيك.' },
-  { en: 'Your neck and jaw. Unclench. Let the tongue rest.', ar: 'رقبتك وفكّك. أرخِهما. دَع اللسان يستريح.' },
-  { en: 'Your eyes and forehead. Smooth, quiet, dim.', ar: 'عيناك وجبينك. ناعمان، ساكنان، معتمان.' },
-  { en: 'Your whole body now — one warm, heavy shape. Rest here.', ar: 'جسدك كلّه الآن — كتلة واحدة دافئة ثقيلة. استرِح هنا.' },
+  { en: 'Bring your attention to your toes. Just notice them… and let them soften.', ar: 'انقل انتباهك إلى أصابع قدميك. لاحظها فحسب… ودَعها تلين.', eg: 'ركّز مع صوابع رجلك. لاحظها بس… وسيبها ترتخي.' },
+  { en: 'Your feet and ankles. Feel their weight sink into the bed.', ar: 'قدماك وكاحلاك. اشعر بثقلهما يغوص في السرير.', eg: 'رجليك وكعوبك. حس بتقلهم وهما بيغطسوا في السرير.' },
+  { en: 'Your calves and shins. Warm, heavy, held.', ar: 'بطّتا ساقيك وقصبتاهما. دافئتان، ثقيلتان، مسنودتان.', eg: 'سمانة رجلك وقصبتها. دافيين، تقال، ومسنودين.' },
+  { en: 'Your knees and thighs. Nothing for them to do tonight.', ar: 'ركبتاك وفخذاك. لا شيء عليهما فعله الليلة.', eg: 'ركبك وفخادك. مفيش حاجة مطلوبة منهم الليلة.' },
+  { en: 'Your hips and lower back. Let the mattress carry them completely.', ar: 'وركاك وأسفل ظهرك. دَع الفراش يحملهما تمامًا.', eg: 'وسطك وضهرك من تحت. سيب المرتبة تشيلهم خالص.' },
+  { en: 'Your belly. Watch it rise and fall on its own.', ar: 'بطنك. راقبه يعلو ويهبط من تلقاء نفسه.', eg: 'بطنك. بصّ عليها وهي بتطلع وتنزل لوحدها.' },
+  { en: 'Your chest and heart. Each breath a little slower.', ar: 'صدرك وقلبك. كلّ نفَسٍ أبطأ قليلًا.', eg: 'صدرك وقلبك. كل نفَس أبطأ شوية.' },
+  { en: 'Your hands and fingers. Loose, open, resting.', ar: 'يداك وأصابعك. مرتخية، مفتوحة، مستريحة.', eg: 'إيديك وصوابعك. مرتخية، مفتوحة، مرتاحة.' },
+  { en: 'Your arms and shoulders. Let them drop away from your ears.', ar: 'ذراعاك وكتفاك. دَعهما يهبطان بعيدًا عن أذنيك.', eg: 'دراعاتك وكتافك. سيبهم ينزلوا بعيد عن ودانك.' },
+  { en: 'Your neck and jaw. Unclench. Let the tongue rest.', ar: 'رقبتك وفكّك. أرخِهما. دَع اللسان يستريح.', eg: 'رقبتك وفكّك. ريّحهم. وسيب لسانك يرتاح.' },
+  { en: 'Your eyes and forehead. Smooth, quiet, dim.', ar: 'عيناك وجبينك. ناعمان، ساكنان، معتمان.', eg: 'عينيك وجبهتك. ناعمين، هاديين، ضلمة.' },
+  { en: 'Your whole body now — one warm, heavy shape. Rest here.', ar: 'جسدك كلّه الآن — كتلة واحدة دافئة ثقيلة. استرِح هنا.', eg: 'جسمك كله دلوقتي — حتة واحدة دافية وتقيلة. ارتاح هنا.' },
 ];
 
 export default function BodyScanScreen() {

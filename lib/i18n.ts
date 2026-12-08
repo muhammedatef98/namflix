@@ -5,15 +5,27 @@
  * فصحى (MSA), a first-class language here, not an afterthought.
  */
 
+import { EG_STRINGS } from '@/lib/i18n.eg';
+
 export type Lang = 'en' | 'ar';
+
+/**
+ * How Arabic is written. Fusha is the default; Egyptian colloquial is an
+ * opt-in register. Any text without an Egyptian line falls back to Fusha, and
+ * scientific citations and legal text stay in Fusha on purpose.
+ */
+export type ArabicStyle = 'fusha' | 'eg';
 
 export interface Localized {
   en: string;
   ar: string;
+  /** Optional Egyptian colloquial line. */
+  eg?: string;
 }
 
-/** Resolve a bilingual value for the active language. */
-export function pick(value: Localized, lang: Lang): string {
+/** Resolve a bilingual value for the active language and Arabic style. */
+export function pick(value: Localized, lang: Lang, style: ArabicStyle = 'fusha'): string {
+  if (lang === 'ar' && style === 'eg' && value.eg) return value.eg;
   return value[lang];
 }
 
@@ -951,7 +963,11 @@ export const STRINGS = {
 
 export type StringKey = keyof typeof STRINGS;
 
-export function translate(key: StringKey, lang: Lang): string {
+export function translate(key: StringKey, lang: Lang, style: ArabicStyle = 'fusha'): string {
+  if (lang === 'ar' && style === 'eg') {
+    const eg = EG_STRINGS[key];
+    if (eg) return eg;
+  }
   return STRINGS[key][lang];
 }
 

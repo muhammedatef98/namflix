@@ -30,36 +30,36 @@ export interface Question<T extends string> {
   options: Option<T>[];
 }
 
-const L = (en: string, ar: string): Localized => ({ en, ar });
+const L = (en: string, ar: string, eg?: string): Localized => ({ en, ar, eg });
 
 export const QUESTIONS: [Question<Struggle>, Question<Latency>, Question<Goal>] = [
   {
     key: 'struggle',
-    title: L('What keeps you awake most nights?', 'ما الذي يُبقيك مستيقظًا في أغلب الليالي؟'),
+    title: L('What keeps you awake most nights?', 'ما الذي يُبقيك مستيقظًا في أغلب الليالي؟', 'إيه اللي بيصحّيك أغلب الليالي؟'),
     options: [
-      { id: 'racing', label: L('My mind won’t switch off', 'أفكاري لا تتوقف') },
-      { id: 'anxious', label: L('Worry and tension', 'القلق والتوتر') },
-      { id: 'waking', label: L('I wake up and can’t fall back', 'أستيقظ ليلًا ولا أعود للنوم') },
-      { id: 'schedule', label: L('My sleep schedule is all over', 'مواعيد نومي غير منتظمة') },
+      { id: 'racing', label: L('My mind won’t switch off', 'أفكاري لا تتوقف', 'دماغي مش بتبطّل تفكير') },
+      { id: 'anxious', label: L('Worry and tension', 'القلق والتوتر', 'القلق والتوتر') },
+      { id: 'waking', label: L('I wake up and can’t fall back', 'أستيقظ ليلًا ولا أعود للنوم', 'بصحى بالليل ومابعرفش أرجع أنام') },
+      { id: 'schedule', label: L('My sleep schedule is all over', 'مواعيد نومي غير منتظمة', 'مواعيد نومي ملخبطة') },
     ],
   },
   {
     key: 'latency',
-    title: L('How long does it usually take you to fall asleep?', 'كم يستغرق نومك عادةً بعد أن تستلقي؟'),
+    title: L('How long does it usually take you to fall asleep?', 'كم يستغرق نومك عادةً بعد أن تستلقي؟', 'بتاخد قدّ إيه عادةً لحد ما تنام بعد ما تتمدّد؟'),
     options: [
-      { id: 'under30', label: L('Under 30 minutes', 'أقل من ٣٠ دقيقة') },
-      { id: 'to60', label: L('30 to 60 minutes', 'من ٣٠ إلى ٦٠ دقيقة') },
-      { id: 'over60', label: L('More than an hour', 'أكثر من ساعة') },
+      { id: 'under30', label: L('Under 30 minutes', 'أقل من ٣٠ دقيقة', 'أقل من نص ساعة') },
+      { id: 'to60', label: L('30 to 60 minutes', 'من ٣٠ إلى ٦٠ دقيقة', 'من نص ساعة لساعة') },
+      { id: 'over60', label: L('More than an hour', 'أكثر من ساعة', 'أكتر من ساعة') },
     ],
   },
   {
     key: 'goal',
-    title: L('What would help you most?', 'ما الذي تريده أكثر من غيره؟'),
+    title: L('What would help you most?', 'ما الذي تريده أكثر من غيره؟', 'إيه أكتر حاجة عايزها؟'),
     options: [
-      { id: 'fallFaster', label: L('Fall asleep faster', 'أن أنام أسرع') },
-      { id: 'stayAsleep', label: L('Stay asleep through the night', 'أن يستمر نومي حتى الصباح') },
-      { id: 'calmer', label: L('A calmer mind at bedtime', 'ذهن أهدأ قبل النوم') },
-      { id: 'routine', label: L('A steady sleep routine', 'روتين نوم ثابت') },
+      { id: 'fallFaster', label: L('Fall asleep faster', 'أن أنام أسرع', 'أنام أسرع') },
+      { id: 'stayAsleep', label: L('Stay asleep through the night', 'أن يستمر نومي حتى الصباح', 'أفضل نايم لحد الصبح') },
+      { id: 'calmer', label: L('A calmer mind at bedtime', 'ذهن أهدأ قبل النوم', 'دماغ أهدى قبل النوم') },
+      { id: 'routine', label: L('A steady sleep routine', 'روتين نوم ثابت', 'روتين نوم ثابت') },
     ],
   },
 ];
@@ -73,48 +73,48 @@ export interface PlanItem {
 const ITEMS: Record<string, PlanItem> = {
   shuffle: {
     route: '/shuffle',
-    title: L('Cognitive shuffle', 'الخلط المعرفي'),
-    why: L('Gives a busy mind something dull to hold.', 'يمنح العقل المنشغل شيئًا رتيبًا ينشغل به.'),
+    title: L('Cognitive shuffle', 'الخلط المعرفي', 'اللخبطة الذهنية'),
+    why: L('Gives a busy mind something dull to hold.', 'يمنح العقل المنشغل شيئًا رتيبًا ينشغل به.', 'بيدّي الدماغ المشغولة حاجة مملّة تتلهّى بيها.'),
   },
   worry: {
     route: '/worry',
-    title: L('Worry download', 'تفريغ القلق'),
-    why: L('Parks tomorrow’s thoughts on paper, not in bed.', 'يضع أفكار الغد على الورق لا في السرير.'),
+    title: L('Worry download', 'تفريغ القلق', 'فضّي القلق'),
+    why: L('Parks tomorrow’s thoughts on paper, not in bed.', 'يضع أفكار الغد على الورق لا في السرير.', 'بيحطّ أفكار بكرة على الورق مش في السرير.'),
   },
   breathe: {
     route: '/breathe',
     title: L('4·7·8 breathing', 'تنفّس ٤·٧·٨'),
-    why: L('A long out-breath slows the heart within minutes.', 'الزفير الطويل يُبطئ القلب في دقائق.'),
+    why: L('A long out-breath slows the heart within minutes.', 'الزفير الطويل يُبطئ القلب في دقائق.', 'الزفير الطويل بيهدّي القلب في دقايق.'),
   },
   pmr: {
     route: '/pmr',
-    title: L('Progressive muscle relaxation', 'الاسترخاء العضلي التدريجي'),
-    why: L('Releases the tension worry leaves in the body.', 'يُذيب التوتر الذي يتركه القلق في الجسد.'),
+    title: L('Progressive muscle relaxation', 'الاسترخاء العضلي التدريجي', 'إرخاء العضلات خطوة بخطوة'),
+    why: L('Releases the tension worry leaves in the body.', 'يُذيب التوتر الذي يتركه القلق في الجسد.', 'بيفكّ الشدّ اللي القلق بيسيبه في جسمك.'),
   },
   rescue: {
     route: '/rescue',
-    title: L('3 a.m. Night Rescue', 'إنقاذ الثالثة فجرًا'),
-    why: L('A quiet way back to sleep after waking.', 'طريق هادئ للعودة إلى النوم بعد الاستيقاظ.'),
+    title: L('3 a.m. Night Rescue', 'إنقاذ الثالثة فجرًا', 'إنقاذ الساعة ٣ الفجر'),
+    why: L('A quiet way back to sleep after waking.', 'طريق هادئ للعودة إلى النوم بعد الاستيقاظ.', 'طريقة هادية ترجّعك للنوم بعد ما تصحى.'),
   },
   bodyscan: {
     route: '/bodyscan',
-    title: L('Body scan', 'مسح الجسد'),
-    why: L('Moves attention from thoughts to sensation.', 'ينقل الانتباه من الأفكار إلى الإحساس.'),
+    title: L('Body scan', 'مسح الجسد', 'مسح الجسم'),
+    why: L('Moves attention from thoughts to sensation.', 'ينقل الانتباه من الأفكار إلى الإحساس.', 'بينقل انتباهك من الأفكار للإحساس.'),
   },
   program: {
     route: '/program',
     title: L('14-night CBT-I program', 'برنامج ١٤ ليلة للأرق'),
-    why: L('The first-line treatment for long-term insomnia.', 'العلاج الأول للأرق المزمن.'),
+    why: L('The first-line treatment for long-term insomnia.', 'العلاج الأول للأرق المزمن.', 'أول علاج للأرق المزمن.'),
   },
   window: {
     route: '/window',
-    title: L('Your sleep window', 'نافذة نومك'),
-    why: L('A steady window rebuilds sleep pressure.', 'النافذة الثابتة تُعيد بناء الرغبة في النوم.'),
+    title: L('Your sleep window', 'نافذة نومك', 'شبّاك نومك'),
+    why: L('A steady window rebuilds sleep pressure.', 'النافذة الثابتة تُعيد بناء الرغبة في النوم.', 'الشبّاك الثابت بيرجّع رغبتك في النوم.'),
   },
   descent: {
     route: '/descent',
-    title: L('Your path tonight', 'مسارك الليلة'),
-    why: L('A guided wind-down that ends in sleep.', 'تهدئة موجَّهة تنتهي بالنوم.'),
+    title: L('Your path tonight', 'مسارك الليلة', 'طريقك الليلة'),
+    why: L('A guided wind-down that ends in sleep.', 'تهدئة موجَّهة تنتهي بالنوم.', 'تهدية بتمشّيك لحد ما تنام.'),
   },
 };
 

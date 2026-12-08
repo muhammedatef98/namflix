@@ -9,7 +9,7 @@ import { BackButton } from '@/components/BackButton';
 import { StarField } from '@/components/StarField';
 import { SoundscapeCard } from '@/components/SoundscapeCard';
 import { NightPalette, FONT } from '@/constants/theme';
-import { arabicDigits, pick } from '@/lib/i18n';
+import { arabicDigits } from '@/lib/i18n';
 import { STORIES, storyById } from '@/lib/stories';
 import { useRecordTool } from '@/hooks/useRecordTool';
 
@@ -22,7 +22,7 @@ const DEFAULT_SIZE = 1;
  */
 export default function StoriesScreen() {
   useRecordTool('stories');
-  const { t, lang, isRTL } = useLocale();
+  const { t, tc, lang, isRTL } = useLocale();
   const { accent } = useTheme();
   const [openId, setOpenId] = useState<string | null>(null);
   const [size, setSize] = useState<number>(DEFAULT_SIZE);
@@ -58,8 +58,8 @@ export default function StoriesScreen() {
             {STORIES.map((s) => (
               <SoundscapeCard
                 key={s.id}
-                title={pick(s.title, lang)}
-                subtitle={`${pick(s.teaser, lang)}  ·  ${num(s.minutes)} ${t('storyMinutes')}`}
+                title={tc(s.title)}
+                subtitle={`${tc(s.teaser)}  ·  ${num(s.minutes)} ${t('storyMinutes')}`}
                 onPress={() => setOpenId(s.id)}
               />
             ))}
@@ -73,13 +73,13 @@ export default function StoriesScreen() {
             showsVerticalScrollIndicator={false}
             contentContainerStyle={styles.reader}
           >
-            <Text style={[styles.storyTitle, { color: accent }, isRTL && styles.rtl]}>{pick(story.title, lang)}</Text>
+            <Text style={[styles.storyTitle, { color: accent }, isRTL && styles.rtl]}>{tc(story.title)}</Text>
             {story.paragraphs.map((p, i) => (
               <Text
                 key={i}
                 style={[styles.para, { fontSize, lineHeight: Math.round(fontSize * 1.85) }, isRTL && styles.rtl]}
               >
-                {pick(p, lang)}
+                {tc(p)}
               </Text>
             ))}
             <Text style={[styles.end, { color: accent }]}>· · ·</Text>

@@ -39,7 +39,7 @@ function buzz(soft = false) {
 export default function DescentScreen() {
   useRecordTool('descent');
   const router = useRouter();
-  const { t, tc, lang, isRTL } = useLocale();
+  const { t, tc, lang, arabicStyle, isRTL } = useLocale();
 
   const [phase, setPhase] = useState<Phase>('intro');
   const [stateId, setStateId] = useState<string>(TONIGHT_STATES[0].id);
@@ -141,7 +141,7 @@ export default function DescentScreen() {
       } else if (step.type === 'imagery') {
         finite = imageryScene(lang);
       } else {
-        finite = stepLines(step, lang);
+        finite = stepLines(step, lang, arabicStyle);
       }
 
       const beatMs =
@@ -185,7 +185,7 @@ export default function DescentScreen() {
     );
 
     return clearAll;
-  }, [phase, stepIndex, sequence, lang, clearAll, dim, halo, textOpacity, fadeInBeat]);
+  }, [phase, stepIndex, sequence, lang, arabicStyle, clearAll, dim, halo, textOpacity, fadeInBeat]);
 
   useEffect(() => {
     return () => {

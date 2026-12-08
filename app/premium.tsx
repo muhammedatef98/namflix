@@ -8,7 +8,6 @@ import { BackButton } from '@/components/BackButton';
 import { StarField } from '@/components/StarField';
 import { Logo } from '@/components/Logo';
 import { TrialTimeline } from '@/components/TrialTimeline';
-import { pick } from '@/lib/i18n';
 import { NightPalette, FONT, KICKER_TRACKING } from '@/constants/theme';
 
 /** The value list shown above the plans — same for every tier. */
@@ -29,7 +28,7 @@ function CdSeg({ value, label }: { value: number; label: string }) {
 }
 
 export default function PremiumScreen() {
-  const { t, lang, isRTL } = useLocale();
+  const { t, tc, lang, isRTL } = useLocale();
   const { accent } = useTheme();
   // All purchase / claim / redeem / restore logic and store-derived plan data
   // live in the usePaywall hook; this screen is purely presentational.
@@ -91,7 +90,7 @@ export default function PremiumScreen() {
               <Text style={[styles.planRecapKicker, { color: accent }, !isRTL && KICKER_TRACKING, isRTL && styles.rtl]}>{t('planForYou')}</Text>
               {planItems.map((item) => (
                 <Text key={item.route} style={[styles.planRecapItem, isRTL && styles.rtl]}>
-                  {`·  ${pick(item.title, lang)}`}
+                  {`·  ${tc(item.title)}`}
                 </Text>
               ))}
             </View>

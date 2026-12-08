@@ -23,15 +23,15 @@ import { useRecordTool } from '@/hooks/useRecordTool';
 const REASSURE: Localized[] = [
   {
     en: 'Waking at night is normal. Sleep runs in ~90-minute cycles, and even great sleepers surface between them.',
-    ar: 'الاستيقاظ ليلًا طبيعي. النوم يجري في دورات نحو ٩٠ دقيقة، وحتى النائمون الممتازون يطفون بينها.',
+    ar: 'الاستيقاظ ليلًا طبيعي. النوم يجري في دورات نحو ٩٠ دقيقة، وحتى النائمون الممتازون يطفون بينها.', eg: 'إنك تصحى بالليل ده طبيعي. النوم ماشي في دورات حوالي ٩٠ دقيقة، وحتى اللي نومهم ممتاز بيصحوا شوية بينها.',
   },
   {
     en: "Don't check the time. Clock-watching triggers mental arithmetic and frustration — the two things that keep you up.",
-    ar: 'لا تنظر إلى الساعة. مراقبتها تُشعل حساب الوقت والانزعاج — وهما تحديدًا ما يُبقيك مستيقظًا.',
+    ar: 'لا تنظر إلى الساعة. مراقبتها تُشعل حساب الوقت والانزعاج — وهما تحديدًا ما يُبقيك مستيقظًا.', eg: 'متبصّش في الساعة. لما تراقبها بتبدأ تحسب وتتضايق — وده بالظبط اللي بيصحّيك أكتر.',
   },
   {
     en: 'You need to do nothing. Resting quietly in the dark still restores you — sleep returns when you stop chasing it.',
-    ar: 'لا يلزمك فعل شيء. الراحة الهادئة في الظلام تجدّدك أيضًا — والنوم يعود حين تكفّ عن مطاردته.',
+    ar: 'لا يلزمك فعل شيء. الراحة الهادئة في الظلام تجدّدك أيضًا — والنوم يعود حين تكفّ عن مطاردته.', eg: 'مش لازم تعمل حاجة. إنك ترتاح في هدوء في الضلمة ده كمان بيجدّدك — والنوم بيرجع لما تبطّل تجري وراه.',
   },
 ];
 
@@ -45,26 +45,26 @@ type Path = {
 const PATHS: Path[] = [
   {
     id: 'racing',
-    label: { en: 'My mind is racing', ar: 'عقلي يتسابق' },
-    hint: { en: 'scatter the thoughts', ar: 'بعثِر الأفكار' },
+    label: { en: 'My mind is racing', ar: 'عقلي يتسابق', eg: 'دماغي مش بتبطّل' },
+    hint: { en: 'scatter the thoughts', ar: 'بعثِر الأفكار', eg: 'شتّت الأفكار' },
     route: '/shuffle',
   },
   {
     id: 'tense',
-    label: { en: 'My body is tense or alert', ar: 'جسدي متوتر أو متيقّظ' },
-    hint: { en: 'slow the breath', ar: 'أبطِئ النفَس' },
+    label: { en: 'My body is tense or alert', ar: 'جسدي متوتر أو متيقّظ', eg: 'جسمي مشدود أو صاحي' },
+    hint: { en: 'slow the breath', ar: 'أبطِئ النفَس', eg: 'هدّي نفَسك' },
     route: '/breathe',
   },
   {
     id: 'sound',
-    label: { en: 'I just want a quiet sound', ar: 'أريد صوتًا خافتًا فقط' },
-    hint: { en: 'the lightest rain', ar: 'أخفّ درجات المطر' },
+    label: { en: 'I just want a quiet sound', ar: 'أريد صوتًا خافتًا فقط', eg: 'عايز صوت هادي بس' },
+    hint: { en: 'the lightest rain', ar: 'أخفّ درجات المطر', eg: 'مطر خفيف خالص' },
     route: '/player/rain-soft',
   },
   {
     id: 'long',
-    label: { en: "I've been awake a while, frustrated", ar: 'مستيقظ منذ مدة، ومنزعج' },
-    hint: { en: 'the 20-minute rule', ar: 'قاعدة العشرين دقيقة' },
+    label: { en: "I've been awake a while, frustrated", ar: 'مستيقظ منذ مدة، ومنزعج', eg: 'صاحي من بدري ومتضايق' },
+    hint: { en: 'the 20-minute rule', ar: 'قاعدة العشرين دقيقة', eg: 'قاعدة العشرين دقيقة' },
   },
 ];
 
@@ -72,15 +72,15 @@ const PATHS: Path[] = [
 const STIMULUS_STEPS: Localized[] = [
   {
     en: 'If frustration has built, leave the bed. Sit somewhere else in dim light.',
-    ar: 'إن تراكم الانزعاج، فغادر السرير. اجلس في مكان آخر في ضوء خافت.',
+    ar: 'إن تراكم الانزعاج، فغادر السرير. اجلس في مكان آخر في ضوء خافت.', eg: 'لو الضيق زاد، قوم من السرير. اقعد في مكان تاني في نور خافت.',
   },
   {
     en: 'Do something genuinely dull — no phone scrolling, no bright screens, no snacks.',
-    ar: 'افعل شيئًا مملًّا حقًّا — لا تصفّح للهاتف، ولا شاشات ساطعة، ولا وجبات.',
+    ar: 'افعل شيئًا مملًّا حقًّا — لا تصفّح للهاتف، ولا شاشات ساطعة، ولا وجبات.', eg: 'اعمل حاجة مملة بجد — من غير موبايل، ولا شاشات منوّرة، ولا أكل.',
   },
   {
     en: 'Return to bed only when your eyes feel heavy — not when you decide "it\'s time".',
-    ar: 'عُد إلى السرير فقط حين تثقل عيناك — لا حين تقرّر أن «الوقت قد حان».',
+    ar: 'عُد إلى السرير فقط حين تثقل عيناك — لا حين تقرّر أن «الوقت قد حان».', eg: 'ارجع السرير بس لما عينك تتقل — مش لما تقرر إن «خلاص جه الوقت».',
   },
   {
     en: 'This trains your brain to link the bed with sleep, not with lying awake. It is a core piece of CBT-I (stimulus control, Bootzin 1972).',
