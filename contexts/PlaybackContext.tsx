@@ -13,6 +13,12 @@ import { trackById, type SoundTrack } from '@/lib/mediaLibrary';
 import { playableUri } from '@/lib/offlineAudio';
 import { recordToolUse } from '@/lib/nightTracking';
 import { rememberLastTrack } from '@/lib/lastSession';
+import {
+  RADIO_ROTATE_MINUTES,
+  channelTracks,
+  radioChannelById,
+  type RadioChannelId,
+} from '@/lib/radio';
 
 /**
  * App-wide playback. The player lives here — NOT in the player screen — so a
@@ -46,6 +52,10 @@ type PlaybackValue = {
   setVolume: (v: number) => void;
   /** Sleep timer; pass null (or the active value) to cancel. */
   setTimer: (min: number | null) => void;
+  /** Active radio channel (null when on a single track or silent). */
+  radioChannel: RadioChannelId | null;
+  /** Start a radio channel: plays its tracks in order, rotating every few minutes. */
+  startRadio: (channelId: RadioChannelId) => void;
 };
 
 const PlaybackContext = createContext<PlaybackValue | null>(null);
@@ -56,11 +66,16 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
   const [volume, setVolumeState] = useState(1);
   const [timerMin, setTimerMin] = useState<number | null>(null);
   const [error, setError] = useState(false);
+  const [radioChannel, setRadioChannel] = useState<RadioChannelId | null>(null);
 
   const playerRef = useRef<AudioPlayer | null>(null);
   const subRef = useRef<{ remove: () => void } | null>(null);
   const fadeRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Radio rotation timer + queue, kept in refs so a rotation reads fresh values.
+  const radioRotationRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const radioQueueRef = useRef<string[]>([]);
+  const radioIndexRef = useRef(0);
   const volumeRef = useRef(1);
   const playingRef = useRef(false);
 
@@ -75,6 +90,7 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
     return () => {
       if (fadeRef.current) clearInterval(fadeRef.current);
       if (timerRef.current) clearTimeout(timerRef.current);
+      if (radioRotationRef.current) clearTimeout(radioRotationRef.current);
       subRef.current?.remove();
       playerRef.current?.release();
     };
@@ -100,6 +116,14 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
     setTimerMin(null);
   }, []);
 
+  const clearRadio = useCallback(() => {
+    if (radioRotationRef.current) clearTimeout(radioRotationRef.current);
+    radioRotationRef.current = null;
+    radioQueueRef.current = [];
+    radioIndexRef.current = 0;
+    setRadioChannel(null);
+  }, []);
+
   const applyVolume = useCallback((v: number) => {
     volumeRef.current = v;
     setVolumeState(v);
@@ -109,11 +133,12 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
   const stop = useCallback(() => {
     clearFade();
     clearTimer();
+    clearRadio();
     releasePlayer();
     setError(false);
     setTrack(null);
     setPlaying(false);
-  }, [clearTimer]);
+  }, [clearTimer, clearRadio]);
 
   const startFadeOut = useCallback(() => {
     clearFade();
@@ -176,6 +201,8 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
     (trackId: string) => {
       const next = trackById(trackId);
       if (!next) return;
+      // Picking a specific track means leaving radio — the user chose.
+      clearRadio();
       // Same track already loaded and healthy — just resume.
       if (track?.id === trackId && playerRef.current && !error) {
         if (!playing) {
@@ -186,7 +213,38 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
       }
       loadAndPlay(next);
     },
-    [track, playing, error, loadAndPlay],
+    [track, playing, error, loadAndPlay, clearRadio],
+  );
+
+  // Walk the channel's queue, looping it; rescheduled on every advance.
+  const scheduleRotation = useCallback(() => {
+    if (radioRotationRef.current) clearTimeout(radioRotationRef.current);
+    radioRotationRef.current = setTimeout(() => {
+      const q = radioQueueRef.current;
+      if (q.length === 0) return;
+      radioIndexRef.current = (radioIndexRef.current + 1) % q.length;
+      const next = trackById(q[radioIndexRef.current]);
+      if (next) loadAndPlay(next);
+      scheduleRotation();
+    }, RADIO_ROTATE_MINUTES * 60_000);
+  }, [loadAndPlay]);
+
+  const startRadio = useCallback(
+    (channelId: RadioChannelId) => {
+      const channel = radioChannelById(channelId);
+      if (!channel) return;
+      const queue = channelTracks(channel);
+      if (queue.length === 0) return;
+      // A second tap on the channel that is already on should not restart it.
+      if (radioChannel === channelId && playerRef.current) return;
+      radioQueueRef.current = queue;
+      radioIndexRef.current = 0;
+      setRadioChannel(channelId);
+      const first = trackById(queue[0]);
+      if (first) loadAndPlay(first);
+      scheduleRotation();
+    },
+    [radioChannel, loadAndPlay, scheduleRotation],
   );
 
   const retry = useCallback(() => {
@@ -222,8 +280,11 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
   );
 
   const value = useMemo<PlaybackValue>(
-    () => ({ track, playing, volume, timerMin, error, play, toggle, retry, stop, setVolume: applyVolume, setTimer }),
-    [track, playing, volume, timerMin, error, play, toggle, retry, stop, applyVolume, setTimer],
+    () => ({
+      track, playing, volume, timerMin, error, play, toggle, retry, stop,
+      setVolume: applyVolume, setTimer, radioChannel, startRadio,
+    }),
+    [track, playing, volume, timerMin, error, play, toggle, retry, stop, applyVolume, setTimer, radioChannel, startRadio],
   );
 
   return <PlaybackContext.Provider value={value}>{children}</PlaybackContext.Provider>;

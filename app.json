@@ -3,7 +3,7 @@
     "name": "Namflix",
     "slug": "namflix",
     "scheme": "namflix",
-    "version": "1.0.0",
+    "version": "1.0.2",
     "platforms": ["ios", "android"],
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
@@ -34,8 +34,6 @@
         "CFBundleAllowMixedLocalizations": true
       },
       "privacyManifests": {
-        "NSPrivacyTracking": false,
-        "NSPrivacyTrackingDomains": [],
         "NSPrivacyCollectedDataTypes": [
           {
             "NSPrivacyCollectedDataType": "NSPrivacyCollectedDataTypeCrashData",

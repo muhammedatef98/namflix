@@ -430,6 +430,29 @@ export const STRINGS = {
   },
   sleepTimer: { en: 'Sleep timer', ar: 'مؤقّت النوم' },
   screenOff: { en: 'Screen off', ar: 'إطفاء الشاشة' },
+  // sleep radio — curated channels that rotate on their own
+  radioHeading: { en: 'Sleep Radio', ar: 'راديو النوم' },
+  radioSub: {
+    en: 'Tap a channel — it walks through its sounds for you, all night.',
+    ar: 'اضغط قناة، فتعمل تلقائيًّا طوال الليل وتتنقّل بين الأصوات وحدها.',
+  },
+  radioOn: { en: 'ON AIR', ar: 'يعمل الآن' },
+
+  // night screen — dark companion with no clock on purpose
+  nightEntry: { en: 'Night Screen', ar: 'شاشة الليل' },
+  nightEntrySub: {
+    en: 'A dark, quiet screen for when you wake — no clock to watch',
+    ar: 'شاشة مظلمة هادئة لحظة الاستيقاظ، بلا ساعة تراقبها',
+  },
+  nightBreatheHint: {
+    en: 'Breathe with the light. In as it grows, out as it fades.',
+    ar: 'تنفّس مع الضوء: شهيق حين يكبر، وزفير حين يخفت.',
+  },
+  nightNothingPlaying: { en: 'Nothing playing', ar: 'لا يوجد صوت يعمل' },
+  nightPlayRain: { en: 'Play soft rain', ar: 'شغّل مطرًا هادئًا' },
+  nightNeedHelp: { en: 'Can’t get back to sleep?', ar: 'لا تستطيع العودة للنوم؟' },
+  nightShowControls: { en: 'Show controls', ar: 'إظهار الأزرار' },
+
   tapToWake: { en: 'tap to wake screen', ar: 'المس لإيقاظ الشاشة' },
   audioError: { en: "This sound couldn't load — check your connection.", ar: 'تعذّر تحميل هذا الصوت — تحقّق من اتصالك.' },
   retry: { en: 'Try again', ar: 'حاول مرة أخرى' },

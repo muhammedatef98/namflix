@@ -484,4 +484,13 @@ export const EG_STRINGS: Partial<Record<StringKey, string>> = {
   nowWinddownTitle: 'ابدأ تهدى',
   nowWinddownSub: 'روتين قصير بنفس الخطوات كل ليلة بيبقى إشارة جسمك بيتعلّم يمشي وراها.',
   loadingLabel: 'بيحمّل',
+  // sleep radio + night screen
+  radioSub: 'دوس على قناة، وهي تشتغل لوحدها طول الليل وتتنقّل بين الأصوات.',
+  radioOn: 'شغّال دلوقتي',
+  nightEntrySub: 'شاشة ضلمة وهادية لما تصحى، من غير ساعة تبصّلها',
+  nightBreatheHint: 'اتنفّس مع النور: خد نفَس وهو بيكبر، وطلّعه وهو بيخفت.',
+  nightNothingPlaying: 'مفيش صوت شغّال',
+  nightPlayRain: 'شغّل مطر هادي',
+  nightNeedHelp: 'مش عارف ترجع تنام؟',
+  nightShowControls: 'اظهر الزراير',
 };
