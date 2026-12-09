@@ -20,6 +20,7 @@ import { tracksForLang, trackById } from '@/lib/mediaLibrary';
 import { getLastTrack } from '@/lib/lastSession';
 import { usePlayback } from '@/contexts/PlaybackContext';
 import { SUPPORT_EMAIL } from '@/lib/support';
+import { INSTAGRAM_URL } from '@/lib/links';
 import { Chevron } from '@/components/Chevron';
 import { isNightTime, tipForNight } from '@/lib/nightTips';
 import { NowCard } from '@/components/NowCard';
@@ -339,6 +340,13 @@ export default function HomeScreen() {
                 style={({ pressed }) => [styles.accountBtn, pressed && styles.accountPressed]}
               >
                 <Text style={styles.accountText}>{t('contactSupport')}</Text>
+              </Pressable>
+              <Pressable
+                onPress={() => Linking.openURL(INSTAGRAM_URL).catch(() => undefined)}
+                accessibilityRole="link"
+                style={({ pressed }) => [styles.accountBtn, pressed && styles.accountPressed]}
+              >
+                <Text style={styles.accountText}>{t('instagramLink')}</Text>
               </Pressable>
             </View>
           </View>

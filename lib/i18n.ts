@@ -806,6 +806,7 @@ export const STRINGS = {
   streakNight: { en: 'night in a row', ar: 'ليلة متتالية' },
   streakNights: { en: 'nights in a row', ar: 'ليالٍ متتالية' },
   celebrateWeekTitle: { en: 'One week done', ar: 'أتممت أسبوعًا' },
+  instagramLink: { en: 'Instagram', ar: 'إنستغرام' },
   shareDoneCta: { en: 'Share your 14 nights', ar: 'شارِك لياليك الأربع عشرة' },
   shareCta: { en: 'Share', ar: 'شارِك' },
   shareTitle: { en: 'Share your nights', ar: 'شارِك لياليك' },
