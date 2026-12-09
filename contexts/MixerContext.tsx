@@ -14,6 +14,7 @@ import { LOCK_SCREEN_ARTWORK_URL } from '@/lib/links';
 import { SOUND_TRACKS, type SoundTrack } from '@/lib/mediaLibrary';
 import { playableUri } from '@/lib/offlineAudio';
 import { rememberLastMix } from '@/lib/lastSession';
+import { FADE_TICK_MS, fadeMsFor, fadeStartMs, fadedVolume } from '@/lib/sleepTimer';
 
 /**
  * App-wide sound mixer. Like PlaybackContext, the players live HERE — not in
@@ -39,6 +40,10 @@ type MixerValue = {
   setVolume: (trackId: string, volume: number) => void;
   toggle: () => void;
   applyPreset: (trackIds: string[]) => void;
+  timerMin: number | null;
+  timerEndsAt: number | null;
+  /** Sleep timer for the whole blend; null (or the active value) cancels. */
+  setTimer: (min: number | null) => void;
   /** Full stop: releases every layer and clears the mix. */
   clear: () => void;
 };
@@ -52,6 +57,15 @@ export function MixerProvider({ children }: { children: ReactNode }) {
   // Imperative players live outside React state; keyed by track id.
   const playersRef = useRef<Map<string, AudioPlayer>>(new Map());
   const playingRef = useRef(true);
+  const layersRef = useRef<MixLayer[]>([]);
+  const [timerMin, setTimerMin] = useState<number | null>(null);
+  const [timerEndsAt, setTimerEndsAt] = useState<number | null>(null);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const fadeRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  useEffect(() => {
+    layersRef.current = layers;
+  }, [layers]);
 
   useEffect(() => {
     playingRef.current = playing;
@@ -170,12 +184,61 @@ export function MixerProvider({ children }: { children: ReactNode }) {
     setPlaying(true);
   }, []);
 
+  const restoreVolumes = () => {
+    for (const l of layersRef.current) {
+      const p = playersRef.current.get(l.track.id);
+      if (p) p.volume = l.volume;
+    }
+  };
+
+  const cancelTimer = useCallback(() => {
+    if (timerRef.current) clearTimeout(timerRef.current);
+    if (fadeRef.current) clearInterval(fadeRef.current);
+    timerRef.current = null;
+    fadeRef.current = null;
+    setTimerMin(null);
+    setTimerEndsAt(null);
+  }, []);
+
+  // Fade every layer together from its own level, then pause the blend and put
+  // the levels back so the next play sounds the way the person mixed it.
+  const fadeOut = useCallback((fadeMs: number) => {
+    const from = new Map(layersRef.current.map((l) => [l.track.id, l.volume]));
+    const started = Date.now();
+    fadeRef.current = setInterval(() => {
+      const elapsed = Date.now() - started;
+      for (const [id, p] of playersRef.current) p.volume = fadedVolume(from.get(id) ?? 0, elapsed, fadeMs);
+      if (elapsed >= fadeMs) {
+        for (const p of playersRef.current.values()) p.pause();
+        restoreVolumes();
+        setPlaying(false);
+        cancelTimer();
+      }
+    }, FADE_TICK_MS);
+  }, [cancelTimer]);
+
+  const setTimer = useCallback(
+    (min: number | null) => {
+      const wasFading = fadeRef.current !== null;
+      cancelTimer();
+      if (wasFading) restoreVolumes();
+      if (min === null || min === timerMin) return;
+      setTimerMin(min);
+      setTimerEndsAt(Date.now() + min * 60_000);
+      timerRef.current = setTimeout(() => fadeOut(fadeMsFor(min)), fadeStartMs(min));
+    },
+    [timerMin, cancelTimer, fadeOut],
+  );
+
+  useEffect(() => () => cancelTimer(), [cancelTimer]);
+
   const clear = useCallback(() => {
+    cancelTimer();
     for (const p of playersRef.current.values()) p.release();
     playersRef.current.clear();
     setLayers([]);
     setPlaying(true);
-  }, []);
+  }, [cancelTimer]);
 
   const value = useMemo<MixerValue>(
     () => ({
@@ -187,9 +250,12 @@ export function MixerProvider({ children }: { children: ReactNode }) {
       setVolume,
       toggle,
       applyPreset,
+      timerMin,
+      timerEndsAt,
+      setTimer,
       clear,
     }),
-    [layers, playing, addLayer, removeLayer, setVolume, toggle, applyPreset, clear],
+    [layers, playing, addLayer, removeLayer, setVolume, toggle, applyPreset, timerMin, timerEndsAt, setTimer, clear],
   );
 
   return <MixerContext.Provider value={value}>{children}</MixerContext.Provider>;

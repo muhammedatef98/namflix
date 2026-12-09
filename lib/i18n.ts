@@ -444,6 +444,9 @@ export const STRINGS = {
     ar: 'صوت محيطيّ حقيقيّ طويل — يعمل فورًا ويتكرّر طوال الليل.',
   },
   sleepTimer: { en: 'Sleep timer', ar: 'مؤقّت النوم' },
+  minShort: { en: 'min', ar: 'د' },
+  hourShort: { en: 'h', ar: 'س' },
+  timerLeft: { en: 'Fades out gently · stops in {n} min', ar: 'يخفت تدريجيًا · يتوقّف بعد {n} دقيقة' },
   screenOff: { en: 'Screen off', ar: 'إطفاء الشاشة' },
   // sleep radio — curated channels that rotate on their own
   radioHeading: { en: 'Sleep Radio', ar: 'راديو النوم' },

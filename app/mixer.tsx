@@ -11,6 +11,7 @@ import { StarField } from '@/components/StarField';
 import { SoundArt } from '@/components/SoundArt';
 import { NightPalette, FONT } from '@/constants/theme';
 import { tracksForLang } from '@/lib/mediaLibrary';
+import { SleepTimerPicker } from '@/components/SleepTimerPicker';
 import { useMixer, MAX_LAYERS } from '@/contexts/MixerContext';
 import { useRecordTool } from '@/hooks/useRecordTool';
 import { getPresets, savePreset, removePreset, type MixerPreset } from '@/lib/mixerPresets';
@@ -27,7 +28,7 @@ export default function MixerScreen() {
   const { t, tc, lang, isRTL } = useLocale();
   const { accent } = useTheme();
   // Mix state lives in MixerContext so it keeps playing across the app.
-  const { layers, playing, addLayer, removeLayer, setVolume, toggle, applyPreset } = useMixer();
+  const { layers, playing, addLayer, removeLayer, setVolume, toggle, applyPreset, timerMin, timerEndsAt, setTimer } = useMixer();
   const [pickerOpen, setPickerOpen] = useState(false);
   const [saved, setSaved] = useState<MixerPreset[]>([]);
   const [naming, setNaming] = useState(false);
@@ -217,6 +218,9 @@ export default function MixerScreen() {
             >
               <Text style={styles.playText}>{playing ? t('mixerPause') : t('mixerPlay')}</Text>
             </Pressable>
+          )}
+          {layers.length > 0 && (
+            <SleepTimerPicker timerMin={timerMin} endsAt={timerEndsAt} onSelect={setTimer} accent={accent} />
           )}
         </ScrollView>
       </SafeAreaView>

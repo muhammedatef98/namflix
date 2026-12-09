@@ -12,6 +12,7 @@ import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-aud
 import { trackById, type SoundTrack } from '@/lib/mediaLibrary';
 import { useLocale } from '@/contexts/LocaleContext';
 import { LOCK_SCREEN_ARTWORK_URL } from '@/lib/links';
+import { FADE_TICK_MS, fadeMsFor, fadeStartMs, fadedVolume } from '@/lib/sleepTimer';
 import { playableUri } from '@/lib/offlineAudio';
 import { recordToolUse } from '@/lib/nightTracking';
 import { rememberLastTrack } from '@/lib/lastSession';
@@ -31,14 +32,14 @@ import {
 
 const FADE_IN_MS = 3500;
 const FADE_IN_STEPS = 14;
-const FADE_OUT_MS = 8000;
-const FADE_OUT_STEPS = 20;
 
 type PlaybackValue = {
   track: SoundTrack | null;
   playing: boolean;
   volume: number;
   timerMin: number | null;
+  /** When the timer will have faded the sound to silence (epoch ms). */
+  timerEndsAt: number | null;
   /**
    * True when the current track failed to load/play (e.g. no network or a bad
    * stream). The player screen surfaces this with a Retry; `retry()` clears it.
@@ -68,6 +69,7 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
   const [playing, setPlaying] = useState(false);
   const [volume, setVolumeState] = useState(1);
   const [timerMin, setTimerMin] = useState<number | null>(null);
+  const [timerEndsAt, setTimerEndsAt] = useState<number | null>(null);
   const [error, setError] = useState(false);
   const [radioChannel, setRadioChannel] = useState<RadioChannelId | null>(null);
 
@@ -128,6 +130,7 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
     if (timerRef.current) clearTimeout(timerRef.current);
     timerRef.current = null;
     setTimerMin(null);
+    setTimerEndsAt(null);
   }, []);
 
   const clearRadio = useCallback(() => {
@@ -154,12 +157,14 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
     setPlaying(false);
   }, [clearTimer, clearRadio]);
 
-  const startFadeOut = useCallback(() => {
+  // Gradual end-of-timer fade: eased over `fadeMs`, then pause and restore the
+  // chosen volume so the next play starts where the person left it.
+  const startFadeOut = useCallback((fadeMs: number) => {
     clearFade();
-    let v = volumeRef.current;
-    const step = v / FADE_OUT_STEPS;
+    const from = volumeRef.current;
+    const started = Date.now();
     fadeRef.current = setInterval(() => {
-      v = Math.max(0, v - step);
+      const v = fadedVolume(from, Date.now() - started, fadeMs);
       if (playerRef.current) playerRef.current.volume = v;
       if (v <= 0) {
         clearFade();
@@ -167,9 +172,10 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
         if (playerRef.current) playerRef.current.volume = volumeRef.current;
         setPlaying(false);
         setTimerMin(null);
+        setTimerEndsAt(null);
         timerRef.current = null;
       }
-    }, FADE_OUT_MS / FADE_OUT_STEPS);
+    }, FADE_TICK_MS);
   }, []);
 
   // Create a fresh player for a track, wire its status listener (to catch load
@@ -299,21 +305,25 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
       if (timerRef.current) clearTimeout(timerRef.current);
       timerRef.current = null;
       if (min === null || min === timerMin) {
+        clearFade();
+        if (playerRef.current) playerRef.current.volume = volumeRef.current;
         setTimerMin(null);
+        setTimerEndsAt(null);
         return;
       }
       setTimerMin(min);
-      timerRef.current = setTimeout(startFadeOut, min * 60_000);
+      setTimerEndsAt(Date.now() + min * 60_000);
+      timerRef.current = setTimeout(() => startFadeOut(fadeMsFor(min)), fadeStartMs(min));
     },
     [timerMin, startFadeOut],
   );
 
   const value = useMemo<PlaybackValue>(
     () => ({
-      track, playing, volume, timerMin, error, play, toggle, retry, stop,
+      track, playing, volume, timerMin, timerEndsAt, error, play, toggle, retry, stop,
       setVolume: applyVolume, setTimer, radioChannel, startRadio,
     }),
-    [track, playing, volume, timerMin, error, play, toggle, retry, stop, applyVolume, setTimer, radioChannel, startRadio],
+    [track, playing, volume, timerMin, timerEndsAt, error, play, toggle, retry, stop, applyVolume, setTimer, radioChannel, startRadio],
   );
 
   return <PlaybackContext.Provider value={value}>{children}</PlaybackContext.Provider>;

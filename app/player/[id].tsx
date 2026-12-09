@@ -18,6 +18,7 @@ import { useFavorites } from '@/contexts/FavoritesContext';
 import { usePlayback } from '@/contexts/PlaybackContext';
 import { useFeatureGate } from '@/hooks/useFeatureGate';
 import { useTheme } from '@/contexts/ThemeContext';
+import { SleepTimerPicker } from '@/components/SleepTimerPicker';
 import { BackButton } from '@/components/BackButton';
 import { NightPalette, FONT } from '@/constants/theme';
 import { SoundArt } from '@/components/SoundArt';
@@ -74,7 +75,6 @@ function HeartIcon({ filled }: { filled: boolean }) {
   );
 }
 
-const TIMER_OPTIONS = [15, 30, 60, 120] as const; // minutes
 const TIP_MS = 11000;
 const KEEP_AWAKE_TAG = 'namflix-player';
 
@@ -292,25 +292,11 @@ export default function PlayerScreen() {
               </Svg>
             </View>
 
-            <Text style={styles.controlLabel}>{t('sleepTimer')}</Text>
-            <View style={[styles.timerRow, isRTL && styles.rowRTL]}>
-              {TIMER_OPTIONS.map((min) => (
-                <Pressable
-                  key={min}
-                  onPress={() => {
-                    Haptics.selectionAsync().catch(() => undefined);
-                    playback.setTimer(min);
-                  }}
-                  accessibilityRole="button"
-                  accessibilityState={{ selected: playback.timerMin === min }}
-                  style={[styles.chip, playback.timerMin === min && styles.chipOn]}
-                >
-                  <Text style={[styles.chipText, playback.timerMin === min && styles.chipTextOn]}>
-                    {min < 60 ? `${min}m` : `${min / 60}h`}
-                  </Text>
-                </Pressable>
-              ))}
-            </View>
+            <SleepTimerPicker
+              timerMin={playback.timerMin}
+              endsAt={playback.timerEndsAt}
+              onSelect={playback.setTimer}
+            />
 
             <Pressable style={styles.blackoutBtn} onPress={toggleBlackout}>
               <Text style={styles.blackoutText}>{t('screenOff')}</Text>
