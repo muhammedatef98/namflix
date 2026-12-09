@@ -12,12 +12,16 @@ import { Skeleton } from '@/components/Skeleton';
 import { NightPalette, FONT } from '@/constants/theme';
 import { useRecordTool } from '@/hooks/useRecordTool';
 import { maybeAskForReview } from '@/lib/rating';
+import { ProgramProgressCard } from '@/components/ProgramProgressCard';
+import { MilestoneCelebration } from '@/components/MilestoneCelebration';
 import {
   PROGRAM,
   loadProgress,
   startProgram,
   markDone,
   unlockedNights,
+  milestoneFor,
+  type Milestone,
   type ProgramProgress,
 } from '@/lib/program';
 
@@ -41,6 +45,7 @@ export default function ProgramScreen() {
   const [progress, setProgress] = useState<ProgramProgress | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [openNight, setOpenNight] = useState<number | null>(null);
+  const [milestone, setMilestone] = useState<Milestone | null>(null);
 
   useFocusEffect(
     useCallback(() => {
@@ -66,9 +71,13 @@ export default function ProgramScreen() {
   const toggleDone = async (n: number) => {
     if (!progress) return;
     const wasDone = progress.done.includes(n);
-    setProgress(await markDone(progress, n));
-    // Finishing a night (not un-ticking one) is a fair moment to ask.
-    if (!wasDone) void maybeAskForReview('programNight');
+    const next = await markDone(progress, n);
+    setProgress(next);
+    const reached = milestoneFor(progress, next);
+    if (reached) setMilestone(reached);
+    // Finishing a night (not un-ticking one) is a fair moment to ask — but not
+    // on top of a celebration.
+    else if (!wasDone) void maybeAskForReview('programNight');
   };
 
   const unlocked = progress ? unlockedNights(progress) : 0;
@@ -84,6 +93,7 @@ export default function ProgramScreen() {
           <Text style={[styles.sub, isRTL && styles.textRTL]}>{t('programSub')}</Text>
 
           {!loaded && <Skeleton cards={3} />}
+          {progress && <ProgramProgressCard progress={progress} />}
 
           {loaded && !progress && (
             <View style={[styles.introCard, { borderColor: accent }]}>
@@ -177,6 +187,7 @@ export default function ProgramScreen() {
           <Text style={[styles.disclaimer, isRTL && styles.textRTL]}>{t('programDisclaimer')}</Text>
         </ScrollView>
       </SafeAreaView>
+      {milestone && <MilestoneCelebration milestone={milestone} onClose={() => setMilestone(null)} />}
     </LinearGradient>
   );
 }

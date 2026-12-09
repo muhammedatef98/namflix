@@ -230,41 +230,108 @@ export const PROGRAM: ProgramNight[] = [
 export interface ProgramProgress {
   startedAt: string; // YYYY-MM-DD
   done: number[];
+  /** Night number → the local day (YYYY-MM-DD) it was completed. */
+  doneOn?: Record<string, string>;
 }
 
-function todayKey(): string {
-  const d = new Date();
+export function todayKey(d: Date = new Date()): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
+
+const dayNumber = (key: string): number => {
+  const [y, m, d] = key.split('-').map(Number);
+  return Math.floor(Date.UTC(y, m - 1, d) / 86_400_000);
+};
 
 export async function loadProgress(): Promise<ProgramProgress | null> {
   try {
     const raw = await AsyncStorage.getItem(PROGRAM_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as ProgramProgress;
-    return typeof parsed?.startedAt === 'string' && Array.isArray(parsed?.done) ? parsed : null;
+    if (typeof parsed?.startedAt !== 'string' || !Array.isArray(parsed?.done)) return null;
+    const done = parsed.done.filter((n) => Number.isInteger(n) && n >= 1 && n <= PROGRAM.length);
+    return { ...parsed, done };
   } catch {
     return null;
   }
 }
 
 export async function startProgram(): Promise<ProgramProgress> {
-  const fresh: ProgramProgress = { startedAt: todayKey(), done: [] };
+  const fresh: ProgramProgress = { startedAt: todayKey(), done: [], doneOn: {} };
   await AsyncStorage.setItem(PROGRAM_KEY, JSON.stringify(fresh)).catch(() => undefined);
   return fresh;
 }
 
+/** Tick or un-tick a night; a tick remembers the day it happened. */
+export function toggleNight(progress: ProgramProgress, n: number, now: Date = new Date()): ProgramProgress {
+  const doneOn = { ...(progress.doneOn ?? {}) };
+  if (progress.done.includes(n)) {
+    delete doneOn[String(n)];
+    return { ...progress, done: progress.done.filter((d) => d !== n), doneOn };
+  }
+  doneOn[String(n)] = todayKey(now);
+  return { ...progress, done: [...progress.done, n], doneOn };
+}
+
 export async function markDone(progress: ProgramProgress, n: number): Promise<ProgramProgress> {
-  const next: ProgramProgress = progress.done.includes(n)
-    ? { ...progress, done: progress.done.filter((d) => d !== n) }
-    : { ...progress, done: [...progress.done, n] };
+  const next = toggleNight(progress, n);
   await AsyncStorage.setItem(PROGRAM_KEY, JSON.stringify(next)).catch(() => undefined);
   return next;
 }
 
-/** Highest night unlocked: one per calendar day since start (min 1, max 14). */
-export function unlockedNights(progress: ProgramProgress): number {
-  const start = new Date(`${progress.startedAt}T00:00:00`);
-  const days = Math.floor((Date.now() - start.getTime()) / 86_400_000);
-  return Math.max(1, Math.min(PROGRAM.length, days + 1));
+/**
+ * Highest night open right now. The program moves at most one night per
+ * calendar day (the pacing is part of the treatment), but it never runs ahead
+ * of the person and never punishes a gap: miss three days and the next night
+ * is simply waiting where you left it.
+ */
+export function unlockedNights(progress: ProgramProgress, now: Date = new Date()): number {
+  const done = [...progress.done].sort((a, b) => a - b);
+  let reached = 0; // highest night in an unbroken run from night 1
+  while (done.includes(reached + 1)) reached += 1;
+
+  const today = todayKey(now);
+  const finishedToday = Object.values(progress.doneOn ?? {}).includes(today);
+  const paced = finishedToday ? Math.max(1, reached) : reached + 1;
+
+  // Progress saved before completion dates existed opened by calendar day;
+  // keep whatever those people could already read.
+  const legacy = progress.doneOn
+    ? 0
+    : Math.floor((dayNumber(today) - dayNumber(progress.startedAt))) + 1;
+
+  return Math.max(1, Math.min(PROGRAM.length, Math.max(paced, legacy)));
+}
+
+/** "Night X of 14": the next night to do, or null once all 14 are done. */
+export function currentNight(progress: ProgramProgress): number | null {
+  const next = PROGRAM.find((night) => !progress.done.includes(night.n));
+  return next ? next.n : null;
+}
+
+/**
+ * Consecutive days with a completed night, counting back from today (or from
+ * yesterday, so the streak doesn't look broken before tonight's step is done).
+ */
+export function programStreak(progress: ProgramProgress, now: Date = new Date()): number {
+  const days = new Set(Object.values(progress.doneOn ?? {}).map(dayNumber));
+  if (days.size === 0) return 0;
+  let day = dayNumber(todayKey(now));
+  if (!days.has(day)) day -= 1;
+  let streak = 0;
+  while (days.has(day)) {
+    streak += 1;
+    day -= 1;
+  }
+  return streak;
+}
+
+export type Milestone = 'week1' | 'complete';
+
+/** A milestone reached by THIS completion (7 or 14 nights done), if any. */
+export function milestoneFor(before: ProgramProgress, after: ProgramProgress): Milestone | null {
+  if (after.done.length <= before.done.length) return null;
+  if (after.done.length === PROGRAM.length) return 'complete';
+  if (after.done.length === 7) return 'week1';
+  return null;
 }

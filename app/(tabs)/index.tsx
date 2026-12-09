@@ -25,6 +25,7 @@ import { isNightTime, tipForNight } from '@/lib/nightTips';
 import { NowCard } from '@/components/NowCard';
 import { Reveal } from '@/components/Reveal';
 import { ReminderInvite } from '@/components/ReminderInvite';
+import { ProgramProgressCard } from '@/components/ProgramProgressCard';
 
 const HERO_STARS = [
   [14, 24], [82, 16], [40, 32], [68, 46], [24, 64], [90, 72], [54, 80], [10, 86],
@@ -118,6 +119,13 @@ export default function HomeScreen() {
                   <Text style={[styles.resumeTitleText, isRTL && styles.textRTL]}>{tc(resumeTrack.title)}</Text>
                 </View>
               </Pressable>
+            </Reveal>
+          )}
+
+          {/* The 14-night program: where you are, and your run of nights */}
+          {!compact && (
+            <Reveal index={2} style={styles.padded}>
+              <ProgramProgressCard onPress={() => open('/program')} />
             </Reveal>
           )}
 
