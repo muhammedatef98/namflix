@@ -45,6 +45,7 @@ export default function SleepCheckScreen() {
   const step = answers.length;
 
   const answer = async (value: number) => {
+    if (answers.length >= QUESTION_COUNT) return;
     Haptics.selectionAsync().catch(() => undefined);
     const next = [...answers, value];
     setAnswers(next);
@@ -65,7 +66,7 @@ export default function SleepCheckScreen() {
           </Text>
           <Text style={[styles.title, isRTL && styles.rtl]}>{t('checkTitle')}</Text>
 
-          {!latest && (
+          {!latest && step < QUESTION_COUNT && (
             <Animated.View key={step} entering={FadeIn.duration(250)}>
               {step === 0 && <Text style={[styles.sub, isRTL && styles.rtl]}>{t('checkIntro')}</Text>}
               <Text style={[styles.q, isRTL && styles.rtl]}>{t(Q_KEYS[step])}</Text>
