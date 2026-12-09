@@ -762,6 +762,17 @@ export const STRINGS = {
   },
   planCta: { en: 'Continue', ar: 'متابعة' },
   planForYou: { en: 'Your plan', ar: 'خطّتك' },
+  healthTitleIos: { en: 'Save to Apple Health', ar: 'الحفظ في تطبيق «الصحة»' },
+  healthTitleAndroid: { en: 'Save to Health Connect', ar: 'الحفظ في Health Connect' },
+  healthSub: {
+    en: 'Logged sleep and breathing/relaxation minutes. Namflix only writes — it never reads your health data.',
+    ar: 'النوم الذي تسجّله ودقائق التنفّس والاسترخاء. نامفلكس يكتب فقط ولا يقرأ بياناتك الصحية أبدًا.',
+  },
+  healthDeniedTitle: { en: 'Access not granted', ar: 'لم يُمنح الإذن' },
+  healthDeniedBody: {
+    en: 'You can allow Namflix later in the Health or Health Connect settings.',
+    ar: 'يمكنك السماح لنامفلكس لاحقًا من إعدادات «الصحة» أو Health Connect.',
+  },
   lockScreenAlbum: { en: 'Sleep sounds', ar: 'أصوات النوم' },
   methodOfTheDay: { en: 'Method of the day', ar: 'أسلوب اليوم' },
   programHomeKicker: { en: '14-night program', ar: 'برنامج ١٤ ليلة' },

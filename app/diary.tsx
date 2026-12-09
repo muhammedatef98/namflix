@@ -25,6 +25,7 @@ import {
   type DiaryEntry,
 } from '@/lib/sleepDiary';
 import { maybeAskForReview } from '@/lib/rating';
+import { syncDiaryNight } from '@/lib/health';
 
 /**
  * Sleep diary — the CBT-I measurement. One morning entry gives sleep
@@ -105,7 +106,9 @@ export default function DiaryScreen() {
     if (result.se === null) return;
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
     const timing = { bedMin: bedH * 60 + bedM, latencyMin: latency, freeDay };
-    setEntries(await saveDiaryEntry(result, timing));
+    const next = await saveDiaryEntry(result, timing);
+    setEntries(next);
+    if (next[0]) void syncDiaryNight(next[0].night, timing.bedMin, wakeH * 60 + wakeM, latency);
     setSaved(true);
     // A logged night is a finished step — the one moment a review ask is fair.
     void maybeAskForReview('diaryLogged');
