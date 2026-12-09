@@ -478,23 +478,23 @@ export const STRINGS = {
   // premium / plans
   premiumTitle: { en: 'Namflix Premium', ar: 'نامفلكس بريميوم' },
   premiumSub: {
-    en: 'Every method, every sound, the full guided descent — unlocked.',
-    ar: 'كل الأساليب، كل الأصوات، الرحلة الموجَّهة كاملة — مفتوحة لك.',
+    en: 'Every tool stays free. Members get the full program, every sound and the guided journey.',
+    ar: 'كل الأدوات تبقى مجانية. والمشتركون يحصلون على البرنامج كاملًا وكل الأصوات والرحلة الموجَّهة.',
   },
   // what the subscription actually buys — Apple requires the purchase screen to
   // describe this next to the price (Guideline 3.1.2(c) / 2.3.2)
   premiumIncludes: { en: 'Every plan includes', ar: 'كل باقة تشمل' },
   premiumFeat1: {
-    en: '40+ looping sleep sounds, favourites and a 3-layer mixer',
-    ar: '‏٤٠+ صوتًا للنوم بتكرار مستمر، والمفضّلة، ومازج من ٣ طبقات',
+    en: 'All 40+ sleep sounds, favourites and a 3-layer mixer',
+    ar: 'كل الأصوات (٤٠+)، والمفضّلة، ومازج من ٣ طبقات',
   },
   premiumFeat2: {
-    en: '30+ evidence-based methods, plus Drift and Night Rescue',
-    ar: '‏٣٠+ أسلوبًا قائمًا على الأدلة، مع «السكينة» و«الإنقاذ الليلي»',
+    en: 'The full 14-night CBT-I program — nights 4 to 14',
+    ar: 'برنامج الـ١٤ ليلة كاملًا — من الليلة ٤ إلى ١٤',
   },
   premiumFeat3: {
-    en: 'The 14-night CBT-I program, sleep window and personal insights',
-    ar: 'برنامج الـ١٤ ليلة للعلاج المعرفي السلوكي، ونافذة النوم، وتحليلك الشخصي',
+    en: 'Your Path Tonight, sleep stories and personal insights',
+    ar: '«مسارك الليلة»، وقصص النوم، وتحليلك الشخصي',
   },
   premiumFeat4: {
     en: 'No tracking — restore it on any of your devices',
@@ -591,6 +591,7 @@ export const STRINGS = {
 
   // locked content
   lockTitle: { en: 'This one is for members', ar: 'هذا المحتوى للمشتركين' },
+  membersOnly: { en: 'Members', ar: 'للمشتركين' },
   lockSub: {
     en: 'Open it with Premium — everything unlocked.',
     ar: 'افتحه مع بريميوم — كل المحتوى مفتوح.',

@@ -1,32 +1,42 @@
 // The permanently free tier is the single source of truth for what locks.
 // These guard it so a refactor can't silently paywall the free experiences or
 // quietly open a premium one.
-import { isFreeRoute, isFreeTrack } from '@/lib/freeTier';
+import { isFreeRoute, isFreeTrack, isFreeProgramNight, FREE_PROGRAM_NIGHTS } from '@/lib/freeTier';
+import { SOUND_TRACKS } from '@/lib/soundTracks.data';
+
+const FREE_TOOLS = [
+  '/rescue', '/night', '/winddown', '/breathe', '/pmr', '/bodyscan', '/autogenic', '/grounding',
+  '/imagery', '/shuffle', '/worry', '/count', '/suppress', '/paradox', '/beliefs', '/boring',
+  '/diary', '/window', '/caffeine', '/bath', '/program',
+];
 
 describe('free routes', () => {
-  it('keeps the signature free experiences open', () => {
-    for (const r of ['/breathe', '/shuffle', '/rescue', '/boring']) {
-      expect(isFreeRoute(r)).toBe(true);
-    }
+  it('keeps every tool open', () => {
+    for (const r of FREE_TOOLS) expect(isFreeRoute(r)).toBe(true);
   });
 
-  it('locks everything not explicitly free', () => {
-    for (const r of ['/program', '/mixer', '/descent', '/insights', '/window']) {
-      expect(isFreeRoute(r)).toBe(false);
-    }
+  it('keeps the premium layer locked', () => {
+    for (const r of ['/mixer', '/descent', '/insights', '/stories']) expect(isFreeRoute(r)).toBe(false);
   });
 
   it('ignores query strings when matching a route', () => {
     expect(isFreeRoute('/breathe?from=home')).toBe(true);
-    expect(isFreeRoute('/program?source=lock_screen')).toBe(false);
+    expect(isFreeRoute('/mixer?source=lock_screen')).toBe(false);
+  });
+});
+
+describe('program nights', () => {
+  it('frees nights 1 to 3 only', () => {
+    expect(FREE_PROGRAM_NIGHTS).toBe(3);
+    expect([1, 2, 3].every(isFreeProgramNight)).toBe(true);
+    expect([0, 4, 14].some(isFreeProgramNight)).toBe(false);
   });
 });
 
 describe('free tracks', () => {
-  it('keeps one sound from each family open', () => {
-    for (const id of ['rain-soft', 'waves-real', 'fire-camp', 'brown-deep', 'crickets-night', 'fan-turn']) {
-      expect(isFreeTrack(id)).toBe(true);
-    }
+  it('frees 15 sounds that all exist in the library', () => {
+    const free = SOUND_TRACKS.filter((tr) => isFreeTrack(tr.id));
+    expect(free).toHaveLength(15);
   });
 
   it('locks any other track', () => {

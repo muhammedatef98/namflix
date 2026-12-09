@@ -11,23 +11,66 @@
  * the boring hub, sound cards) locks and unlocks consistently.
  */
 
-/** Full-screen experiences that never lock. */
+/**
+ * Full-screen experiences that never lock. Since Dec 2026 every tool is free:
+ * breathing, relaxation, the mind tools, the diary, the sleep window, caffeine
+ * and bath timing. Premium is the deeper layer — the full 14-night program,
+ * the mixer, stories, Your Path Tonight (/descent), Insights and all sounds.
+ */
 const FREE_ROUTES: readonly string[] = [
-  '/breathe', // 4·7·8 breathing — the thing people come for first
-  '/shuffle', // cognitive shuffle — the signature technique
+  // Night support
   '/rescue', // 3 a.m. Night Rescue — the moment we most want to be there for
-  '/boring', // the hub itself; its individual activities follow this policy
   '/night', // Night Screen — waking in the dark should never hit a paywall
+  '/winddown',
+  // Breathing & relaxation
+  '/breathe',
+  '/pmr',
+  '/bodyscan',
+  '/autogenic',
+  '/grounding',
+  '/imagery',
+  // Mind tools
+  '/shuffle',
+  '/worry',
+  '/count',
+  '/suppress',
+  '/paradox',
+  '/beliefs',
+  '/boring', // the hub itself; its individual activities follow this policy
+  // Tracking & timing
+  '/diary',
+  '/window',
+  '/caffeine',
+  '/bath',
+  // The program screen opens for everyone; nights past FREE_PROGRAM_NIGHTS
+  // are gated inside it (see isFreeProgramNight).
+  '/program',
 ];
 
-/** Sounds that never lock — one from each family so the library reads as real. */
+/** Nights of the 14-night program anyone can do without premium. */
+export const FREE_PROGRAM_NIGHTS = 3;
+
+export function isFreeProgramNight(n: number): boolean {
+  return n >= 1 && n <= FREE_PROGRAM_NIGHTS;
+}
+
+/** Sounds that never lock — 15 across every family so the library reads as real. */
 const FREE_TRACK_IDS: readonly string[] = [
   'rain-soft',
+  'rain-full',
+  'rain-window',
+  'thunder-distant',
   'waves-real',
-  'fire-camp',
+  'ocean-swell',
+  'brook-real',
   'brown-deep',
-  'crickets-night',
+  'pink-soft',
+  'white-veil',
   'fan-turn',
+  'fire-camp',
+  'crickets-night',
+  'night-hush',
+  'cat-purr',
 ];
 
 const PLAYER_PREFIX = '/player/';

@@ -14,6 +14,8 @@ import { useRecordTool } from '@/hooks/useRecordTool';
 import { maybeAskForReview } from '@/lib/rating';
 import { ProgramProgressCard } from '@/components/ProgramProgressCard';
 import { MilestoneCelebration } from '@/components/MilestoneCelebration';
+import { useFeatureGate } from '@/hooks/useFeatureGate';
+import { isFreeProgramNight } from '@/lib/freeTier';
 import {
   PROGRAM,
   loadProgress,
@@ -42,6 +44,7 @@ export default function ProgramScreen() {
   const { t, tc, lang, isRTL } = useLocale();
   const { accent } = useTheme();
   const router = useRouter();
+  const { isPremium, open } = useFeatureGate();
   const [progress, setProgress] = useState<ProgramProgress | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [openNight, setOpenNight] = useState<number | null>(null);
@@ -112,11 +115,19 @@ export default function ProgramScreen() {
               const isUnlocked = night.n <= unlocked;
               const isDone = progress.done.includes(night.n);
               const isOpen = openNight === night.n;
+              // Nights 1–3 are free; later nights open to members. A night the
+              // pacing has reached but the plan hasn't shows a padlock and
+              // leads to the paywall instead of opening.
+              const needsPremium = !isPremium && !isFreeProgramNight(night.n);
               return (
                 <Pressable
                   key={night.n}
                   disabled={!isUnlocked}
-                  onPress={() => setOpenNight(isOpen ? null : night.n)}
+                  onPress={() =>
+                    needsPremium
+                      ? router.push('/premium?source=lock_screen' as never)
+                      : setOpenNight(isOpen ? null : night.n)
+                  }
                   style={[
                     styles.nightCard,
                     !isUnlocked && styles.lockedCard,
@@ -147,9 +158,12 @@ export default function ProgramScreen() {
                     >
                       {tc(night.title)}
                     </Text>
+                    {needsPremium && isUnlocked && (
+                      <Text style={[styles.memberTag, { color: accent, borderColor: accent }]}>{t('membersOnly')}</Text>
+                    )}
                   </View>
 
-                  {isOpen && isUnlocked && (
+                  {isOpen && isUnlocked && !needsPremium && (
                     <View style={styles.body}>
                       <Text style={[styles.action, isRTL && styles.textRTL]}>{tc(night.action)}</Text>
                       <Text style={[styles.why, isRTL && styles.textRTL]}>{tc(night.why)}</Text>
@@ -168,7 +182,7 @@ export default function ProgramScreen() {
                         </Pressable>
                         {night.route && (
                           <Pressable
-                            onPress={() => router.push(night.route as never)}
+                            onPress={() => night.route && open(night.route)}
                             style={({ pressed }) => [styles.toolBtn, pressed && styles.pressed]}
                           >
                             <Text style={[styles.toolText, { color: accent }]}>{t('programOpenTool')}</Text>
@@ -196,6 +210,16 @@ const styles = StyleSheet.create({
   fill: { flex: 1 },
   content: { paddingHorizontal: 26, paddingTop: 12, paddingBottom: 36 },
   rowRTL: { flexDirection: 'row-reverse' },
+  memberTag: {
+    fontSize: 10.5,
+    fontFamily: FONT.bold,
+    lineHeight: 15,
+    borderWidth: 1,
+    borderRadius: 999,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    overflow: 'hidden',
+  },
   textRTL: { textAlign: 'right', writingDirection: 'rtl' },
   pressed: { opacity: 0.7 },
   title: { fontSize: 26, fontFamily: FONT.bold, lineHeight: 38, color: NightPalette.textPrimary },

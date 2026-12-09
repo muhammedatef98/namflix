@@ -35,7 +35,7 @@ describe('useFeatureGate — free user', () => {
   it('reports free routes as unlocked and premium ones as locked', () => {
     const gate = renderGate();
     expect(gate.isLocked('/breathe')).toBe(false);
-    expect(gate.isLocked('/program')).toBe(true);
+    expect(gate.isLocked('/mixer')).toBe(true);
   });
 
   it('opens a free route directly', () => {
@@ -46,7 +46,7 @@ describe('useFeatureGate — free user', () => {
 
   it('routes a locked route to the paywall with lock-screen attribution', () => {
     const gate = renderGate();
-    act(() => gate.open('/program'));
+    act(() => gate.open('/mixer'));
     expect(mockPush).toHaveBeenCalledWith('/premium?source=lock_screen');
   });
 });
@@ -55,8 +55,8 @@ describe('useFeatureGate — premium user', () => {
   it('treats every route as unlocked and opens it directly', () => {
     mockIsPremium = true;
     const gate = renderGate();
-    expect(gate.isLocked('/program')).toBe(false);
-    act(() => gate.open('/program'));
-    expect(mockPush).toHaveBeenCalledWith('/program');
+    expect(gate.isLocked('/mixer')).toBe(false);
+    act(() => gate.open('/mixer'));
+    expect(mockPush).toHaveBeenCalledWith('/mixer');
   });
 });
