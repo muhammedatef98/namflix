@@ -25,6 +25,7 @@ import { isNightTime, tipForNight } from '@/lib/nightTips';
 import { NowCard } from '@/components/NowCard';
 import { Reveal } from '@/components/Reveal';
 import { ReminderInvite } from '@/components/ReminderInvite';
+import { WeeklySummaryCard } from '@/components/WeeklySummaryCard';
 import { ProgramProgressCard } from '@/components/ProgramProgressCard';
 
 const HERO_STARS = [
@@ -132,6 +133,7 @@ export default function HomeScreen() {
           {/* The 14-night program: where you are, and your run of nights */}
           {!compact && (
             <Reveal index={3} style={styles.padded}>
+              <WeeklySummaryCard />
               <ProgramProgressCard onPress={() => open('/program')} />
             </Reveal>
           )}

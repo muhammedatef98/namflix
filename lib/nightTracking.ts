@@ -148,6 +148,9 @@ export async function toolStats(): Promise<{ stats: ToolStats[]; totalRated: num
   return { stats: sorted, totalRated };
 }
 
+/** Every stored night record, oldest first. */
+export const allNights = (): Promise<NightRecord[]> => loadNights();
+
 /** Recent nights, newest first (for the history list). */
 export async function recentNights(limit = 14): Promise<NightRecord[]> {
   const nights = await loadNights();
