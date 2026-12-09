@@ -1,4 +1,4 @@
-import { Text, View, ScrollView, StyleSheet } from 'react-native';
+import { Text, View, ScrollView, StyleSheet, Pressable, Linking } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocale } from '@/contexts/LocaleContext';
@@ -6,10 +6,13 @@ import { BackButton } from '@/components/BackButton';
 import { StarField } from '@/components/StarField';
 import { NightPalette, FONT } from '@/constants/theme';
 import type { Localized } from '@/lib/i18n';
+import { PRIVACY_POLICY_URL } from '@/lib/links';
 
 // The full policy, shown in the user's app language. Content mirrors the
-// hosted page (functions/v1/privacy) that App Store Connect links to.
-const UPDATED: Localized = { en: 'Last updated: 7 December 2026', ar: 'آخر تحديث: ٧ ديسمبر ٢٠٢٦' };
+// hosted page (PRIVACY_POLICY_URL, source in legal-site/privacy) that the
+// store consoles link to — keep the two in sync.
+const UPDATED: Localized = { en: 'Last updated: 10 December 2026', ar: 'آخر تحديث: ١٠ ديسمبر ٢٠٢٦' };
+const READ_ONLINE: Localized = { en: 'Read it online', ar: 'اقرأها على الويب' };
 const INTRO: Localized = {
   en: 'Namflix is a sleep-support app. We collect as little as possible.',
   ar: 'نامفلكس تطبيق للمساعدة على النوم، ونجمع أقلّ قدر ممكن من البيانات.',
@@ -19,15 +22,29 @@ const SECTIONS: { title: Localized; body: Localized }[] = [
   {
     title: { en: 'What we collect', ar: 'ما الذي نجمعه؟' },
     body: {
-      en: 'Nothing that identifies you. Namflix has no accounts, no sign-in and no email address to give us. Everything you do here — preferences, favourite sounds, your nightly check-ins and their history — is stored only on your device.',
-      ar: 'لا شيء يعرّف بك. نامفلكس بلا حسابات ولا تسجيل دخول ولا بريد إلكتروني تعطينا إياه. كل ما تفعله هنا — التفضيلات، والأصوات المفضّلة، وتسجيلاتك الصباحية وسجلّها — محفوظ على جهازك وحده.',
+      en: 'Nothing that identifies you. Namflix has no accounts, no sign-in and no email address to give us. Everything you do here — preferences, favourite sounds, your answers to the first-run questions, your bedtime, your 14-night program progress and your sleep diary — is stored only on your device.',
+      ar: 'لا شيء يعرّف بك. نامفلكس بلا حسابات ولا تسجيل دخول ولا بريد إلكتروني تعطينا إياه. كل ما تفعله هنا — التفضيلات، والأصوات المفضّلة، وإجاباتك عن أسئلة البداية، وموعد نومك، وتقدّمك في برنامج الأربع عشرة ليلة، وسجلّ نومك — محفوظ على جهازك وحده.',
     },
   },
   {
     title: { en: 'What we do NOT collect', ar: 'ما الذي لا نجمعه' },
     body: {
-      en: 'No ads, no ad networks, and no advertising identifiers. No analytics trackers, no precise location, no contacts, no health data, and no selling of data to third parties — ever.',
-      ar: 'لا إعلانات، ولا شبكات إعلانية، ولا معرّفات إعلانية. ولا أدوات تحليل أو تتبّع، ولا موقع دقيق، ولا جهات اتصال، ولا بيانات صحية، ولا بيع للبيانات لأطراف ثالثة — أبدًا.',
+      en: 'No ads, no ad networks, and no advertising identifiers. No analytics trackers, no location, no contacts, and no selling of data to third parties — ever.',
+      ar: 'لا إعلانات، ولا شبكات إعلانية، ولا معرّفات إعلانية. ولا أدوات تحليل أو تتبّع، ولا موقع، ولا جهات اتصال، ولا بيع للبيانات لأطراف ثالثة — أبدًا.',
+    },
+  },
+  {
+    title: { en: 'Apple Health and Health Connect (optional)', ar: 'Apple Health وHealth Connect (اختياري)' },
+    body: {
+      en: 'If you allow it, Namflix writes to Apple Health on iPhone or Health Connect on Android: your sleep duration as you logged it in the sleep diary, and the minutes you spent in breathing and relaxation exercises. Namflix only writes and never reads health data. This happens on your device; the data never reaches us or any server and is never used for advertising. You can withdraw access at any time in the Health or Health Connect settings.',
+      ar: 'إذا سمحتَ بذلك، يكتب نامفلكس إلى تطبيق «الصحة» على iPhone أو إلى Health Connect على Android: مدّة نومك كما سجّلتها في مذكّرة النوم، والدقائق التي قضيتها في تمارين التنفّس والاسترخاء. نامفلكس يكتب فقط ولا يقرأ أي بيانات صحية. تتمّ الكتابة على جهازك مباشرة، ولا تصل إلينا ولا إلى أي خادم، ولا تُستخدم لأي إعلان. يمكنك سحب الإذن في أي وقت من إعدادات «الصحة» أو Health Connect.',
+    },
+  },
+  {
+    title: { en: 'Notifications', ar: 'الإشعارات' },
+    body: {
+      en: 'Bedtime and morning reminders are local notifications scheduled by your own device. We use no push service and keep no identifier to send them.',
+      ar: 'تذكيرات موعد النوم وتسجيل الصباح إشعارات محلية يجدولها جهازك نفسه. لا نستخدم إشعارات عبر الإنترنت ولا نحتفظ بأي معرّف لإرسالها.',
     },
   },
   {
@@ -40,8 +57,8 @@ const SECTIONS: { title: Localized; body: Localized }[] = [
   {
     title: { en: 'Deleting your data', ar: 'حذف بياناتك' },
     body: {
-      en: 'Because everything lives on your device, deleting the app deletes all of it. There is no account of yours for us to hold, and nothing for you to request back.',
-      ar: 'بما أنّ كل شيء على جهازك، فحذف التطبيق يحذفه بالكامل. لا يوجد حساب لك لدينا، ولا شيء تحتاج لطلب استرجاعه.',
+      en: 'Because everything lives on your device, deleting the app deletes all of it. Anything written to Health or Health Connect belongs to you and can be deleted there.',
+      ar: 'بما أنّ كل شيء على جهازك، فحذف التطبيق يحذفه بالكامل. وما كُتب في «الصحة» أو Health Connect تملكه أنت وتحذفه من هناك.',
     },
   },
   {
@@ -86,6 +103,14 @@ export default function PrivacyScreen() {
               <Text style={[styles.body, isRTL && styles.textRTL]}>{tc(s.body)}</Text>
             </View>
           ))}
+
+          <Pressable
+            onPress={() => Linking.openURL(PRIVACY_POLICY_URL).catch(() => undefined)}
+            accessibilityRole="link"
+            style={({ pressed }) => [styles.linkBtn, pressed && { opacity: 0.7 }]}
+          >
+            <Text style={[styles.link, isRTL && styles.textRTL]}>{tc(READ_ONLINE)}</Text>
+          </Pressable>
         </ScrollView>
       </SafeAreaView>
     </LinearGradient>
@@ -106,5 +131,7 @@ const styles = StyleSheet.create({
     lineHeight: 24,
   },
   body: { fontSize: 14, lineHeight: 24, color: '#E0B896' },
+  linkBtn: { marginTop: 26, paddingVertical: 8 },
+  link: { fontSize: 14, color: NightPalette.amber, textDecorationLine: 'underline', lineHeight: 22 },
   textRTL: { textAlign: 'right', writingDirection: 'rtl' },
 });

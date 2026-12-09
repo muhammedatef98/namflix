@@ -16,8 +16,8 @@ _Last verified: 2026-08-16, after iOS 1.0 build 14 went to Waiting for Review._
 | Android build (.aab) | ✅ version code **10** — id `edbfbb04-da69-4e62-9598-eed5ab5d17d1` |
 | App signing key | managed by EAS (same key reused across builds) |
 | RevenueCat Android key | ✅ already on EAS production (`EXPO_PUBLIC_REVENUECAT_ANDROID_KEY=goog_…`) |
-| Privacy Policy URL | ✅ live → `https://eqwkyyrahwvhjflweado.supabase.co/functions/v1/privacy` |
-| Support URL | ✅ live → `https://eqwkyyrahwvhjflweado.supabase.co/functions/v1/support` |
+| Privacy Policy URL | ✅ live → `https://namflix-legal.vercel.app/privacy` |
+| Support URL | ✅ live → `https://namflix-legal.vercel.app/support` |
 | Support email | `Namflix.sleep@gmail.com` |
 | Play hi-res icon (512²) | ✅ `store/android/playstore-icon-512.png` |
 | Feature graphic (1024×500) | ✅ `store/android/playstore-feature-1024x500.png` |
@@ -105,7 +105,7 @@ Play Console → **Create app**
 | **Government app** | No |
 | **Financial features** | No |
 | **Data safety** | See section 4 |
-| **Privacy Policy** | `https://eqwkyyrahwvhjflweado.supabase.co/functions/v1/privacy` |
+| **Privacy Policy** | `https://namflix-legal.vercel.app/privacy` |
 
 ## 4. Data safety form — declare exactly this
 

@@ -71,7 +71,7 @@ identifier — not linked to identity and not used for tracking, matching the
 SDK's own privacy manifest.
 The privacy policy states this in both languages. Privacy policy is in-app
 (Home → Privacy policy) and at
-https://eqwkyyrahwvhjflweado.supabase.co/functions/v1/privacy
+https://namflix-legal.vercel.app/privacy
 
 HEALTH
 Educational self-help content only. It does not diagnose or treat, and a
@@ -93,7 +93,7 @@ Support: Namflix.sleep@gmail.com
 - [ ] Terms of Use: either the EULA field, or the Apple standard EULA link in
       the description — the app already links it on the paywall.
 - [ ] Support URL filled in (Guideline 1.5):
-      `https://eqwkyyrahwvhjflweado.supabase.co/functions/v1/support`
+      `https://namflix-legal.vercel.app/support`
 - [ ] Optional but the biggest conversion lever: add a 7-day **introductory
       free trial** to the yearly subscription in App Store Connect. No build is
       needed — the paywall reads the trial from StoreKit and only then shows
