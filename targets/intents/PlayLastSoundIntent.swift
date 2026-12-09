@@ -5,6 +5,7 @@ import Foundation
 /// Opens Namflix on the last sound; the app starts playing it.
 /// Shows up in the Shortcuts app, so people can name their own Siri phrase
 /// in any language (for example "نام عميق").
+@available(iOS 18.0, *)
 struct PlayLastSoundIntent: AppIntent {
   static let title: LocalizedStringResource = "Play my last sleep sound"
   static let description = IntentDescription("Opens Namflix and plays the sound you used last.")
@@ -14,6 +15,7 @@ struct PlayLastSoundIntent: AppIntent {
   }
 }
 
+@available(iOS 18.0, *)
 struct NamflixShortcuts: AppShortcutsProvider {
   static var appShortcuts: [AppShortcut] {
     AppShortcut(
