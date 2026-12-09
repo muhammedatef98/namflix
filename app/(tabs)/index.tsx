@@ -92,17 +92,9 @@ export default function HomeScreen() {
             </Text>
           </Reveal>
 
-          {/* Right now — one step that fits the time of day */}
-          {!compact && (
-            <Reveal index={1} style={styles.padded}>
-              <NowCard />
-              <ReminderInvite />
-            </Reveal>
-          )}
-
           {/* Resume — pick up the last sound when nothing is playing */}
           {resumeTrack && (
-            <Reveal index={2} style={styles.padded}>
+            <Reveal index={1} style={styles.padded}>
               <Pressable
                 onPress={() => router.push(`/player/${resumeTrack.id}`)}
                 accessibilityRole="button"
@@ -122,15 +114,30 @@ export default function HomeScreen() {
             </Reveal>
           )}
 
-          {/* The 14-night program: where you are, and your run of nights */}
+          {/* Right now — one step that fits the time of day */}
           {!compact && (
             <Reveal index={2} style={styles.padded}>
+              <NowCard />
+              <ReminderInvite />
+            </Reveal>
+          )}
+
+          {/* Morning check-in — the one question that powers the personal map */}
+          {!compact && (
+            <View style={styles.padded}>
+              <MorningCheckIn />
+            </View>
+          )}
+
+          {/* The 14-night program: where you are, and your run of nights */}
+          {!compact && (
+            <Reveal index={3} style={styles.padded}>
               <ProgramProgressCard onPress={() => open('/program')} />
             </Reveal>
           )}
 
           {/* Hero — Your Path Tonight / مسارك الليلة */}
-          <Reveal index={3} style={styles.padded}>
+          <Reveal index={4} style={styles.padded}>
             <Pressable
               onPress={() => open('/descent')}
               style={({ pressed }) => [styles.hero, pressed && styles.heroPressed]}
@@ -164,7 +171,7 @@ export default function HomeScreen() {
           </Reveal>
 
           {!isPremium && !compact && (
-            <Reveal index={4} style={styles.padded}>
+            <Reveal index={5} style={styles.padded}>
               <Pressable
                 onPress={() => router.push('/premium')}
                 style={({ pressed }) => [styles.premiumBanner, { borderColor: accent }, pressed && styles.heroPressed]}
@@ -180,21 +187,6 @@ export default function HomeScreen() {
             </Reveal>
           )}
 
-
-          {/* Tip of the night — one practical habit, new each evening */}
-          <Reveal index={5} style={styles.padded}>
-            <View style={styles.tipCard}>
-              <Text style={[styles.tipKicker, { color: accent }, !isRTL && KICKER_TRACKING, isRTL && styles.textRTL]}>{t('tipOfNight')}</Text>
-              <Text style={[styles.tipText, isRTL && styles.textRTL]}>{tc(tip)}</Text>
-            </View>
-          </Reveal>
-
-          {/* Morning check-in — the one question that powers the personal map */}
-          {!compact && (
-            <View style={styles.padded}>
-              <MorningCheckIn />
-            </View>
-          )}
 
           {/* Night Rescue — the 3 a.m. mode, the app's signature differentiator */}
           <Reveal index={6} style={styles.padded}>
@@ -217,6 +209,14 @@ export default function HomeScreen() {
             </Pressable>
           </Reveal>
 
+          {/* Tip of the night — one practical habit, new each evening */}
+          <Reveal index={7} style={styles.padded}>
+            <View style={styles.tipCard}>
+              <Text style={[styles.tipKicker, { color: accent }, !isRTL && KICKER_TRACKING, isRTL && styles.textRTL]}>{t('tipOfNight')}</Text>
+              <Text style={[styles.tipText, isRTL && styles.textRTL]}>{tc(tip)}</Text>
+            </View>
+          </Reveal>
+
           {/* Real sounds stay visible at night — they are what people reach for. */}
           {compact && (
             <>
@@ -234,6 +234,10 @@ export default function HomeScreen() {
 
           {!compact && (
           <>
+          {/* Real sounds */}
+          <Text style={[styles.padded, styles.section, isRTL && styles.textRTL]}>{t('secListen')}</Text>
+          <TrackRow title="" tracks={sounds} />
+
           {/* Quick tools */}
           <Text style={[styles.padded, styles.section, isRTL && styles.textRTL]}>{t('secTonight')}</Text>
           <View style={styles.padded}>
@@ -265,10 +269,6 @@ export default function HomeScreen() {
               subtitle={t('toolInsightsSub')}
             />
           </View>
-
-          {/* Real sounds */}
-          <Text style={[styles.padded, styles.section, isRTL && styles.textRTL]}>{t('secListen')}</Text>
-          <TrackRow title="" tracks={sounds} />
 
           {/* Screen warmth — actually tints the whole app */}
           <View style={[styles.padded, styles.warmth]}>
