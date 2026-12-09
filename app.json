@@ -23,7 +23,10 @@
         "expo-notifications",
         {
           "icon": "./assets/adaptive-monochrome.png",
-          "color": "#C24E1A"
+          "color": "#C24E1A",
+          "sounds": [
+            "./assets/sounds/wake_chime.wav"
+          ]
         }
       ],
       [

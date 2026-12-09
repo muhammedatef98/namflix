@@ -22,6 +22,7 @@ import { PlaybackProvider } from '@/contexts/PlaybackContext';
 import { MixerProvider } from '@/contexts/MixerContext';
 import { LocaleProvider, useLocale } from '@/contexts/LocaleContext';
 import { WarmthOverlay } from '@/components/WarmthOverlay';
+import { WakeAlarmRunner } from '@/components/WakeAlarmRunner';
 import { SplashLogo } from '@/components/SplashLogo';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { initNotificationHandler, rescheduleReminders } from '@/lib/notifications';
@@ -137,6 +138,7 @@ function AppTree() {
                   <StatusBar style="light" />
                   <RootNavigator />
                   <WarmthOverlay />
+                  <WakeAlarmRunner />
                   {!splashDone && <SplashLogo onDone={() => setSplashDone(true)} />}
                 </MixerProvider>
               </PlaybackProvider>

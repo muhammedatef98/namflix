@@ -5,6 +5,11 @@
  */
 export const TIMER_OPTIONS = [15, 30, 45, 60, 90, 120] as const;
 export const FADE_TICK_MS = 500;
+/**
+ * With a gentle wake-up set, the timer settles at this near-silent level
+ * instead of stopping, so the app stays running to fade the morning sound in.
+ */
+export const WHISPER_VOLUME = 0.02;
 
 /** How long the final fade lasts for a timer of `min` minutes. */
 export function fadeMsFor(min: number): number {

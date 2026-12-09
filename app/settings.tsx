@@ -22,6 +22,7 @@ import { NightPalette, FONT } from '@/constants/theme';
 import { trackById } from '@/lib/mediaLibrary';
 import { ReminderSettings } from '@/components/ReminderSettings';
 import { HealthSettings } from '@/components/HealthSettings';
+import { WakeAlarmSettings } from '@/components/WakeAlarmSettings';
 import { downloadedIds, removeDownload, clearAllDownloads } from '@/lib/offlineAudio';
 import { getErrors, clearErrors, type ErrorEntry } from '@/lib/errorLog';
 
@@ -79,6 +80,7 @@ export default function SettingsScreen() {
           <Text style={[styles.section, isRTL && styles.rtl]}>{t('remindersTitle')}</Text>
           <Text style={[styles.sectionSub, isRTL && styles.rtl]}>{t('remindersSub')}</Text>
           <ReminderSettings />
+          <WakeAlarmSettings />
           <HealthSettings />
 
           {/* Offline downloads */}

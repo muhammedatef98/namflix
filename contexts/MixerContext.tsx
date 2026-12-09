@@ -14,7 +14,8 @@ import { LOCK_SCREEN_ARTWORK_URL } from '@/lib/links';
 import { SOUND_TRACKS, type SoundTrack } from '@/lib/mediaLibrary';
 import { playableUri } from '@/lib/offlineAudio';
 import { rememberLastMix } from '@/lib/lastSession';
-import { FADE_TICK_MS, fadeMsFor, fadeStartMs, fadedVolume } from '@/lib/sleepTimer';
+import { FADE_TICK_MS, WHISPER_VOLUME, fadeMsFor, fadeStartMs, fadedVolume } from '@/lib/sleepTimer';
+import { currentWakeAlarm, isArmedSoon } from '@/lib/wakeAlarm';
 
 /**
  * App-wide sound mixer. Like PlaybackContext, the players live HERE — not in
@@ -205,9 +206,18 @@ export function MixerProvider({ children }: { children: ReactNode }) {
   const fadeOut = useCallback((fadeMs: number) => {
     const from = new Map(layersRef.current.map((l) => [l.track.id, l.volume]));
     const started = Date.now();
+    const whisper = isArmedSoon(currentWakeAlarm());
     fadeRef.current = setInterval(() => {
       const elapsed = Date.now() - started;
-      for (const [id, p] of playersRef.current) p.volume = fadedVolume(from.get(id) ?? 0, elapsed, fadeMs);
+      for (const [id, p] of playersRef.current) {
+        const v0 = from.get(id) ?? 0;
+        p.volume = Math.max(whisper ? Math.min(WHISPER_VOLUME, v0) : 0, fadedVolume(v0, elapsed, fadeMs));
+      }
+      if (elapsed >= fadeMs && whisper) {
+        // Keep whispering until the wake-up takes over.
+        cancelTimer();
+        return;
+      }
       if (elapsed >= fadeMs) {
         for (const p of playersRef.current.values()) p.pause();
         restoreVolumes();

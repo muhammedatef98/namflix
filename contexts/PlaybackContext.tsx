@@ -12,7 +12,8 @@ import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-aud
 import { trackById, type SoundTrack } from '@/lib/mediaLibrary';
 import { useLocale } from '@/contexts/LocaleContext';
 import { LOCK_SCREEN_ARTWORK_URL } from '@/lib/links';
-import { FADE_TICK_MS, fadeMsFor, fadeStartMs, fadedVolume } from '@/lib/sleepTimer';
+import { FADE_TICK_MS, WHISPER_VOLUME, fadeMsFor, fadeStartMs, fadedVolume } from '@/lib/sleepTimer';
+import { currentWakeAlarm, isArmedSoon } from '@/lib/wakeAlarm';
 import { playableUri } from '@/lib/offlineAudio';
 import { recordToolUse } from '@/lib/nightTracking';
 import { rememberLastTrack } from '@/lib/lastSession';
@@ -163,9 +164,18 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
     clearFade();
     const from = volumeRef.current;
     const started = Date.now();
+    const floor = isArmedSoon(currentWakeAlarm()) ? Math.min(WHISPER_VOLUME, from) : 0;
     fadeRef.current = setInterval(() => {
-      const v = fadedVolume(from, Date.now() - started, fadeMs);
+      const v = Math.max(floor, fadedVolume(from, Date.now() - started, fadeMs));
       if (playerRef.current) playerRef.current.volume = v;
+      if (floor > 0 && Date.now() - started >= fadeMs) {
+        // Keep whispering until the wake-up takes over.
+        clearFade();
+        setTimerMin(null);
+        setTimerEndsAt(null);
+        timerRef.current = null;
+        return;
+      }
       if (v <= 0) {
         clearFade();
         playerRef.current?.pause();
