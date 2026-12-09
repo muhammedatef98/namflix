@@ -26,12 +26,15 @@ import { SplashLogo } from '@/components/SplashLogo';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { initNotificationHandler } from '@/lib/notifications';
 import { reconcileDownloads } from '@/lib/offlineAudio';
+import { recordAppUse } from '@/lib/rating';
 import { NightPalette } from '@/constants/theme';
 
 // Foreground notification presentation + offline-download index reconcile,
 // set once per app start, before any screen schedules or plays anything.
 initNotificationHandler();
 void reconcileDownloads();
+// One launch = one use; the review prompt waits for a few of these.
+void recordAppUse();
 
 // Set once the launch offer has been shown on entry, so it never interrupts
 // again on later launches.

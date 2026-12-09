@@ -12,7 +12,7 @@ import {
   type NightRecord,
   type SleepRating,
 } from '@/lib/nightTracking';
-import { registerGoodNightAndMaybePrompt } from '@/lib/rating';
+import { maybeAskForReview } from '@/lib/rating';
 
 // Only greet in the morning-ish hours; late at night the card would be noise.
 const SHOW_FROM_HOUR = 4;
@@ -59,7 +59,7 @@ export function MorningCheckIn() {
     void rateNight(night.night, rating);
     setThanked(true);
     // Only ever consider a review prompt after a genuinely good night.
-    if (rating === 'easy') void registerGoodNightAndMaybePrompt();
+    if (rating === 'easy') void maybeAskForReview('goodNight');
   };
 
   if (thanked) {

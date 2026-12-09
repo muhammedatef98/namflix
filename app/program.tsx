@@ -11,6 +11,7 @@ import { StarField } from '@/components/StarField';
 import { Skeleton } from '@/components/Skeleton';
 import { NightPalette, FONT } from '@/constants/theme';
 import { useRecordTool } from '@/hooks/useRecordTool';
+import { maybeAskForReview } from '@/lib/rating';
 import {
   PROGRAM,
   loadProgress,
@@ -64,7 +65,10 @@ export default function ProgramScreen() {
 
   const toggleDone = async (n: number) => {
     if (!progress) return;
+    const wasDone = progress.done.includes(n);
     setProgress(await markDone(progress, n));
+    // Finishing a night (not un-ticking one) is a fair moment to ask.
+    if (!wasDone) void maybeAskForReview('programNight');
   };
 
   const unlocked = progress ? unlockedNights(progress) : 0;

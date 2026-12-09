@@ -24,6 +24,7 @@ import {
   sleepEfficiency,
   type DiaryEntry,
 } from '@/lib/sleepDiary';
+import { maybeAskForReview } from '@/lib/rating';
 
 /**
  * Sleep diary — the CBT-I measurement. One morning entry gives sleep
@@ -106,6 +107,8 @@ export default function DiaryScreen() {
     const timing = { bedMin: bedH * 60 + bedM, latencyMin: latency, freeDay };
     setEntries(await saveDiaryEntry(result, timing));
     setSaved(true);
+    // A logged night is a finished step — the one moment a review ask is fair.
+    void maybeAskForReview('diaryLogged');
   };
 
   const q = (key: Parameters<typeof t>[0]) => (
