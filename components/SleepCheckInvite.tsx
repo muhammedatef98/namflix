@@ -1,0 +1,60 @@
+/** Home invite to the one-minute sleep check, shown until it has been taken once. */
+import { useCallback, useState } from 'react';
+import { Text, Pressable, StyleSheet, View } from 'react-native';
+import { useFocusEffect, useRouter } from 'expo-router';
+import { useLocale } from '@/contexts/LocaleContext';
+import { useTheme } from '@/contexts/ThemeContext';
+import { NightPalette, FONT } from '@/constants/theme';
+import { Chevron } from '@/components/Chevron';
+import { loadResults } from '@/lib/sleepCheck';
+
+export function SleepCheckInvite() {
+  const { t, isRTL } = useLocale();
+  const { accent } = useTheme();
+  const router = useRouter();
+  const [show, setShow] = useState(false);
+
+  useFocusEffect(
+    useCallback(() => {
+      let alive = true;
+      void loadResults().then((r) => alive && setShow(r.length === 0));
+      return () => {
+        alive = false;
+      };
+    }, []),
+  );
+
+  if (!show) return null;
+  return (
+    <Pressable
+      onPress={() => router.push('/sleepcheck')}
+      accessibilityRole="button"
+      style={({ pressed }) => [styles.card, { borderColor: accent }, isRTL && styles.rowRTL, pressed && styles.pressed]}
+    >
+      <View style={styles.text}>
+        <Text style={[styles.title, isRTL && styles.rtl]}>{t('checkHomeTitle')}</Text>
+        <Text style={[styles.sub, isRTL && styles.rtl]}>{t('checkHomeSub')}</Text>
+      </View>
+      <Chevron color={accent} isRTL={isRTL} size={18} />
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  card: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    borderRadius: 18,
+    borderWidth: 1,
+    backgroundColor: 'rgba(74,26,10,0.45)',
+    padding: 16,
+    marginBottom: 14,
+  },
+  rowRTL: { flexDirection: 'row-reverse' },
+  pressed: { opacity: 0.75 },
+  text: { flex: 1 },
+  title: { color: '#F2C9A6', fontSize: 15.5, fontFamily: FONT.medium, lineHeight: 23 },
+  sub: { color: NightPalette.dimText, fontSize: 12.5, lineHeight: 19, marginTop: 3 },
+  rtl: { textAlign: 'right', writingDirection: 'rtl' },
+});

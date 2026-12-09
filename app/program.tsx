@@ -115,6 +115,15 @@ export default function ProgramScreen() {
               <Text style={[styles.shareText, { color: accent }]}>{t('shareDoneCta')}</Text>
             </Pressable>
           )}
+          {progress && progress.done.length >= PROGRAM.length && (
+            <Pressable
+              onPress={() => router.push('/sleepcheck')}
+              accessibilityRole="button"
+              style={({ pressed }) => [styles.shareBtn, { borderColor: accent }, pressed && styles.pressed]}
+            >
+              <Text style={[styles.shareText, { color: accent }]}>{t('checkRetake')}</Text>
+            </Pressable>
+          )}
 
           {loaded && !progress && (
             <View style={[styles.introCard, { borderColor: accent }]}>

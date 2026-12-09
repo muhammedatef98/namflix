@@ -33,6 +33,8 @@ const FREE_ROUTES: readonly string[] = [
   '/shuffle',
   '/worry',
   '/todo',
+  '/sleepcheck',
+  '/science',
   '/count',
   '/suppress',
   '/paradox',
