@@ -101,7 +101,8 @@
         "com.apple.security.application-groups": [
           "group.com.namflix.app"
         ]
-      }
+      },
+      "appleTeamId": "5XYD2979Y8"
     },
     "android": {
       "package": "com.namflix.app",
