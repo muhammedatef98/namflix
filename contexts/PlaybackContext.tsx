@@ -10,6 +10,8 @@ import {
 } from 'react';
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
 import { trackById, type SoundTrack } from '@/lib/mediaLibrary';
+import { useLocale } from '@/contexts/LocaleContext';
+import { LOCK_SCREEN_ARTWORK_URL } from '@/lib/links';
 import { playableUri } from '@/lib/offlineAudio';
 import { recordToolUse } from '@/lib/nightTracking';
 import { rememberLastTrack } from '@/lib/lastSession';
@@ -61,6 +63,7 @@ type PlaybackValue = {
 const PlaybackContext = createContext<PlaybackValue | null>(null);
 
 export function PlaybackProvider({ children }: { children: ReactNode }) {
+  const { tc, t } = useLocale();
   const [track, setTrack] = useState<SoundTrack | null>(null);
   const [playing, setPlaying] = useState(false);
   const [volume, setVolumeState] = useState(1);
@@ -84,7 +87,13 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
   }, [playing]);
 
   useEffect(() => {
-    setAudioModeAsync({ playsInSilentMode: true, shouldPlayInBackground: true }).catch(
+    // 'doNotMix' makes Namflix the device's "now playing" app, which is what
+    // puts it on the lock screen / in the notification shade with controls.
+    setAudioModeAsync({
+      playsInSilentMode: true,
+      shouldPlayInBackground: true,
+      interruptionMode: 'doNotMix',
+    }).catch(
       () => undefined,
     );
     return () => {
@@ -106,6 +115,11 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
   const releasePlayer = () => {
     subRef.current?.remove();
     subRef.current = null;
+    try {
+      playerRef.current?.clearLockScreenControls();
+    } catch {
+      // not active for the lock screen — nothing to clear
+    }
     playerRef.current?.release();
     playerRef.current = null;
   };
@@ -169,13 +183,28 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
       const player = createAudioPlayer({ uri: playableUri(next) });
       player.loop = true;
       player.volume = 0; // fade in below
+      let lastPlaying: boolean | null = null;
       subRef.current = player.addListener('playbackStatusUpdate', (status) => {
         // A failed stream reports an 'error' playback state; surface it so the
         // player screen can offer Retry instead of sitting silently.
         if (status.playbackState === 'error') setError(true);
         else if (status.isLoaded) setError(false);
+        // Play/pause from the lock screen, Control Center, headphones or the
+        // Android notification changes the player outside the app: follow it.
+        // Edge-triggered so the brief "not yet playing" while loading is ignored.
+        if (lastPlaying !== null && status.playing !== lastPlaying) setPlaying(status.playing);
+        lastPlaying = status.playing;
       });
       player.play();
+      try {
+        player.setActiveForLockScreen(
+          true,
+          { title: tc(next.title), artist: 'Namflix', albumTitle: t('lockScreenAlbum'), artworkUrl: LOCK_SCREEN_ARTWORK_URL },
+          { showSeekForward: false, showSeekBackward: false },
+        );
+      } catch {
+        // Lock-screen controls are a nicety; playback continues without them.
+      }
       playerRef.current = player;
       setTrack(next);
       setPlaying(true);
@@ -195,7 +224,7 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
       setPlaying(false);
       setError(true);
     }
-  }, []);
+  }, [tc, t]);
 
   const play = useCallback(
     (trackId: string) => {

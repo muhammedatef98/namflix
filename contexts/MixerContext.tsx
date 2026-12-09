@@ -9,6 +9,8 @@ import {
   type ReactNode,
 } from 'react';
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
+import { useLocale } from '@/contexts/LocaleContext';
+import { LOCK_SCREEN_ARTWORK_URL } from '@/lib/links';
 import { SOUND_TRACKS, type SoundTrack } from '@/lib/mediaLibrary';
 import { playableUri } from '@/lib/offlineAudio';
 import { rememberLastMix } from '@/lib/lastSession';
@@ -44,6 +46,7 @@ type MixerValue = {
 const MixerContext = createContext<MixerValue | null>(null);
 
 export function MixerProvider({ children }: { children: ReactNode }) {
+  const { t, tc } = useLocale();
   const [layers, setLayers] = useState<MixLayer[]>([]);
   const [playing, setPlaying] = useState(true);
   // Imperative players live outside React state; keyed by track id.
@@ -60,7 +63,7 @@ export function MixerProvider({ children }: { children: ReactNode }) {
   }, [layers]);
 
   useEffect(() => {
-    setAudioModeAsync({ playsInSilentMode: true, shouldPlayInBackground: true }).catch(
+    setAudioModeAsync({ playsInSilentMode: true, shouldPlayInBackground: true, interruptionMode: 'doNotMix' }).catch(
       () => undefined,
     );
     const players = playersRef.current;
@@ -69,6 +72,46 @@ export function MixerProvider({ children }: { children: ReactNode }) {
       players.clear();
     };
   }, []);
+
+  // Lock-screen / notification controls. Only one player can own them, so the
+  // first layer leads: it carries the "Your mix" metadata, and play/pause done
+  // outside the app on it is applied to every other layer too.
+  const leadKey = layers[0]?.track.id ?? null;
+  const layerNames = layers.map((l) => tc(l.track.title)).join(' · ');
+  useEffect(() => {
+    if (!leadKey) return;
+    const lead = playersRef.current.get(leadKey);
+    if (!lead) return;
+    try {
+      lead.setActiveForLockScreen(
+        true,
+        { title: t('mixerTitle'), artist: layerNames, albumTitle: 'Namflix', artworkUrl: LOCK_SCREEN_ARTWORK_URL },
+        { showSeekForward: false, showSeekBackward: false },
+      );
+    } catch {
+      // controls are optional; the mix keeps playing either way
+    }
+    let last: boolean | null = null;
+    const sub = lead.addListener('playbackStatusUpdate', (status) => {
+      if (last !== null && status.playing !== last && status.playing !== playingRef.current) {
+        for (const [id, p] of playersRef.current) {
+          if (id === leadKey) continue;
+          if (status.playing) p.play();
+          else p.pause();
+        }
+        setPlaying(status.playing);
+      }
+      last = status.playing;
+    });
+    return () => {
+      sub.remove();
+      try {
+        playersRef.current.get(leadKey)?.clearLockScreenControls();
+      } catch {
+        // already released
+      }
+    };
+  }, [leadKey, layerNames, t]);
 
   const addLayer = useCallback((track: SoundTrack) => {
     setLayers((prev) => {
