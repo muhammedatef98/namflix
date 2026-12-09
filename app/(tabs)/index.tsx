@@ -24,6 +24,7 @@ import { Chevron } from '@/components/Chevron';
 import { isNightTime, tipForNight } from '@/lib/nightTips';
 import { NowCard } from '@/components/NowCard';
 import { Reveal } from '@/components/Reveal';
+import { ReminderInvite } from '@/components/ReminderInvite';
 
 const HERO_STARS = [
   [14, 24], [82, 16], [40, 32], [68, 46], [24, 64], [90, 72], [54, 80], [10, 86],
@@ -94,6 +95,7 @@ export default function HomeScreen() {
           {!compact && (
             <Reveal index={1} style={styles.padded}>
               <NowCard />
+              <ReminderInvite />
             </Reveal>
           )}
 

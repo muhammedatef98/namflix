@@ -2,6 +2,8 @@ import { useCallback, useState } from 'react';
 import { Text, View, Pressable, ScrollView, StyleSheet } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { saveBedtime } from '@/lib/bedtime';
+import { bedtimeFromWindow, rescheduleReminders } from '@/lib/notifications';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useFocusEffect } from 'expo-router';
 import { useLocale } from '@/contexts/LocaleContext';
@@ -37,7 +39,7 @@ const DEFAULTS: WindowSettings = { sleepHours: 7, wakeHour: 7, wakeMinute: 0 };
 
 export default function WindowScreen() {
   useRecordTool('window');
-  const { t, isRTL, lang } = useLocale();
+  const { t, isRTL, lang, arabicStyle } = useLocale();
   const { accent } = useTheme();
   const [settings, setSettings] = useState<WindowSettings>(DEFAULTS);
   const ar = lang === 'ar';
@@ -61,6 +63,9 @@ export default function WindowScreen() {
   const update = (next: WindowSettings) => {
     setSettings(next);
     AsyncStorage.setItem(STORE_KEY, JSON.stringify(next)).catch(() => undefined);
+    // The window's bedtime becomes THE bedtime: reminders and planners follow it.
+    const bed = bedtimeFromWindow(next.wakeHour, next.wakeMinute, Math.max(MIN_WINDOW_H, next.sleepHours));
+    void saveBedtime(bed).then(() => rescheduleReminders(lang, arabicStyle));
   };
 
   const windowH = Math.max(MIN_WINDOW_H, settings.sleepHours);

@@ -1,19 +1,25 @@
 /**
- * Local sleep notifications — bedtime wind-down reminder and a morning
- * check-in nudge that feeds the Insights map.
+ * Local sleep notifications, all scheduled on the device with expo-notifications
+ * (DAILY triggers). No server, no push token.
  *
- * Everything is scheduled on-device with expo-notifications (DAILY triggers).
- * Nothing is sent to a server, no push token is ever requested, and the two
- * settings (enabled + time) live in AsyncStorage — consistent with the
- * "no tracking, nothing leaves the phone" privacy policy.
+ * Three reminders, all tied to ONE bedtime — the one the person picked in the
+ * first-run questions, in Settings, or that the sleep-window calculator worked
+ * out (whichever was set last; see `hooks/useStoredBedtime.ts`):
+ *
+ *   - winddown: "bedtime is getting close", `leadMin` minutes before bedtime
+ *   - bedtime:  a soft alert at bedtime itself
+ *   - morning:  the morning check-in nudge, at its own time
+ *
+ * Permission is never asked on launch. It is asked only when the person turns a
+ * reminder on (Settings, or the home-screen invitation shown after they have
+ * used the app a few times).
  */
 
 import { Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Notifications from 'expo-notifications';
-import type { Lang } from '@/lib/i18n';
-
-export type ReminderKind = 'bedtime' | 'morning';
+import { pick, type ArabicStyle, type Lang, type Localized } from '@/lib/i18n';
+import { loadBedtime, type Bedtime } from '@/lib/bedtime';
 
 export interface ReminderSetting {
   enabled: boolean;
@@ -21,40 +27,65 @@ export interface ReminderSetting {
   minute: number; // 0..59
 }
 
-const STORAGE_KEY = 'namflix.reminders';
-// Stable identifiers so a reschedule replaces the previous one instead of
-// stacking duplicates.
-const CHANNEL_ID = 'sleep-reminders';
+export interface RemindersState {
+  winddown: { enabled: boolean; leadMin: number };
+  bedtime: { enabled: boolean };
+  morning: ReminderSetting;
+}
 
-export const DEFAULT_REMINDERS: Record<ReminderKind, ReminderSetting> = {
-  bedtime: { enabled: false, hour: 22, minute: 30 },
+export const LEAD_OPTIONS = [15, 30, 45, 60] as const;
+export const DEFAULT_BEDTIME: Bedtime = { hour: 23, minute: 0 };
+
+export const DEFAULT_REMINDERS: RemindersState = {
+  winddown: { enabled: false, leadMin: 30 },
+  bedtime: { enabled: false },
   morning: { enabled: false, hour: 8, minute: 0 },
 };
 
-type RemindersState = Record<ReminderKind, ReminderSetting>;
+const STORAGE_KEY = 'namflix.reminders';
+const CHANNEL_ID = 'sleep-reminders';
+/** One-off notifications that a reminder reschedule must not wipe. */
+const KEEP_IDS = new Set(['trial-ending']);
 
-const CONTENT: Record<ReminderKind, Record<Lang, { title: string; body: string }>> = {
+const L = (en: string, ar: string, eg?: string): Localized => ({ en, ar, eg });
+
+const CONTENT: Record<'winddown' | 'bedtime' | 'morning', { title: Localized; body: Localized }> = {
+  winddown: {
+    title: L('Bedtime is getting close', 'اقترب موعد نومك', 'ميعاد نومك قرّب'),
+    body: L(
+      'Dim the lights and start slowing down. Namflix is ready when you are.',
+      'خفّف الإضاءة وابدأ بالتمهّل. نامفلكس جاهز متى شئت.',
+      'وطّي النور وابدأ تهدى. نامفلكس جاهز معاك.',
+    ),
+  },
   bedtime: {
-    en: {
-      title: 'Time to wind down',
-      body: 'Dim the lights and let Namflix ease you toward sleep.',
-    },
-    ar: {
-      title: 'حان وقت التهدئة',
-      body: 'خفّت الأضواء ودع نامفلكس يُيسّر دخولك في النوم.',
-    },
+    title: L('It’s your bedtime', 'حان موعد نومك', 'ده ميعاد نومك'),
+    body: L(
+      'Phone down, lights off. If sleep is slow tonight, Namflix is here.',
+      'ضع الهاتف جانبًا وأطفئ الضوء. وإن تأخّر النوم الليلة فنامفلكس هنا.',
+      'سيب الموبايل واطفي النور. ولو النوم اتأخّر الليلة، نامفلكس موجود.',
+    ),
   },
   morning: {
-    en: {
-      title: 'How did you sleep?',
-      body: 'One tap tells Namflix which tools are working for you.',
-    },
-    ar: {
-      title: 'كيف كان نومك؟',
-      body: 'لمسة واحدة تُخبر نامفلكس أيّ الأدوات تنفعك.',
-    },
+    title: L('How did you sleep?', 'كيف كان نومك؟', 'نمت إزاي؟'),
+    body: L(
+      'One tap tells Namflix which tools are working for you.',
+      'لمسة واحدة تُخبر نامفلكس أيّ الأدوات تنفعك.',
+      'لمسة واحدة بتعرّف نامفلكس إيه الأدوات اللي نافعة معاك.',
+    ),
   },
 };
+
+/** Clock time `leadMin` minutes before `bed`, wrapping past midnight. Pure. */
+export function minutesBefore(bed: Bedtime, leadMin: number): Bedtime {
+  const total = (((bed.hour * 60 + bed.minute - leadMin) % 1440) + 1440) % 1440;
+  return { hour: Math.floor(total / 60), minute: total % 60 };
+}
+
+/** Bedtime implied by a sleep window: wake time minus the window length. Pure. */
+export function bedtimeFromWindow(wakeHour: number, wakeMinute: number, windowHours: number): Bedtime {
+  return minutesBefore({ hour: wakeHour, minute: wakeMinute }, Math.round(windowHours * 60));
+}
 
 /**
  * Foreground presentation. Set once at startup so a reminder that fires while
@@ -71,23 +102,41 @@ export function initNotificationHandler(): void {
   });
 }
 
+/** Accepts the current shape and the older {bedtime:{enabled,hour,minute}} one. */
+export function normalizeReminders(raw: unknown): RemindersState {
+  if (!raw || typeof raw !== 'object') return DEFAULT_REMINDERS;
+  const r = raw as Record<string, Record<string, unknown> | undefined>;
+  const legacyWinddown = typeof r.bedtime?.hour === 'number' ? r.bedtime.enabled === true : undefined;
+  const lead = Number(r.winddown?.leadMin);
+  return {
+    winddown: {
+      enabled: legacyWinddown ?? r.winddown?.enabled === true,
+      leadMin: (LEAD_OPTIONS as readonly number[]).includes(lead) ? lead : DEFAULT_REMINDERS.winddown.leadMin,
+    },
+    bedtime: { enabled: legacyWinddown === undefined && r.bedtime?.enabled === true },
+    morning: {
+      enabled: r.morning?.enabled === true,
+      hour: typeof r.morning?.hour === 'number' ? r.morning.hour : DEFAULT_REMINDERS.morning.hour,
+      minute: typeof r.morning?.minute === 'number' ? r.morning.minute : DEFAULT_REMINDERS.morning.minute,
+    },
+  };
+}
+
 export async function loadReminders(): Promise<RemindersState> {
   try {
     const raw = await AsyncStorage.getItem(STORAGE_KEY);
-    if (!raw) return { ...DEFAULT_REMINDERS };
-    const parsed = JSON.parse(raw) as Partial<RemindersState>;
-    return {
-      bedtime: { ...DEFAULT_REMINDERS.bedtime, ...parsed.bedtime },
-      morning: { ...DEFAULT_REMINDERS.morning, ...parsed.morning },
-    };
+    return raw ? normalizeReminders(JSON.parse(raw)) : DEFAULT_REMINDERS;
   } catch {
-    return { ...DEFAULT_REMINDERS };
+    return DEFAULT_REMINDERS;
   }
 }
 
 async function saveReminders(state: RemindersState): Promise<void> {
   await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(state)).catch(() => undefined);
 }
+
+export const anyReminderOn = (s: RemindersState): boolean =>
+  s.winddown.enabled || s.bedtime.enabled || s.morning.enabled;
 
 /** Ask for permission (idempotent). Returns true if notifications are allowed. */
 export async function ensurePermission(): Promise<boolean> {
@@ -116,82 +165,87 @@ async function ensureAndroidChannel(): Promise<void> {
   }
 }
 
-/**
- * Re-create every scheduled reminder from the given state and the active
- * language. Clears ours first so times/copy never stack. Returns the state
- * that was persisted (with `enabled` forced false if permission is denied).
- */
-export async function applyReminders(
-  state: RemindersState,
-  lang: Lang,
-): Promise<RemindersState> {
-  const anyEnabled = state.bedtime.enabled || state.morning.enabled;
-  let effective = state;
-
-  if (anyEnabled) {
-    const ok = await ensurePermission();
-    if (!ok) {
-      effective = {
-        bedtime: { ...state.bedtime, enabled: false },
-        morning: { ...state.morning, enabled: false },
-      };
-    }
-  }
-
-  await ensureAndroidChannel();
-  // Clear the daily reminders only — a one-off such as the trial-end reminder
-  // ('trial-ending') must survive a reminder-time change.
+async function clearDailyReminders(): Promise<void> {
   try {
     const scheduled = await Notifications.getAllScheduledNotificationsAsync();
     await Promise.all(
       scheduled
-        .filter((n) => n.identifier !== 'trial-ending')
+        .filter((n) => !KEEP_IDS.has(n.identifier))
         .map((n) => Notifications.cancelScheduledNotificationAsync(n.identifier)),
     );
   } catch {
-    // ignore — nothing to cancel
+    // nothing to cancel
+  }
+}
+
+async function scheduleDaily(
+  kind: keyof typeof CONTENT,
+  at: Bedtime,
+  lang: Lang,
+  style: ArabicStyle,
+): Promise<void> {
+  const copy = CONTENT[kind];
+  try {
+    await Notifications.scheduleNotificationAsync({
+      content: { title: pick(copy.title, lang, style), body: pick(copy.body, lang, style) },
+      trigger: {
+        type: Notifications.SchedulableTriggerInputTypes.DAILY,
+        hour: at.hour,
+        minute: at.minute,
+        channelId: CHANNEL_ID,
+      },
+    });
+  } catch {
+    // One failed schedule must not abort the others.
+  }
+}
+
+/**
+ * Re-create every daily reminder from `state`, the stored bedtime and the
+ * active language. Returns what was persisted — with everything switched off if
+ * notification permission was refused.
+ */
+export async function applyReminders(
+  state: RemindersState,
+  lang: Lang,
+  style: ArabicStyle = 'fusha',
+): Promise<RemindersState> {
+  let effective = state;
+  if (anyReminderOn(state) && !(await ensurePermission())) {
+    effective = {
+      winddown: { ...state.winddown, enabled: false },
+      bedtime: { enabled: false },
+      morning: { ...state.morning, enabled: false },
+    };
   }
 
-  for (const kind of ['bedtime', 'morning'] as ReminderKind[]) {
-    const setting = effective[kind];
-    if (!setting.enabled) continue;
-    const copy = CONTENT[kind][lang];
-    try {
-      await Notifications.scheduleNotificationAsync({
-        content: { title: copy.title, body: copy.body },
-        trigger: {
-          type: Notifications.SchedulableTriggerInputTypes.DAILY,
-          hour: setting.hour,
-          minute: setting.minute,
-          channelId: CHANNEL_ID,
-        },
-      });
-    } catch {
-      // A single failed schedule shouldn't abort the other reminder.
-    }
+  await ensureAndroidChannel();
+  await clearDailyReminders();
+
+  const bed = (await loadBedtime()) ?? DEFAULT_BEDTIME;
+  if (effective.winddown.enabled) {
+    await scheduleDaily('winddown', minutesBefore(bed, effective.winddown.leadMin), lang, style);
   }
+  if (effective.bedtime.enabled) await scheduleDaily('bedtime', bed, lang, style);
+  if (effective.morning.enabled) await scheduleDaily('morning', effective.morning, lang, style);
 
   await saveReminders(effective);
   return effective;
 }
 
-/** Convenience: update one reminder and reschedule everything. */
-export async function setReminder(
-  current: RemindersState,
-  kind: ReminderKind,
-  patch: Partial<ReminderSetting>,
-  lang: Lang,
-): Promise<RemindersState> {
-  const next: RemindersState = {
-    ...current,
-    [kind]: { ...current[kind], ...patch },
-  };
-  return applyReminders(next, lang);
+/**
+ * Reschedule from what is stored, without asking for permission — used when
+ * the bedtime or the language changes. Does nothing if every reminder is off.
+ */
+export async function rescheduleReminders(lang: Lang, style: ArabicStyle = 'fusha'): Promise<void> {
+  const state = await loadReminders();
+  if (!anyReminderOn(state)) return;
+  const permission = await Notifications.getPermissionsAsync().catch(() => null);
+  if (!permission?.granted) return;
+  await applyReminders(state, lang, style);
 }
 
 /** Two-digit zero-padded clock label, e.g. 22:05. */
 export function formatTime(hour: number, minute: number): string {
-  const h = String(hour).padStart(2, '0');
-  const m = String(minute).padStart(2, '0');
-  return `${h}:${m}`;
+  return `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
 }

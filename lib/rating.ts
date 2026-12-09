@@ -53,6 +53,11 @@ async function getNumber(key: string): Promise<number> {
   }
 }
 
+/** How many launches so far — other gentle asks wait on this too. */
+export async function getAppUses(): Promise<number> {
+  return getNumber(USES_KEY);
+}
+
 /** Count one use of the app. Call once per launch. */
 export async function recordAppUse(): Promise<void> {
   const uses = await getNumber(USES_KEY);

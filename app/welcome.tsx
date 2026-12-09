@@ -21,7 +21,7 @@ import {
   type BedtimeSlot,
   type SleepProfile,
 } from '@/lib/onboarding';
-import { saveBedtime } from '@/hooks/useStoredBedtime';
+import { saveBedtime } from '@/lib/bedtime';
 import { useFeatureGate } from '@/hooks/useFeatureGate';
 
 // Set once the first-run flow has been seen, so it never shows again.

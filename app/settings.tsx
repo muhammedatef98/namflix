@@ -10,45 +10,27 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
-  Switch,
-  Platform,
   Alert,
 } from 'react-native';
-import DateTimePicker, { type DateTimePickerEvent } from '@react-native-community/datetimepicker';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
 import { useLocale } from '@/contexts/LocaleContext';
-import { useTheme } from '@/contexts/ThemeContext';
 import { BackButton } from '@/components/BackButton';
 import { StarField } from '@/components/StarField';
 import { NightPalette, FONT } from '@/constants/theme';
 import { trackById } from '@/lib/mediaLibrary';
-import {
-  loadReminders,
-  setReminder,
-  formatTime,
-  type ReminderKind,
-  type ReminderSetting,
-  DEFAULT_REMINDERS,
-} from '@/lib/notifications';
+import { ReminderSettings } from '@/components/ReminderSettings';
 import { downloadedIds, removeDownload, clearAllDownloads } from '@/lib/offlineAudio';
 import { getErrors, clearErrors, type ErrorEntry } from '@/lib/errorLog';
 
-type RemindersState = Record<ReminderKind, ReminderSetting>;
-
 export default function SettingsScreen() {
-  const { t, tc, lang, isRTL } = useLocale();
-  const { accent } = useTheme();
-
-  const [reminders, setReminders] = useState<RemindersState>(DEFAULT_REMINDERS);
-  const [picking, setPicking] = useState<ReminderKind | null>(null);
+  const { t, tc, isRTL } = useLocale();
   const [downloads, setDownloads] = useState<string[]>([]);
   const [errors, setErrors] = useState<ErrorEntry[]>([]);
 
   const refresh = useCallback(async () => {
-    const [r, d, e] = await Promise.all([loadReminders(), downloadedIds(), getErrors()]);
-    setReminders(r);
+    const [d, e] = await Promise.all([downloadedIds(), getErrors()]);
     setDownloads(d);
     setErrors(e);
   }, []);
@@ -56,25 +38,6 @@ export default function SettingsScreen() {
   useEffect(() => {
     void refresh();
   }, [refresh]);
-
-  const toggleReminder = async (kind: ReminderKind, enabled: boolean) => {
-    Haptics.selectionAsync().catch(() => undefined);
-    const next = await setReminder(reminders, kind, { enabled }, lang);
-    setReminders(next);
-    if (enabled && !next[kind].enabled) Alert.alert(t('remindersTitle'), t('reminderDenied'));
-  };
-
-  const onTimeChange = async (kind: ReminderKind, event: DateTimePickerEvent, date?: Date) => {
-    if (Platform.OS !== 'ios') setPicking(null);
-    if (event.type === 'dismissed' || !date) return;
-    const next = await setReminder(
-      reminders,
-      kind,
-      { hour: date.getHours(), minute: date.getMinutes() },
-      lang,
-    );
-    setReminders(next);
-  };
 
   const onRemoveDownload = async (id: string) => {
     Haptics.selectionAsync().catch(() => undefined);
@@ -101,50 +64,6 @@ export default function SettingsScreen() {
     setErrors([]);
   };
 
-  const pickerDate = (kind: ReminderKind) => {
-    const d = new Date();
-    d.setHours(reminders[kind].hour, reminders[kind].minute, 0, 0);
-    return d;
-  };
-
-  const renderReminder = (kind: ReminderKind, title: string, sub: string) => (
-    <View style={styles.card}>
-      <View style={[styles.cardRow, isRTL && styles.rowRTL]}>
-        <View style={styles.cardText}>
-          <Text style={[styles.cardTitle, isRTL && styles.rtl]}>{title}</Text>
-          <Text style={[styles.cardSub, isRTL && styles.rtl]}>{sub}</Text>
-        </View>
-        <Switch
-          value={reminders[kind].enabled}
-          onValueChange={(v) => toggleReminder(kind, v)}
-          trackColor={{ false: NightPalette.surface, true: accent }}
-          thumbColor="#F2C9A6"
-        />
-      </View>
-      {reminders[kind].enabled && (
-        <Pressable
-          onPress={() => setPicking(picking === kind ? null : kind)}
-          style={[styles.timeRow, isRTL && styles.rowRTL]}
-          accessibilityRole="button"
-        >
-          <Text style={[styles.timeLabel, isRTL && styles.rtl]}>{t('reminderTime')}</Text>
-          <Text style={[styles.timeValue, { color: accent }]}>
-            {formatTime(reminders[kind].hour, reminders[kind].minute)}
-          </Text>
-        </Pressable>
-      )}
-      {picking === kind && (
-        <DateTimePicker
-          value={pickerDate(kind)}
-          mode="time"
-          display={Platform.OS === 'ios' ? 'spinner' : 'default'}
-          onChange={(e, d) => onTimeChange(kind, e, d)}
-          themeVariant="dark"
-        />
-      )}
-    </View>
-  );
-
   return (
     <LinearGradient colors={[NightPalette.deepEmber, NightPalette.voidBlack]} style={styles.fill}>
       <StarField />
@@ -158,8 +77,7 @@ export default function SettingsScreen() {
           {/* Reminders */}
           <Text style={[styles.section, isRTL && styles.rtl]}>{t('remindersTitle')}</Text>
           <Text style={[styles.sectionSub, isRTL && styles.rtl]}>{t('remindersSub')}</Text>
-          {renderReminder('bedtime', t('reminderBedtime'), t('reminderBedtimeSub'))}
-          {renderReminder('morning', t('reminderMorning'), t('reminderMorningSub'))}
+          <ReminderSettings />
 
           {/* Offline downloads */}
           <Text style={[styles.section, isRTL && styles.rtl]}>{t('downloadsSection')}</Text>
@@ -229,21 +147,6 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
     marginBottom: 12,
   },
-  cardRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  cardText: { flex: 1 },
-  cardTitle: { color: '#F2C9A6', fontSize: 15, lineHeight: 22, fontFamily: FONT.medium },
-  cardSub: { color: NightPalette.dimText, fontSize: 12, lineHeight: 18, marginTop: 2 },
-  timeRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    marginTop: 14,
-    paddingTop: 12,
-    borderTopWidth: 1,
-    borderTopColor: 'rgba(140,42,18,0.2)',
-  },
-  timeLabel: { color: NightPalette.dimText, fontSize: 13, lineHeight: 20 },
-  timeValue: { fontSize: 18, fontFamily: FONT.bold, lineHeight: 24 },
   downloadRow: {
     flexDirection: 'row',
     alignItems: 'center',

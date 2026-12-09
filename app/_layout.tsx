@@ -20,11 +20,11 @@ import { PremiumProvider, usePremium } from '@/contexts/PremiumContext';
 import { FavoritesProvider } from '@/contexts/FavoritesContext';
 import { PlaybackProvider } from '@/contexts/PlaybackContext';
 import { MixerProvider } from '@/contexts/MixerContext';
-import { LocaleProvider } from '@/contexts/LocaleContext';
+import { LocaleProvider, useLocale } from '@/contexts/LocaleContext';
 import { WarmthOverlay } from '@/components/WarmthOverlay';
 import { SplashLogo } from '@/components/SplashLogo';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
-import { initNotificationHandler } from '@/lib/notifications';
+import { initNotificationHandler, rescheduleReminders } from '@/lib/notifications';
 import { reconcileDownloads } from '@/lib/offlineAudio';
 import { recordAppUse } from '@/lib/rating';
 import { NightPalette } from '@/constants/theme';
@@ -49,6 +49,13 @@ function RootNavigator() {
   const segments = useSegments();
   const router = useRouter();
   const firstRunHandled = useRef(false);
+  const { lang, arabicStyle } = useLocale();
+
+  // Reminder copy is written in the app language: re-word scheduled reminders
+  // whenever the language or Arabic register changes. No-op when all are off.
+  useEffect(() => {
+    void rescheduleReminders(lang, arabicStyle);
+  }, [lang, arabicStyle]);
 
   // First entry per install: show the onboarding walkthrough once, then the
   // launch offer once — both skippable, neither shown again on later launches.
