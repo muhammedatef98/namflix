@@ -43,6 +43,34 @@ What landed (one commit each, `tsc` clean, 131 jest tests green):
    - Record the media-playback foreground-service video showing the notification player.
 5. `app.json` version is still `1.0.2`. Bump it if 1.0.2 has already shipped. Build numbers auto-increment remotely.
 
+### Second round, same day (same branch, 144 jest tests green)
+
+- **Sleep timer** (`lib/sleepTimer.ts`): 15–120 min, eased fade over the last 1–4 min, also in the mixer, time left shown.
+- **Diary**: wake-up count and morning feeling, plus a 7-night strip (`components/DiaryWeekStrip.tsx`).
+- **Weekly summary** on home (`lib/weeklySummary.ts`): good nights this week vs last.
+- **Share card** at 7 and 14 nights and from the finished program (`react-native-view-shot`, `expo-sharing`).
+- **Instagram** `@namflix.app`: home footer, support page (deployed), `store/ASO_2026-12.md`.
+- **Science page** (`app/science.tsx`, `lib/scienceContent.ts`): CBT-I explained, six published sources. Linked from the program and the methods tab.
+- **Sleep check** (`app/sleepcheck.tsx`): our own 5 questions, scored 0–20, labelled "not a diagnosis". Not the ISI, which is licensed. Home invites it until it's taken once; the finished program offers a retake that compares with the first score.
+- **Gentle wake-up** (`lib/wakeAlarm.ts`, `components/WakeAlarmRunner.tsx`, Settings card):
+  - If a Namflix sound is still playing, a morning sound fades in over 5/10/15 min, ending at the chosen time, and a "Good morning" sheet opens.
+  - With the alarm set, the sleep timer settles near-silent instead of stopping, so the app stays alive to run the wake-up.
+  - The backup is a daily notification with an original synthesized chime (`assets/sounds/wake_chime.wav`).
+  - This is not a system alarm. Silent mode and Focus can mute it, and the screen says so.
+- **Widgets + Siri** (`targets/`, `widgets/`, `index.js`, `app/resume.tsx`):
+  - Android widget: `react-native-android-widget`.
+  - iOS widget: WidgetKit through `@bacons/apple-targets`, iOS 17+, sharing data through App Group `group.com.namflix.app`.
+  - Both open `namflix://resume`, which plays the last sound.
+  - iOS 18 App Intents extension: Siri "Play Namflix", and the Shortcuts action "Play my last sleep sound", which people can give an Arabic name.
+  - `package.json` `main` is now `index.js`, which registers the Android widget task before `expo-router/entry`.
+
+### Extra steps for this round
+
+6. **Set `ios.appleTeamId`** in `app.json` (Xcode → Signing & Capabilities, or developer.apple.com → Membership). Without it, `@bacons/apple-targets` warns and the extension signing may fail.
+7. **Two new iOS bundle IDs**: `com.namflix.app.widget` and `com.namflix.app.intents`, plus the App Group `group.com.namflix.app` on all three IDs. EAS creates them during `eas build` when you let it manage credentials. Accept its prompts.
+8. **Test on a device before submitting**: the widget (add, tap, plays), Siri "Play Namflix" (iOS 18), and the wake-up with the phone locked overnight. None of these could be built locally: local Xcode refuses pods with deployment targets below 15.
+9. **App Store text**: optionally mention the widget and the Siri shortcut. The Instagram line is already in `store/ASO_2026-12.md`.
+
 .
 
 ---
