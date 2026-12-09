@@ -1,4 +1,16 @@
-import { View, Text, Pressable, ScrollView, StyleSheet, Linking, ActivityIndicator, TextInput } from 'react-native';
+import { useEffect, useRef } from 'react';
+import {
+  View,
+  Text,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Linking,
+  ActivityIndicator,
+  TextInput,
+  KeyboardAvoidingView,
+  Keyboard,
+} from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocale } from '@/contexts/LocaleContext';
@@ -63,12 +75,28 @@ export default function PremiumScreen() {
     timelineTrial,
   } = usePaywall();
 
+  // The code field sits at the very bottom of a long page: lift the page with
+  // the keyboard and keep the field in view while it's open.
+  const scrollRef = useRef<ScrollView>(null);
+  useEffect(() => {
+    if (!codeOpen) return;
+    const sub = Keyboard.addListener('keyboardDidShow', () => scrollRef.current?.scrollToEnd({ animated: true }));
+    return () => sub.remove();
+  }, [codeOpen]);
+
   return (
     <LinearGradient colors={['#4A1A0A', NightPalette.deepEmber, NightPalette.voidBlack]} style={styles.fill}>
       <StarField />
       <SafeAreaView style={styles.fill} edges={['top']}>
         <BackButton />
-        <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}>
+        <KeyboardAvoidingView behavior="padding" style={styles.fill}>
+          <ScrollView
+            ref={scrollRef}
+            showsVerticalScrollIndicator={false}
+            keyboardShouldPersistTaps="handled"
+            keyboardDismissMode="interactive"
+            contentContainerStyle={styles.content}
+          >
           <View style={styles.head}>
             <Logo size={52} color={accent} />
             <Text style={[styles.title, isRTL && styles.rtl]}>{t('premiumTitle')}</Text>
@@ -252,6 +280,7 @@ export default function PremiumScreen() {
                   value={code}
                   onChangeText={setCode}
                   onSubmitEditing={submitCode}
+                  onFocus={() => setTimeout(() => scrollRef.current?.scrollToEnd({ animated: true }), 250)}
                   placeholder={t('redeemPlaceholder')}
                   placeholderTextColor={NightPalette.dimText}
                   autoCapitalize="characters"
@@ -290,7 +319,8 @@ export default function PremiumScreen() {
               <Text style={styles.legalLink}>{t('privacyLink')}</Text>
             </Pressable>
           </View>
-        </ScrollView>
+          </ScrollView>
+        </KeyboardAvoidingView>
       </SafeAreaView>
     </LinearGradient>
   );
