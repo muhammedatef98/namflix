@@ -1,10 +1,49 @@
 # Namflix — session handoff
 
-**Last updated: 19 August 2026.** Everything done, everything left, and the exact
+**Previous update: 19 August 2026.** Everything done, everything left, and the exact
 commands. Written so another session (or another person) can pick it up cold.
 
 **Status right now:** iOS 1.0 (**build 15**) is **Waiting for Review** —
-resubmitted 19 Aug at 12:16 AM, 5 items. Android is the outstanding half.
+resubmitted 19 Aug at 12:16 AM, 5 items. Android is the outstanding half**Last updated: 10 December 2026.** Branch `feat/growth-and-free-tier` (not merged).
+
+## 10 December 2026 — growth round (branch `feat/growth-and-free-tier`)
+
+What landed (one commit each, `tsc` clean, 131 jest tests green):
+
+- **Review prompt** (`lib/rating.ts`): asks only after a finished step (diary logged, program night done), at most every 60 days, never alongside a celebration.
+- **First-run questions** (`lib/onboarding.ts`): three skippable questions that open the right tool. The hard first-run paywall is gone.
+- **One bedtime drives every reminder** (`components/ReminderSettings.tsx`, `lib/bedtime.ts`): wind-down, at-bedtime, morning check-in.
+- **14-night program**: progress card on home and program, forgiving streak, week-1 / done celebrations. Missing a day never resets progress.
+- **Privacy and support pages on Vercel** (`legal-site/`, project `namflix-legal`): https://namflix-legal.vercel.app/privacy and `/support`. The base URL is `LEGAL_SITE_URL` in `lib/links.ts`. Redeploying: the Vercel MCP `create_deployment` with the files in `legal-site/`.
+- **ASO texts**: `store/ASO_2026-12.md`.
+- **Redeem-code field stays above the keyboard** (`app/premium.tsx`).
+- **1000 lifetime codes**: plain list at `~/Desktop/namflix/private/lifetime-codes.txt` (outside the repo, chmod 600). The repo holds only digests (`lib/redeemCodes.data.ts`). The support section on home shows only for code holders (`lifetimeViaCode`). The grant is local, so a reinstall loses it and the person re-enters the code.
+- **Language pill**: EN/AR, and Arabic reveals a Fusha/Egyptian choice.
+- **Daily rotation** (`lib/daily.ts`, day turns at 05:00): tips, method of the day, player captions.
+- **Free tier** (`lib/freeTier.ts`): every tool, program nights 1–3, 15 sounds.
+- **Lock-screen / notification player** (`contexts/PlaybackContext.tsx`, `MixerContext.tsx`): expo-audio `setActiveForLockScreen`, artwork at `/artwork.jpg` on the legal site. Audio mode is now `doNotMix`, so Namflix no longer plays under other apps' audio.
+- **Apple Health / Health Connect, write only** (`lib/health/`, `components/HealthSettings.tsx`): off by default; switch in Settings. Writes a sleep session per diary night and mindful minutes after breathing/relaxation sessions of 1 min or more. New native deps: `@kingstinct/react-native-healthkit` (+ `react-native-nitro-modules`), `react-native-health-connect`, `expo-build-properties` (Android minSdk 26). HealthKit background delivery is off.
+- **Home order**: resume → right-now step → morning check-in → program → hero → rescue → tip → sounds → tools.
+- **Tomorrow List** (`app/todo.tsx`): bedtime to-do list, Scullin et al. 2018.
+
+### Before uploading this build
+
+1. **New native build required** (EAS). Expo Go and old dev clients can't run Health or the lock-screen player.
+2. **App Store Connect**:
+   - Privacy URL: `https://namflix-legal.vercel.app/privacy`.
+   - Support URL: `/support` on the same site.
+   - App Privacy: add **Health & Fitness → Health**, not linked to identity, not used for tracking. The data is written to HealthKit only and never collected.
+   - Paste the texts from `store/ASO_2026-12.md`.
+   - In the review notes, say Health is optional and write-only, and where the switch is.
+3. **Bundle ID capability**: EAS normally enables the HealthKit capability itself. If signing complains, enable HealthKit on `com.namflix.app` in the Apple Developer portal.
+4. **Play Console**:
+   - Update the privacy URL.
+   - Data safety: Health info (sleep, mindfulness) is written to Health Connect and not collected.
+   - Complete the **Health Connect permissions declaration** (WRITE_SLEEP, WRITE_MINDFULNESS) with the justification.
+   - Record the media-playback foreground-service video showing the notification player.
+5. `app.json` version is still `1.0.2`. Bump it if 1.0.2 has already shipped. Build numbers auto-increment remotely.
+
+.
 
 ---
 
