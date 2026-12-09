@@ -1,42 +1,49 @@
 import { View, Text, Pressable, StyleSheet } from 'react-native';
+import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { useLocale } from '@/contexts/LocaleContext';
 import { NightPalette, FONT } from '@/constants/theme';
 import type { ArabicStyle, Lang } from '@/lib/i18n';
 
-type Option = { lang: Lang; style?: ArabicStyle; label: string; a11y: string };
+type Segment<T extends string> = { value: T; label: string; a11y: string };
 
-const OPTIONS: readonly Option[] = [
-  { lang: 'en', label: 'EN', a11y: 'English' },
-  { lang: 'ar', style: 'fusha', label: 'فصحى', a11y: 'العربية الفصحى' },
-  { lang: 'ar', style: 'eg', label: 'مصري', a11y: 'العامية المصرية' },
+const LANGS: readonly Segment<Lang>[] = [
+  { value: 'en', label: 'EN', a11y: 'English' },
+  { value: 'ar', label: 'AR', a11y: 'العربية' },
 ];
 
-/** EN / فصحى / مصري segmented switch. Persists via LocaleContext. */
-export function LanguageToggle() {
-  const { lang, arabicStyle, setLang, setArabicStyle } = useLocale();
+const STYLES: readonly Segment<ArabicStyle>[] = [
+  { value: 'fusha', label: 'فصحى', a11y: 'العربية الفصحى' },
+  { value: 'eg', label: 'مصري', a11y: 'العامية المصرية' },
+];
 
-  const isActive = (o: Option) => o.lang === lang && (o.lang === 'en' || o.style === arabicStyle);
-
-  const choose = (o: Option) => {
-    if (o.style) setArabicStyle(o.style);
-    setLang(o.lang);
-  };
-
+function Pill<T extends string>({
+  items,
+  value,
+  onChange,
+  small,
+}: {
+  items: readonly Segment<T>[];
+  value: T;
+  onChange: (v: T) => void;
+  small?: boolean;
+}) {
   return (
-    <View style={styles.wrap} accessibilityRole="radiogroup">
-      {OPTIONS.map((o) => {
-        const on = isActive(o);
+    <View style={[styles.wrap, small && styles.wrapSmall]} accessibilityRole="radiogroup">
+      {items.map((o) => {
+        const on = o.value === value;
         return (
           <Pressable
-            key={o.label}
-            onPress={() => choose(o)}
+            key={o.value}
+            onPress={() => onChange(o.value)}
             hitSlop={6}
             accessibilityRole="radio"
             accessibilityState={{ checked: on }}
             accessibilityLabel={o.a11y}
-            style={[styles.segment, on && styles.active]}
+            style={[styles.segment, small && styles.segmentSmall, on && (small ? styles.activeSmall : styles.active)]}
           >
-            <Text style={[styles.label, on && styles.activeLabel]}>{o.label}</Text>
+            <Text style={[styles.label, small && styles.labelSmall, on && (small ? styles.activeLabelSmall : styles.activeLabel)]}>
+              {o.label}
+            </Text>
           </Pressable>
         );
       })}
@@ -44,7 +51,27 @@ export function LanguageToggle() {
   );
 }
 
+/**
+ * EN / AR switch. Choosing AR reveals a second, smaller choice underneath:
+ * فصحى or مصري. Persists via LocaleContext.
+ */
+export function LanguageToggle() {
+  const { lang, arabicStyle, setLang, setArabicStyle } = useLocale();
+
+  return (
+    <View style={styles.stack}>
+      <Pill items={LANGS} value={lang} onChange={setLang} />
+      {lang === 'ar' && (
+        <Animated.View entering={FadeIn.duration(220)} exiting={FadeOut.duration(150)}>
+          <Pill items={STYLES} value={arabicStyle} onChange={setArabicStyle} small />
+        </Animated.View>
+      )}
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
+  stack: { alignItems: 'center', gap: 6 },
   wrap: {
     flexDirection: 'row',
     borderRadius: 999,
@@ -53,8 +80,13 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     backgroundColor: 'rgba(36,17,9,0.5)',
   },
-  segment: { paddingHorizontal: 11, paddingVertical: 6, minWidth: 40, alignItems: 'center' },
+  wrapSmall: { borderColor: 'rgba(140,42,18,0.3)' },
+  segment: { paddingHorizontal: 13, paddingVertical: 6, minWidth: 42, alignItems: 'center' },
+  segmentSmall: { paddingHorizontal: 10, paddingVertical: 3, minWidth: 40 },
   active: { backgroundColor: NightPalette.amber },
+  activeSmall: { backgroundColor: 'rgba(224,138,74,0.22)' },
   label: { color: NightPalette.dimText, fontSize: 13, lineHeight: 19, fontFamily: FONT.bold },
+  labelSmall: { fontSize: 11.5, lineHeight: 17 },
   activeLabel: { color: NightPalette.voidBlack },
+  activeLabelSmall: { color: NightPalette.amber },
 });
