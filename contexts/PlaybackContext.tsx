@@ -17,6 +17,7 @@ import { currentWakeAlarm, isArmedSoon } from '@/lib/wakeAlarm';
 import { playableUri } from '@/lib/offlineAudio';
 import { recordToolUse } from '@/lib/nightTracking';
 import { rememberLastTrack } from '@/lib/lastSession';
+import { syncWidgets } from '@/lib/widgetSync';
 import {
   RADIO_ROTATE_MINUTES,
   channelTracks,
@@ -225,7 +226,7 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
       setTrack(next);
       setPlaying(true);
       void recordToolUse('sound');
-      void rememberLastTrack(next.id);
+      void rememberLastTrack(next.id).then(syncWidgets);
 
       let step = 0;
       fadeRef.current = setInterval(() => {

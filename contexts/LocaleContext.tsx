@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState, useCallback, type ReactNode } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { syncWidgets } from '@/lib/widgetSync';
 import { getLocales } from 'expo-localization';
 import { translate, pick, type ArabicStyle, type Lang, type Localized, type StringKey } from '@/lib/i18n';
 
@@ -52,12 +53,12 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
 
   const setLang = useCallback((next: Lang) => {
     setLangState(next);
-    AsyncStorage.setItem(STORAGE_KEY, next).catch(() => undefined);
+    AsyncStorage.setItem(STORAGE_KEY, next).then(syncWidgets).catch(() => undefined);
   }, []);
 
   const setArabicStyle = useCallback((next: ArabicStyle) => {
     setStyleState(next);
-    AsyncStorage.setItem(STYLE_KEY, next).catch(() => undefined);
+    AsyncStorage.setItem(STYLE_KEY, next).then(syncWidgets).catch(() => undefined);
   }, []);
 
   const toggle = useCallback(() => setLang(lang === 'en' ? 'ar' : 'en'), [lang, setLang]);
