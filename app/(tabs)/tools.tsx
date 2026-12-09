@@ -43,6 +43,7 @@ const GROUPS: { headingKey: string; tools: ToolEntry[] }[] = [
       { titleKey: 'toolCountTitle', subKey: 'toolCountSub', route: '/count' },
       { titleKey: 'toolSuppressTitle', subKey: 'toolSuppressSub', route: '/suppress' },
       { titleKey: 'toolWorryTitle', subKey: 'toolWorrySub', route: '/worry' },
+      { titleKey: 'toolTodoTitle', subKey: 'toolTodoSub', route: '/todo' },
     ],
   },
   {

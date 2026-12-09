@@ -152,6 +152,22 @@ export const SLEEP_METHODS: SleepMethod[] = [
     route: '/worry',
   },
   {
+    id: 'bedtime-todo-list',
+    category: 'cognitive',
+    name: L('Tomorrow List', 'قائمة الغد', 'قايمة بكرة'),
+    summary: L('Write tomorrow’s to-dos for five minutes before bed.', 'اكتب مهام الغد خمس دقائق قبل النوم.', 'اكتب مشاوير بكرة خمس دقايق قبل ما تنام.'),
+    how: L(
+      'At bedtime, spend about five minutes writing a specific list of what you need to do in the coming days. The more specific the list, the better.',
+      'عند النوم، خصّص نحو خمس دقائق لكتابة قائمة محدّدة بما عليك فعله في الأيام القادمة. كلما كانت القائمة أدقّ كان أفضل.',
+      'وقت النوم، خد حوالي خمس دقايق واكتب قايمة محددة باللي عليك تعمله الأيام الجاية. كل ما تكون أدق، أحسن.',
+    ),
+    evidence: L(
+      'Scullin et al. (2018), Journal of Experimental Psychology: General 147(1):139–146 — a polysomnography study in which writing a specific to-do list shortened time to fall asleep compared with writing about completed tasks.',
+      'سكَلِن وزملاؤه (2018)، Journal of Experimental Psychology: General ‏147(1):139–146 — دراسة بتخطيط النوم وجدت أن كتابة قائمة مهام محدّدة قصّرت وقت الدخول في النوم مقارنةً بالكتابة عن مهام منجَزة.',
+    ),
+    route: '/todo',
+  },
+  {
     id: 'paradoxical-intention',
     category: 'cbti',
     name: L('Paradoxical Intention', 'النية المتناقضة', 'حاول تفضل صاحي'),

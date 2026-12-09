@@ -86,6 +86,21 @@ export const STRINGS = {
   toolMixerSub: { en: 'blend binaural layers', ar: 'امزج طبقات صوتية' },
   toolWorryTitle: { en: 'Deep Sky Worry Release', ar: 'إطلاق القلق' },
   toolWorrySub: { en: 'let the thought burn away', ar: 'دَع الفكرة تحترق وتتلاشى' },
+  toolTodoTitle: { en: 'Tomorrow List', ar: 'قائمة الغد' },
+  toolTodoSub: { en: 'five minutes of to-dos, then rest', ar: 'خمس دقائق لمهام الغد، ثم الراحة' },
+  todoTitle: { en: 'Tomorrow List', ar: 'قائمة الغد' },
+  todoSub: {
+    en: 'Spend about five minutes writing what you need to do tomorrow — be specific. Once it is written, it does not have to be remembered.',
+    ar: 'خصّص نحو خمس دقائق لكتابة ما عليك فعله غدًا، وكن محدّدًا. ما دام مكتوبًا فلا حاجة لتذكّره.',
+  },
+  todoPlaceholder: { en: 'e.g. email the landlord at 10', ar: 'مثلًا: مراسلة المالك الساعة ١٠' },
+  todoAdd: { en: '+ another', ar: '+ مهمة أخرى' },
+  todoDone: { en: 'It’s on paper', ar: 'صارت على الورق' },
+  todoSaved: { en: 'Saved for the morning. You can put it down now.', ar: 'حُفظت للصباح. يمكنك تركها الآن.' },
+  todoEvidence: {
+    en: 'Based on Scullin et al. (2018), Journal of Experimental Psychology: General: people who wrote a specific to-do list for five minutes at bedtime fell asleep faster than those who wrote about tasks already done. Your list stays on this device.',
+    ar: 'مستند إلى دراسة سكَلِن وزملائه (2018) في مجلة Journal of Experimental Psychology: General: من كتبوا قائمة مهام محدّدة لخمس دقائق قبل النوم غفوا أسرع ممن كتبوا عن مهام أنجزوها. قائمتك تبقى على هذا الجهاز.',
+  },
 
   // boring hub
   boringTitle: { en: 'Boring on Purpose', ar: 'مُملٌّ عن قصد' },

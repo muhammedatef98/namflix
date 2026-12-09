@@ -32,6 +32,7 @@ const FREE_ROUTES: readonly string[] = [
   // Mind tools
   '/shuffle',
   '/worry',
+  '/todo',
   '/count',
   '/suppress',
   '/paradox',
