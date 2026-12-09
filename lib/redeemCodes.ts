@@ -25,6 +25,8 @@
  * file — that is the entire point of hashing them.
  */
 
+import { LEGACY_CODES, BATCH_2026_12 } from './redeemCodes.data';
+
 /** FNV-1a, one pass with a given offset basis. */
 function fnv1a(input: string, seed: number): number {
   let hash = seed >>> 0;
@@ -55,73 +57,7 @@ export function normalizeCode(raw: string): string {
 }
 
 /** Digests of the live lifetime codes. Plaintext lives outside the repo. */
-const REDEEM_CODES: readonly string[] = [
-  'e16a251c66ec377f',
-  'ee3d2362af9a6ad1',
-  '44c81a67efcfc794',
-  '45c81bfaf2cfcc4d',
-  '46c81d8df1cfcaba',
-  '279c6c35939d1066',
-  '838a7ad747264620',
-  '848a7c6a4a264ad9',
-  'f9197409f4e8d38a',
-  '0765f461a0d62a4a',
-  '2d288d922151f045',
-  '52aa0b6e1ceec159',
-  '925a08849602ef53',
-  'ff572925572e9c0a',
-  '7f04341b96c52710',
-  'c71eda6722b87d50',
-  'f822f83bb4b87a6c',
-  'b2f423c1aa33dd92',
-  '3a9f91493658610e',
-  'f7cf875eb6a65859',
-  '9a2df86c621be287',
-  '9acc4d6855e95d17',
-  '77c2cd734c661a64',
-  '7aadfdf20fb65155',
-  '6accaddd7926f2ee',
-  '9dae3fa2a365a475',
-  'e05ed16e56135ddd',
-  'c4c29a5e325572a9',
-  '2dc23e0218345b59',
-  'c2b10f2a91f5b1e9',
-  'ba4cbfa1c0be37f2',
-  'c6c4e1329cf27a8d',
-  '081e89d88b41c06b',
-  '57bd146e2d5fb3d1',
-  'c94bbc7d4424e70a',
-  '79073792b47da239',
-  '7235232e1e672069',
-  '8ade52e49ea7adb7',
-  'a845dd8ca07ccb07',
-  '08da2d65aaf9b7e6',
-  '28a35eb7762cbc1c',
-  '6c1c2dc816f4769b',
-  '6fd8997cbf66b6df',
-  'c18e98926016c8c9',
-  '89fbae4ac1ecda11',
-  '38298b29516f296a',
-  '0ca3983a2cd035d5',
-  'cee0d743eb751688',
-  'e1f111911d36289a',
-  '5ae21847e99a8a00',
-  'a3b433915ede5266',
-  '9a7a942280ea3fa5',
-  '05f4969fe5bb3d80',
-  '4daf2b94d9e1f72f',
-  'd907b8fa8f0eaefd',
-  'fdf552c292a32bad',
-  'c33323d40d2ad9a7',
-  '6a3f609f4ae36440',
-  'bf3b3172a582fc8d',
-  '0ded781f6d67f700',
-  '1471a386c0a85e35',
-  '581b6f5a00e42ee9',
-  '31edb389fa135f72',
-  '099007956618f7a6',
-  'cdbcb22df758ff22',
-];
+const REDEEM_CODES: ReadonlySet<string> = new Set([...LEGACY_CODES, ...BATCH_2026_12]);
 
 /** Shortest real code, used to reject obvious noise before hashing. */
 const MIN_CODE_LENGTH = 6;
@@ -130,5 +66,5 @@ const MIN_CODE_LENGTH = 6;
 export function isValidLifetimeCode(raw: string): boolean {
   const normalized = normalizeCode(raw);
   if (normalized.length < MIN_CODE_LENGTH) return false;
-  return REDEEM_CODES.includes(digest(normalized));
+  return REDEEM_CODES.has(digest(normalized));
 }

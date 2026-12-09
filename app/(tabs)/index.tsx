@@ -33,7 +33,7 @@ const HERO_STARS = [
 
 export default function HomeScreen() {
   const { intensity, setIntensity, accent, theme, setThemeId } = useTheme();
-  const { isPremium, plan } = usePremium();
+  const { isPremium, lifetimeViaCode } = usePremium();
   const { open, isLocked } = useFeatureGate();
   const { lang, t, tc, isRTL } = useLocale();
   const playback = usePlayback();
@@ -46,9 +46,9 @@ export default function HomeScreen() {
   }, []);
   const resumeTrack =
     !playback.track && lastTrackId ? trackById(lastTrackId) : null;
-  // Everyone except a paying subscriber (paid plans set the store entitlement,
-  // never a local `plan`) — i.e. free users and free-Lifetime holders.
-  const showSupport = !isPremium || plan === 'lifetime-free';
+  // The tip jar is for people who got Namflix free for life with a code — a
+  // way to give back. Nobody else sees it.
+  const showSupport = lifetimeViaCode;
 
   const lockProps = (route: string) => ({
     locked: isLocked(route),

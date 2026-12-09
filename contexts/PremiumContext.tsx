@@ -17,6 +17,8 @@ import {
 } from '@/lib/purchases';
 
 const PLAN_KEY = 'namflix.plan';
+/** Set when lifetime came from a redeem code (not the launch offer or a purchase). */
+const VIA_CODE_KEY = 'namflix.lifetimeViaCode';
 
 /**
  * Entitlement plans. `lifetime-free` is the launch offer (granted locally).
@@ -42,6 +44,8 @@ type PremiumValue = {
    * not an error worth throwing.
    */
   redeemLifetimeCode: (code: string) => Promise<boolean>;
+  /** True only for people whose lifetime plan came from a redeem code. */
+  lifetimeViaCode: boolean;
   /** Buy a paid App Store plan; refreshes entitlement on success. */
   purchase: (plan: PaidPlan) => Promise<PurchaseResult>;
   /** Restore a previous App Store purchase. */
@@ -58,11 +62,13 @@ export function PremiumProvider({ children }: { children: ReactNode }) {
   const [config, setConfig] = useState<AppConfig>(DEFAULT_CONFIG);
   const [storePremium, setStorePremium] = useState(false);
   const [purchasablePlans, setPurchasablePlans] = useState<PurchasablePlan[]>([]);
+  const [lifetimeViaCode, setLifetimeViaCode] = useState(false);
 
   useEffect(() => {
-    AsyncStorage.getItem(PLAN_KEY)
-      .then((saved) => {
+    AsyncStorage.multiGet([PLAN_KEY, VIA_CODE_KEY])
+      .then(([[, saved], [, viaCode]]) => {
         if (saved === 'monthly' || saved === 'yearly' || saved === 'lifetime-free') setPlan(saved);
+        setLifetimeViaCode(saved === 'lifetime-free' && viaCode === '1');
       })
       .catch(() => undefined)
       .finally(() => setLoading(false));
@@ -122,6 +128,8 @@ export function PremiumProvider({ children }: { children: ReactNode }) {
     async (code: string): Promise<boolean> => {
       if (!isValidLifetimeCode(code)) return false;
       await grantLifetimeFree();
+      setLifetimeViaCode(true);
+      await AsyncStorage.setItem(VIA_CODE_KEY, '1').catch(() => undefined);
       return true;
     },
     [grantLifetimeFree],
@@ -148,11 +156,13 @@ export function PremiumProvider({ children }: { children: ReactNode }) {
       purchasablePlans,
       unlockLifetimeFree: grantLifetimeFree,
       redeemLifetimeCode,
+      lifetimeViaCode,
       purchase,
       restore,
       clearPlan: async () => {
         setPlan(null);
-        await AsyncStorage.removeItem(PLAN_KEY).catch(() => undefined);
+        setLifetimeViaCode(false);
+        await AsyncStorage.multiRemove([PLAN_KEY, VIA_CODE_KEY]).catch(() => undefined);
       },
     }),
     [
@@ -163,6 +173,7 @@ export function PremiumProvider({ children }: { children: ReactNode }) {
       purchasablePlans,
       grantLifetimeFree,
       redeemLifetimeCode,
+      lifetimeViaCode,
       purchase,
       restore,
     ],
