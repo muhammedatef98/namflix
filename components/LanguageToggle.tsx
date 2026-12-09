@@ -16,20 +16,33 @@ const STYLES: readonly Segment<ArabicStyle>[] = [
   { value: 'eg', label: 'مصري', a11y: 'العامية المصرية' },
 ];
 
-function Pill<T extends string>({
-  items,
-  value,
-  onChange,
-  small,
-}: {
-  items: readonly Segment<T>[];
-  value: T;
-  onChange: (v: T) => void;
-  small?: boolean;
-}) {
+function LangRow({ value, onChange }: { value: Lang; onChange: (v: Lang) => void }) {
   return (
-    <View style={[styles.wrap, small && styles.wrapSmall]} accessibilityRole="radiogroup">
-      {items.map((o) => {
+    <View style={styles.langRow} accessibilityRole="radiogroup">
+      {LANGS.map((o) => {
+        const on = o.value === value;
+        return (
+          <Pressable
+            key={o.value}
+            onPress={() => onChange(o.value)}
+            hitSlop={4}
+            accessibilityRole="radio"
+            accessibilityState={{ checked: on }}
+            accessibilityLabel={o.a11y}
+            style={[styles.langSeg, on && styles.langOn]}
+          >
+            <Text style={[styles.langLabel, on && styles.langLabelOn]}>{o.label}</Text>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
+function StyleRow({ value, onChange }: { value: ArabicStyle; onChange: (v: ArabicStyle) => void }) {
+  return (
+    <View style={styles.styleRow} accessibilityRole="radiogroup">
+      {STYLES.map((o) => {
         const on = o.value === value;
         return (
           <Pressable
@@ -39,11 +52,10 @@ function Pill<T extends string>({
             accessibilityRole="radio"
             accessibilityState={{ checked: on }}
             accessibilityLabel={o.a11y}
-            style={[styles.segment, small && styles.segmentSmall, on && (small ? styles.activeSmall : styles.active)]}
+            style={styles.styleSeg}
           >
-            <Text style={[styles.label, small && styles.labelSmall, on && (small ? styles.activeLabelSmall : styles.activeLabel)]}>
-              {o.label}
-            </Text>
+            <Text style={[styles.styleLabel, on && styles.styleLabelOn]}>{o.label}</Text>
+            <View style={[styles.dot, on && styles.dotOn]} />
           </Pressable>
         );
       })}
@@ -52,18 +64,19 @@ function Pill<T extends string>({
 }
 
 /**
- * EN / AR switch. Choosing AR reveals a second, smaller choice underneath:
- * فصحى or مصري. Persists via LocaleContext.
+ * One small card: EN / AR on top; with AR, the فصحى / مصري choice sits
+ * underneath in the same card, split by a hairline. Persists via LocaleContext.
  */
 export function LanguageToggle() {
   const { lang, arabicStyle, setLang, setArabicStyle } = useLocale();
 
   return (
-    <View style={styles.stack}>
-      <Pill items={LANGS} value={lang} onChange={setLang} />
+    <View style={styles.card}>
+      <LangRow value={lang} onChange={setLang} />
       {lang === 'ar' && (
         <Animated.View entering={FadeIn.duration(220)} exiting={FadeOut.duration(150)}>
-          <Pill items={STYLES} value={arabicStyle} onChange={setArabicStyle} small />
+          <View style={styles.hairline} />
+          <StyleRow value={arabicStyle} onChange={setArabicStyle} />
         </Animated.View>
       )}
     </View>
@@ -71,22 +84,28 @@ export function LanguageToggle() {
 }
 
 const styles = StyleSheet.create({
-  stack: { alignItems: 'center', gap: 6 },
-  wrap: {
-    flexDirection: 'row',
-    borderRadius: 999,
+  card: {
+    width: 112,
+    borderRadius: 16,
     borderWidth: 1,
-    borderColor: 'rgba(140,42,18,0.4)',
-    overflow: 'hidden',
-    backgroundColor: 'rgba(36,17,9,0.5)',
+    borderColor: 'rgba(224,138,74,0.22)',
+    backgroundColor: 'rgba(28,12,6,0.72)',
+    padding: 3,
+    shadowColor: '#000',
+    shadowOpacity: 0.35,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 4 },
   },
-  wrapSmall: { borderColor: 'rgba(140,42,18,0.3)' },
-  segment: { paddingHorizontal: 13, paddingVertical: 6, minWidth: 42, alignItems: 'center' },
-  segmentSmall: { paddingHorizontal: 10, paddingVertical: 3, minWidth: 40 },
-  active: { backgroundColor: NightPalette.amber },
-  activeSmall: { backgroundColor: 'rgba(224,138,74,0.22)' },
-  label: { color: NightPalette.dimText, fontSize: 13, lineHeight: 19, fontFamily: FONT.bold },
-  labelSmall: { fontSize: 11.5, lineHeight: 17 },
-  activeLabel: { color: NightPalette.voidBlack },
-  activeLabelSmall: { color: NightPalette.amber },
+  langRow: { flexDirection: 'row', gap: 3 },
+  langSeg: { flex: 1, borderRadius: 12, paddingVertical: 6, alignItems: 'center' },
+  langOn: { backgroundColor: NightPalette.amber },
+  langLabel: { color: NightPalette.dimText, fontSize: 12.5, lineHeight: 18, fontFamily: FONT.bold, letterSpacing: 0.6 },
+  langLabelOn: { color: NightPalette.voidBlack },
+  hairline: { height: StyleSheet.hairlineWidth, backgroundColor: 'rgba(224,138,74,0.25)', marginHorizontal: 8, marginTop: 4 },
+  styleRow: { flexDirection: 'row-reverse', paddingTop: 3, paddingBottom: 2 },
+  styleSeg: { flex: 1, alignItems: 'center', paddingVertical: 3 },
+  styleLabel: { color: NightPalette.dimText, fontSize: 12, lineHeight: 18, fontFamily: FONT.medium },
+  styleLabelOn: { color: NightPalette.amber, fontFamily: FONT.bold },
+  dot: { width: 4, height: 4, borderRadius: 2, marginTop: 2, backgroundColor: 'transparent' },
+  dotOn: { backgroundColor: NightPalette.amber },
 });

@@ -407,7 +407,7 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(140,42,18,0.3)',
   },
   exitPressed: { opacity: 0.6 },
-  intro: { marginTop: 18, fontSize: 14, lineHeight: 22, color: NightPalette.dimText },
+  intro: { marginTop: 18, marginBottom: 18, fontSize: 14, lineHeight: 22, color: NightPalette.dimText },
   premiumBanner: {
     marginTop: 14,
     borderRadius: 16,
