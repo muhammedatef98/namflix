@@ -357,6 +357,7 @@ export const EG_STRINGS: Partial<Record<StringKey, string>> = {
   planTitle: 'تلات أدوات تبدأ بيهم',
   planSub: 'اخترناهم على حسب إجاباتك. جرّب واحدة الليلة، وتقدر تغيّر في أي وقت.',
   planCta: 'كمّل',
+  methodOfTheDay: 'أسلوب النهارده',
   programHomeKicker: 'برنامج ١٤ ليلة',
   programHomeStart: 'ابدأ برنامج الـ١٤ ليلة',
   programHomeStartSub: 'خطوة صغيرة كل ليلة، من العلاج المعرفي السلوكي للأرق، وده أول علاج ليه.',

@@ -23,6 +23,7 @@ import { NightPalette, FONT } from '@/constants/theme';
 import { SoundArt } from '@/components/SoundArt';
 import { trackById } from '@/lib/mediaLibrary';
 import { SLEEP_TIPS } from '@/lib/sleepTips';
+import { dailyIndex } from '@/lib/daily';
 import { localUriFor, downloadTrack, removeDownload } from '@/lib/offlineAudio';
 
 type DownloadState = 'idle' | 'busy' | 'done';
@@ -93,7 +94,9 @@ export default function PlayerScreen() {
 
   const screenTrack = trackById(id);
 
-  const [tipIndex, setTipIndex] = useState(() => Math.floor(Math.random() * SLEEP_TIPS.length));
+  // Captions start on today's tip and walk the list in order, so each night
+  // opens on a different one.
+  const [tipIndex, setTipIndex] = useState(() => dailyIndex(SLEEP_TIPS.length, new Date(), 3));
   const [downloadState, setDownloadState] = useState<DownloadState>('idle');
   const tipRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const [blackout, setBlackout] = useState(false);
@@ -155,12 +158,7 @@ export default function PlayerScreen() {
         withTiming(0, { duration: 900 }),
         withTiming(1, { duration: 1400 }),
       );
-      setTipIndex((i) => {
-        if (SLEEP_TIPS.length < 2) return 0;
-        let n = i;
-        while (n === i) n = Math.floor(Math.random() * SLEEP_TIPS.length);
-        return n;
-      });
+      setTipIndex((i) => (i + 1) % Math.max(1, SLEEP_TIPS.length));
     }, TIP_MS);
     return () => {
       if (tipRef.current) clearInterval(tipRef.current);

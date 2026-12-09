@@ -17,8 +17,10 @@ import { LanguageToggle } from '@/components/LanguageToggle';
 import { StarField } from '@/components/StarField';
 import { Chevron } from '@/components/Chevron';
 import { NightPalette, FONT } from '@/constants/theme';
+import { pickDaily } from '@/lib/daily';
 import {
   CATEGORY_META,
+  SLEEP_METHODS,
   METHOD_ORDER,
   methodsByCategory,
   routeForMethod,
@@ -81,6 +83,7 @@ function MethodCard({ method }: { method: SleepMethod }) {
 
 export default function MethodsScreen() {
   const { t, tc, isRTL } = useLocale();
+  const todays = pickDaily(SLEEP_METHODS, new Date(), 7);
 
   return (
     <LinearGradient colors={[NightPalette.deepEmber, NightPalette.voidBlack]} style={styles.fill}>
@@ -92,6 +95,12 @@ export default function MethodsScreen() {
             <LanguageToggle />
           </View>
           <Text style={[styles.sub, isRTL && styles.textRTL]}>{t('methodsSub')}</Text>
+
+          {/* Method of the day — a different, cited method each evening. */}
+          <View style={styles.todayWrap}>
+            <Text style={[styles.todayKicker, isRTL && styles.textRTL]}>{t('methodOfTheDay')}</Text>
+            <MethodCard method={todays} />
+          </View>
 
           {METHOD_ORDER.map((cat) => {
             const meta = CATEGORY_META[cat];
@@ -127,6 +136,8 @@ const styles = StyleSheet.create({
   sub: { fontSize: 13, lineHeight: 20, color: NightPalette.dimText, marginTop: 10, marginBottom: 8 },
 
   group: { marginTop: 26 },
+  todayWrap: { marginTop: 18 },
+  todayKicker: { fontSize: 12, fontFamily: FONT.bold, color: NightPalette.amber, marginBottom: 8, lineHeight: 18 },
   catLabel: { fontSize: 15, fontFamily: FONT.bold, color: NightPalette.amber,},
   catBlurb: { fontSize: 12, lineHeight: 18, color: NightPalette.dimText, marginTop: 4, marginBottom: 14 },
 

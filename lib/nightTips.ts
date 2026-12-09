@@ -7,6 +7,7 @@
  */
 
 import type { Localized } from '@/lib/i18n';
+import { pickDaily } from '@/lib/daily';
 
 const L = (en: string, ar: string, eg?: string): Localized => ({ en, ar, eg });
 
@@ -42,20 +43,12 @@ export const NIGHT_TIPS: Localized[] = [
 ];
 
 /** Local calendar day number — stable for the whole night, changes at midnight. */
-function dayIndex(date: Date): number {
-  const utc = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
-  return Math.floor(utc / 86_400_000);
-}
-
 /**
  * Tonight's tip. Before 5 a.m. counts as the previous evening, so the tip a
  * person read at 11 p.m. is still the one they see at 2 a.m.
  */
 export function tipForNight(now: Date = new Date(), tips: Localized[] = NIGHT_TIPS): Localized {
-  const evening = new Date(now);
-  if (evening.getHours() < 5) evening.setDate(evening.getDate() - 1);
-  const i = ((dayIndex(evening) % tips.length) + tips.length) % tips.length;
-  return tips[i];
+  return pickDaily(tips, now);
 }
 
 /** Hours that count as "night" for the home screen's bedtime layout. */

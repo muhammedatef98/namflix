@@ -761,6 +761,7 @@ export const STRINGS = {
   },
   planCta: { en: 'Continue', ar: 'متابعة' },
   planForYou: { en: 'Your plan', ar: 'خطّتك' },
+  methodOfTheDay: { en: 'Method of the day', ar: 'أسلوب اليوم' },
   programHomeKicker: { en: '14-night program', ar: 'برنامج ١٤ ليلة' },
   programHomeStart: { en: 'Start the 14-night program', ar: 'ابدأ برنامج ١٤ ليلة' },
   programHomeStartSub: {
