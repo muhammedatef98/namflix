@@ -97,6 +97,15 @@ export default function ProgramScreen() {
 
           {!loaded && <Skeleton cards={3} />}
           {progress && <ProgramProgressCard progress={progress} />}
+          {progress && progress.done.length >= PROGRAM.length && (
+            <Pressable
+              onPress={() => setMilestone('complete')}
+              accessibilityRole="button"
+              style={({ pressed }) => [styles.shareBtn, { borderColor: accent }, pressed && styles.pressed]}
+            >
+              <Text style={[styles.shareText, { color: accent }]}>{t('shareDoneCta')}</Text>
+            </Pressable>
+          )}
 
           {loaded && !progress && (
             <View style={[styles.introCard, { borderColor: accent }]}>
@@ -222,6 +231,8 @@ const styles = StyleSheet.create({
   },
   textRTL: { textAlign: 'right', writingDirection: 'rtl' },
   pressed: { opacity: 0.7 },
+  shareBtn: { alignSelf: 'center', borderWidth: 1, borderRadius: 999, paddingVertical: 10, paddingHorizontal: 22, marginBottom: 18 },
+  shareText: { fontSize: 14, fontFamily: FONT.medium, lineHeight: 21 },
   title: { fontSize: 26, fontFamily: FONT.bold, lineHeight: 38, color: NightPalette.textPrimary },
   sub: { fontSize: 13, lineHeight: 21, color: NightPalette.dimText, marginTop: 4, marginBottom: 20 },
   introCard: {

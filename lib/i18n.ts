@@ -806,6 +806,13 @@ export const STRINGS = {
   streakNight: { en: 'night in a row', ar: 'ليلة متتالية' },
   streakNights: { en: 'nights in a row', ar: 'ليالٍ متتالية' },
   celebrateWeekTitle: { en: 'One week done', ar: 'أتممت أسبوعًا' },
+  shareDoneCta: { en: 'Share your 14 nights', ar: 'شارِك لياليك الأربع عشرة' },
+  shareCta: { en: 'Share', ar: 'شارِك' },
+  shareTitle: { en: 'Share your nights', ar: 'شارِك لياليك' },
+  shareSevenBig: { en: '7', ar: '٧' },
+  shareFourteenBig: { en: '14', ar: '١٤' },
+  shareWeekText: { en: 'One week into my 14-night sleep program', ar: 'أنهيت أسبوعًا من برنامج النوم ذي الأربع عشرة ليلة' },
+  shareDoneText: { en: 'I finished 14 nights of the sleep program', ar: 'أنهيت ١٤ ليلة من برنامج النوم' },
   celebrateWeekBody: {
     en: 'Seven nights of small steps. The habits you are building now are the ones that last.',
     ar: 'سبع ليالٍ من الخطوات الصغيرة. العادات التي تبنيها الآن هي التي تدوم.',
