@@ -997,6 +997,14 @@ export const STRINGS = {
   },
 
   // ── Social jetlag (diary) ───────────────────────────────────────────────
+  diaryQWakeups: { en: 'How many times did you wake up?', ar: 'كم مرة استيقظت أثناء الليل؟' },
+  diaryQFeel: { en: 'How do you feel this morning?', ar: 'كيف تشعر هذا الصباح؟' },
+  feelRested: { en: 'Rested', ar: 'مرتاح' },
+  feelOk: { en: 'OK', ar: 'لا بأس' },
+  feelTired: { en: 'Tired', ar: 'متعب' },
+  feelDrained: { en: 'Drained', ar: 'منهك' },
+  diaryWeekTitle: { en: 'Your last 7 nights', ar: 'لياليك السبع الأخيرة' },
+  diaryWeekEmpty: { en: 'Log a few mornings and your week appears here.', ar: 'سجّل بضعة صباحات وسيظهر أسبوعك هنا.' },
   diaryQDay: { en: 'Was this morning a work day or a day off?', ar: 'هل كان صباح اليوم يوم عمل أم يوم عطلة؟' },
   diaryDayWork: { en: 'Work / study', ar: 'عمل أو دراسة' },
   diaryDayFree: { en: 'Day off', ar: 'عطلة' },

@@ -40,12 +40,21 @@ export interface DiaryEntry {
   latencyMin?: number;
   /** True when the morning after this night was a day off. */
   freeDay?: boolean;
+  /** How many times the person woke in the night (4 means 4 or more). */
+  wakeups?: number;
+  /** How they feel on waking. */
+  feel?: MorningFeel;
 }
+
+export type MorningFeel = 'rested' | 'ok' | 'tired' | 'drained';
+export const MORNING_FEELS: readonly MorningFeel[] = ['rested', 'ok', 'tired', 'drained'];
 
 export interface DiaryTiming {
   bedMin: number;
   latencyMin: number;
   freeDay: boolean;
+  wakeups?: number;
+  feel?: MorningFeel;
 }
 
 export type EfficiencyBand = 'high' | 'mid' | 'low';
@@ -100,6 +109,15 @@ export async function saveDiaryEntry(
 /** The diary is filled in the morning about the night that has just ended. */
 function lastNightKey(now: Date): string {
   return nightKey(new Date(now.getTime() - 12 * 60 * 60 * 1000));
+}
+
+/** The last `n` night keys, newest first, starting with the night just ended. */
+export function recentNightKeys(n: number, now: Date = new Date()): string[] {
+  const [y, m, d] = lastNightKey(now).split('-').map(Number);
+  return Array.from({ length: n }, (_, i) => {
+    const date = new Date(y, m - 1, d - i);
+    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+  });
 }
 
 /** True when the newest entry is for the night that has just ended. */

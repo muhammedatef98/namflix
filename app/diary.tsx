@@ -22,8 +22,11 @@ import {
   loadDiary,
   saveDiaryEntry,
   sleepEfficiency,
+  MORNING_FEELS,
   type DiaryEntry,
+  type MorningFeel,
 } from '@/lib/sleepDiary';
+import { DiaryWeekStrip } from '@/components/DiaryWeekStrip';
 import { maybeAskForReview } from '@/lib/rating';
 import { syncDiaryNight } from '@/lib/health';
 
@@ -36,6 +39,8 @@ const BED_HOURS = [21, 22, 23, 0, 1, 2];
 const WAKE_HOURS = [4, 5, 6, 7, 8, 9, 10];
 const MINUTES = [0, 15, 30, 45];
 const DURATIONS = [0, 10, 20, 30, 45, 60, 90];
+const WAKEUPS = [0, 1, 2, 3, 4];
+const FEEL_KEY = { rested: 'feelRested', ok: 'feelOk', tired: 'feelTired', drained: 'feelDrained' } as const;
 const AVG_NIGHTS = 7;
 
 const GUIDE_KEY = { high: 'diaryGuideHigh', mid: 'diaryGuideMid', low: 'diaryGuideLow' } as const;
@@ -53,6 +58,8 @@ export default function DiaryScreen() {
   const [latency, setLatency] = useState(20);
   const [awake, setAwake] = useState(10);
   const [freeDay, setFreeDay] = useState(false);
+  const [wakeups, setWakeups] = useState(1);
+  const [feel, setFeel] = useState<MorningFeel>('ok');
   const [entries, setEntries] = useState<DiaryEntry[]>([]);
   const [saved, setSaved] = useState(false);
 
@@ -92,6 +99,8 @@ export default function DiaryScreen() {
   const band = result.se === null ? null : efficiencyBand(result.se);
   const avg = averageEfficiency(entries, AVG_NIGHTS);
   const jetlag = diaryJetlag(entries);
+  const wakeOpts: ChipOption<number>[] = WAKEUPS.map((n) => ({ value: n, label: n === 4 ? `${num(4)}+` : num(n) }));
+  const feelOpts: ChipOption<MorningFeel>[] = MORNING_FEELS.map((f) => ({ value: f, label: t(FEEL_KEY[f]) }));
   const dayOpts: ChipOption<boolean>[] = [
     { value: false, label: t('diaryDayWork') },
     { value: true, label: t('diaryDayFree') },
@@ -105,7 +114,7 @@ export default function DiaryScreen() {
   const save = async () => {
     if (result.se === null) return;
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
-    const timing = { bedMin: bedH * 60 + bedM, latencyMin: latency, freeDay };
+    const timing = { bedMin: bedH * 60 + bedM, latencyMin: latency, freeDay, wakeups, feel };
     const next = await saveDiaryEntry(result, timing);
     setEntries(next);
     if (next[0]) void syncDiaryNight(next[0].night, timing.bedMin, wakeH * 60 + wakeM, latency);
@@ -140,6 +149,12 @@ export default function DiaryScreen() {
 
           {q('diaryQAwake')}
           <ChipRow options={durationOpts} selected={awake} onSelect={touch(setAwake)} accent={accent} isRTL={isRTL} />
+
+          {q('diaryQWakeups')}
+          <ChipRow options={wakeOpts} selected={wakeups} onSelect={touch(setWakeups)} accent={accent} isRTL={isRTL} />
+
+          {q('diaryQFeel')}
+          <ChipRow options={feelOpts} selected={feel} onSelect={touch(setFeel)} accent={accent} isRTL={isRTL} />
 
           {q('diaryQDay')}
           <ChipRow options={dayOpts} selected={freeDay} onSelect={touch(setFreeDay)} accent={accent} isRTL={isRTL} />
@@ -177,6 +192,8 @@ export default function DiaryScreen() {
               </Animated.Text>
             )}
           </View>
+
+          <DiaryWeekStrip entries={entries} />
 
           {/* Rolling average → window */}
           <View style={styles.avgCard}>
