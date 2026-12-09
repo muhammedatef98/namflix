@@ -71,6 +71,19 @@ What landed (one commit each, `tsc` clean, 131 jest tests green):
 8. **Test on a device before submitting**: the widget (add, tap, plays), Siri "Play Namflix" (iOS 18), and the wake-up with the phone locked overnight. None of these could be built locally: local Xcode refuses pods with deployment targets below 15.
 9. **App Store text**: optionally mention the widget and the Siri shortcut. The Instagram line is already in `store/ASO_2026-12.md`.
 
+### Status on 10 December 2026 (version 1.0.3)
+
+Done:
+- `app.json`: `ios.appleTeamId` = `5XYD2979Y8` (the certificate shows `2SPXXP6H5B`, which is a different ID; don't use it). Version is now `1.0.3`.
+- Apple Developer: App Group `group.com.namflix.app` is registered and enabled on `com.namflix.app` and `com.namflix.app.widget`. EAS registered `com.namflix.app.widget`. `com.namflix.app.intents` gets created on the first interactive iOS build.
+- App Store Connect, version 1.0.3 (EN + AR): promo text, What's New, keywords, description, support URL and review notes are saved. App name and subtitle changed. Privacy URL is now `https://namflix-legal.vercel.app/privacy`. No Health type was added to App Privacy, because the data stays on the device.
+- Simulator check: home, sleep check (start to result) and native targets build. Fixed a crash at the end of the quiz (commit `57c83d9`).
+- Android: build versionCode 17 (includes the fix) was started on EAS for the Play **closed testing** track. Production access waits for 12 testers over 14 days.
+
+Still for the owner:
+- **iOS build has to be interactive once**, because the new extension targets need Apple sign-in to create profiles: `npx eas-cli build -p ios --profile production`. Sign in with your Apple ID and accept the prompts. Then run `npx eas-cli submit -p ios --latest`, choose the build in 1.0.3, and Submit for Review.
+- Play Console: upload the versionCode 17 AAB to closed testing, and set the privacy URL, Data safety and Health Connect declaration. The foreground-service video needs a real device.
+
 .
 
 ---
