@@ -15,10 +15,14 @@ import { NightPalette, FONT, KICKER_TRACKING } from '@/constants/theme';
 import { arabicDigits } from '@/lib/i18n';
 import {
   QUESTIONS,
+  BEDTIME_FOR_SLOT,
   recommendPlan,
   saveProfile,
+  type BedtimeSlot,
   type SleepProfile,
 } from '@/lib/onboarding';
+import { saveBedtime } from '@/hooks/useStoredBedtime';
+import { useFeatureGate } from '@/hooks/useFeatureGate';
 
 // Set once the first-run flow has been seen, so it never shows again.
 export const WELCOME_SEEN_KEY = 'namflix.welcomeSeen';
@@ -31,27 +35,50 @@ export default function WelcomeScreen() {
   const { t, tc, lang, isRTL } = useLocale();
   const { accent } = useTheme();
   const [step, setStep] = useState(0);
-  const [answers, setAnswers] = useState<Partial<SleepProfile>>({});
+  const [answers, setAnswers] = useState<SleepProfile>({});
+  const { open } = useFeatureGate();
 
   const num = (n: number) => (lang === 'ar' ? arabicDigits(n) : String(n));
 
-  // Mark the flow as seen, then hand off to the paywall (itself skippable), so
-  // a first run reads value → personal plan → offer → app.
-  const finish = () => {
-    AsyncStorage.setItem(WELCOME_SEEN_KEY, '1').catch(() => undefined);
+  const markSeen = () => AsyncStorage.setItem(WELCOME_SEEN_KEY, '1').catch(() => undefined);
+
+  // The walkthrough was pushed over the home tabs; close it rather than stack
+  // a second home screen on top.
+  const leave = () => {
+    void markSeen();
+    if (router.canGoBack()) router.back();
+    else router.replace('/');
+  };
+
+  // Skipping the whole flow lands on the home screen, never on a paywall.
+  const skipAll = leave;
+
+  // The point of the questions: send the person straight to the tool that fits.
+  const startFirstTool = () => {
+    const first = plan[0];
+    leave();
+    if (first) open(first.route);
+  };
+
+  const goHome = leave;
+
+  const seePremium = () => {
+    void markSeen();
     router.replace('/premium?source=onboarding');
   };
 
-  const answer = (key: keyof SleepProfile, id: string) => {
+  // Record one answer (or a skip, with id null) and move on. Saved after every
+  // step so leaving half-way still keeps what was answered.
+  const answer = (key: keyof SleepProfile, id: string | null) => {
     Haptics.selectionAsync().catch(() => undefined);
-    const next = { ...answers, [key]: id } as Partial<SleepProfile>;
+    const next: SleepProfile = id ? { ...answers, [key]: id } : answers;
     setAnswers(next);
-    if (step === QUESTIONS.length) void saveProfile(next as SleepProfile);
+    void saveProfile(next);
+    if (key === 'bedtime' && id) void saveBedtime(BEDTIME_FOR_SLOT[id as BedtimeSlot]);
     setStep(step + 1);
   };
 
-  const profileComplete = answers.struggle && answers.latency && answers.goal;
-  const plan = profileComplete ? recommendPlan(answers as SleepProfile) : [];
+  const plan = recommendPlan(answers);
   const question = step >= 1 && step <= QUESTIONS.length ? QUESTIONS[step - 1] : null;
 
   return (
@@ -71,7 +98,7 @@ export default function WelcomeScreen() {
           ) : (
             <View />
           )}
-          <Pressable onPress={finish} hitSlop={10} accessibilityRole="button" accessibilityLabel={t('welcomeSkip')}>
+          <Pressable onPress={skipAll} hitSlop={10} accessibilityRole="button" accessibilityLabel={t('welcomeSkip')}>
             <Text style={styles.skip}>{t('welcomeSkip')}</Text>
           </Pressable>
         </View>
@@ -91,7 +118,7 @@ export default function WelcomeScreen() {
               {`${t('quizStep')} ${num(step)} ${t('quizOf')} ${num(QUESTIONS.length)}`}
             </Text>
             <Text style={[styles.qTitle, isRTL && styles.rtl]}>{tc(question.title)}</Text>
-            <View style={styles.options}>
+            <ScrollView style={styles.fill} contentContainerStyle={styles.options} showsVerticalScrollIndicator={false}>
               {question.options.map((o) => (
                 <Pressable
                   key={o.id}
@@ -107,7 +134,10 @@ export default function WelcomeScreen() {
                   <Chevron color={NightPalette.dimText} isRTL={isRTL} size={18} />
                 </Pressable>
               ))}
-            </View>
+            </ScrollView>
+            <Pressable onPress={() => answer(question.key, null)} hitSlop={8} style={styles.skipQ} accessibilityRole="button">
+              <Text style={styles.skipQText}>{t('quizSkipQuestion')}</Text>
+            </Pressable>
             <Text style={[styles.privacy, isRTL && styles.rtl]}>{t('quizPrivacy')}</Text>
           </Animated.View>
         )}
@@ -133,19 +163,38 @@ export default function WelcomeScreen() {
           </Animated.View>
         )}
 
-        {(step === 0 || step === PLAN_STEP) && (
+        {step === 0 && (
           <View style={styles.footer}>
             <Pressable
               onPress={() => {
                 Haptics.selectionAsync().catch(() => undefined);
-                if (step === 0) setStep(1);
-                else finish();
+                setStep(1);
               }}
               accessibilityRole="button"
               style={({ pressed }) => [styles.cta, { backgroundColor: accent }, pressed && styles.pressed]}
             >
-              <Text style={styles.ctaText}>{step === 0 ? t('welcomeStart') : t('planCta')}</Text>
+              <Text style={styles.ctaText}>{t('welcomeStart')}</Text>
             </Pressable>
+          </View>
+        )}
+
+        {step === PLAN_STEP && plan[0] && (
+          <View style={styles.footer}>
+            <Pressable
+              onPress={startFirstTool}
+              accessibilityRole="button"
+              style={({ pressed }) => [styles.cta, { backgroundColor: accent }, pressed && styles.pressed]}
+            >
+              <Text style={styles.ctaText}>{`${t('planStartWith')} ${tc(plan[0].title)}`}</Text>
+            </Pressable>
+            <View style={[styles.secondaryRow, isRTL && styles.rowRTL]}>
+              <Pressable onPress={goHome} hitSlop={8} accessibilityRole="button">
+                <Text style={styles.secondaryText}>{t('planGoHome')}</Text>
+              </Pressable>
+              <Pressable onPress={seePremium} hitSlop={8} accessibilityRole="button">
+                <Text style={styles.secondaryText}>{t('planSeePremium')}</Text>
+              </Pressable>
+            </View>
           </View>
         )}
       </SafeAreaView>
@@ -175,7 +224,11 @@ const styles = StyleSheet.create({
   questionWrap: { flex: 1, paddingHorizontal: 24, paddingTop: 40 },
   kicker: { fontSize: 12, fontFamily: FONT.bold, lineHeight: 18 },
   qTitle: { color: '#F2C9A6', fontSize: 26, fontFamily: FONT.bold, lineHeight: 38, marginTop: 10 },
-  options: { marginTop: 28, gap: 12 },
+  options: { marginTop: 28, gap: 12, paddingBottom: 8 },
+  skipQ: { alignSelf: 'center', paddingVertical: 10, marginTop: 6 },
+  skipQText: { color: NightPalette.dimText, fontSize: 14, fontFamily: FONT.medium, lineHeight: 20, textDecorationLine: 'underline' },
+  secondaryRow: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 14, paddingHorizontal: 4 },
+  secondaryText: { color: NightPalette.dimText, fontSize: 13, fontFamily: FONT.medium, lineHeight: 20 },
   option: {
     flexDirection: 'row',
     alignItems: 'center',

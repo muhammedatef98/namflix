@@ -743,6 +743,10 @@ export const STRINGS = {
   },
   planCta: { en: 'Continue', ar: 'متابعة' },
   planForYou: { en: 'Your plan', ar: 'خطّتك' },
+  quizSkipQuestion: { en: 'Skip this question', ar: 'تخطَّ هذا السؤال' },
+  planStartWith: { en: 'Start with', ar: 'ابدأ بـ' },
+  planGoHome: { en: 'Go to the home screen', ar: 'انتقل إلى الشاشة الرئيسية' },
+  planSeePremium: { en: 'See what Premium adds', ar: 'اطّلع على ما يضيفه الاشتراك' },
 
   // paywall — trial timeline + evidence line
   timelineTitle: { en: 'How your free trial works', ar: 'كيف تعمل تجربتك المجانية' },

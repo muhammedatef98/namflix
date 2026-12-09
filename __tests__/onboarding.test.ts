@@ -17,32 +17,37 @@ import { tipForNight, isNightTime, NIGHT_TIPS } from '@/lib/nightTips';
 const routes = (p: SleepProfile) => recommendPlan(p).map((i) => i.route);
 
 describe('recommendPlan', () => {
-  it('leads with mind tools for a racing mind', () => {
-    expect(routes({ struggle: 'racing', latency: 'to60', goal: 'fallFaster' })).toEqual([
-      '/shuffle',
-      '/worry',
-      '/descent',
-    ]);
+  it('sends a racing mind to the cognitive shuffle first', () => {
+    expect(routes({ reason: 'racing', sound: 'rain' })).toEqual(['/shuffle', '/worry', '/player/rain-soft']);
   });
 
-  it('points long sleep latency at the CBT-I program', () => {
-    expect(routes({ struggle: 'anxious', latency: 'over60', goal: 'fallFaster' })[2]).toBe('/program');
+  it('sends night waking to Night Rescue first', () => {
+    expect(routes({ reason: 'waking' })[0]).toBe('/rescue');
   });
 
-  it('never repeats a tool', () => {
-    const p: SleepProfile = { struggle: 'schedule', latency: 'over60', goal: 'routine' };
-    const r = routes(p);
-    expect(new Set(r).size).toBe(3);
-    expect(r).toEqual(['/window', '/program', '/descent']);
+  it('sends trouble falling asleep to the CBT-I program first', () => {
+    expect(routes({ reason: 'onset' })[0]).toBe('/program');
   });
 
-  it('returns three tools for every combination of answers', () => {
-    for (const s of QUESTIONS[0].options)
-      for (const l of QUESTIONS[1].options)
-        for (const g of QUESTIONS[2].options) {
-          const r = routes({ struggle: s.id, latency: l.id, goal: g.id });
-          expect(r).toHaveLength(3);
-          expect(new Set(r).size).toBe(3);
+  it('sends noise straight to the preferred sound', () => {
+    expect(routes({ reason: 'noise', sound: 'fan' })[0]).toBe('/player/fan-turn');
+  });
+
+  it('leaves sounds out for someone who wants silence', () => {
+    expect(routes({ reason: 'racing', sound: 'silence' }).some((r) => r.startsWith('/player/'))).toBe(false);
+  });
+
+  it('still returns a plan when every question was skipped', () => {
+    expect(routes({})).toHaveLength(3);
+  });
+
+  it('returns three distinct tools for every combination of answers', () => {
+    for (const r of QUESTIONS[0].options)
+      for (const b of QUESTIONS[1].options)
+        for (const so of QUESTIONS[2].options) {
+          const out = routes({ reason: r.id, bedtime: b.id, sound: so.id });
+          expect(out).toHaveLength(3);
+          expect(new Set(out).size).toBe(3);
         }
   });
 });
@@ -51,14 +56,19 @@ describe('profile storage', () => {
   beforeEach(() => AsyncStorage.clear());
 
   it('round-trips a saved profile', async () => {
-    const p: SleepProfile = { struggle: 'waking', latency: 'under30', goal: 'stayAsleep' };
+    const p: SleepProfile = { reason: 'waking', bedtime: 'to24', sound: 'ocean' };
     await saveProfile(p);
     expect(await loadProfile()).toEqual(p);
   });
 
-  it('returns null for missing or partial data', async () => {
+  it('keeps a partly answered profile', async () => {
+    await saveProfile({ sound: 'noise' });
+    expect(await loadProfile()).toEqual({ sound: 'noise' });
+  });
+
+  it('drops unknown values and returns null for nothing usable', async () => {
     expect(await loadProfile()).toBeNull();
-    await AsyncStorage.setItem(PROFILE_KEY, JSON.stringify({ struggle: 'racing' }));
+    await AsyncStorage.setItem(PROFILE_KEY, JSON.stringify({ reason: 'aliens' }));
     expect(await loadProfile()).toBeNull();
   });
 });

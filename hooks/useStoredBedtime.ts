@@ -7,7 +7,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
  * it is chosen once. Falls back to the caffeine tool's older key.
  */
 
-const STORE_KEY = 'namflix.bedtime';
+export const BEDTIME_KEY = 'namflix.bedtime';
+const STORE_KEY = BEDTIME_KEY;
 const LEGACY_KEY = 'namflix.caffeineBed';
 const DEFAULT_BED: Bedtime = { hour: 23, minute: 0 };
 
@@ -24,6 +25,23 @@ const isBedtime = (v: unknown): v is Bedtime =>
   (v as Bedtime).hour < 24 &&
   (v as Bedtime).minute >= 0 &&
   (v as Bedtime).minute < 60;
+
+/** Persist a bedtime outside React (first-run questions, settings). */
+export async function saveBedtime(next: Bedtime): Promise<void> {
+  await AsyncStorage.setItem(STORE_KEY, JSON.stringify(next)).catch(() => undefined);
+}
+
+/** Read the stored bedtime, or null when none was ever chosen. */
+export async function loadBedtime(): Promise<Bedtime | null> {
+  try {
+    const [[, current], [, legacy]] = await AsyncStorage.multiGet([STORE_KEY, LEGACY_KEY]);
+    const raw = current ?? legacy;
+    const parsed: unknown = raw ? JSON.parse(raw) : null;
+    return isBedtime(parsed) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
 
 export function useStoredBedtime(): [Bedtime, (next: Bedtime) => void] {
   const [bed, setBed] = useState<Bedtime>(DEFAULT_BED);
