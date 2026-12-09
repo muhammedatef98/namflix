@@ -14,6 +14,7 @@ import { useRecordTool } from '@/hooks/useRecordTool';
 import { maybeAskForReview } from '@/lib/rating';
 import { ProgramProgressCard } from '@/components/ProgramProgressCard';
 import { MilestoneCelebration } from '@/components/MilestoneCelebration';
+import { Chevron } from '@/components/Chevron';
 import { useFeatureGate } from '@/hooks/useFeatureGate';
 import { isFreeProgramNight } from '@/lib/freeTier';
 import {
@@ -94,6 +95,14 @@ export default function ProgramScreen() {
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}>
           <Text style={[styles.title, isRTL && styles.textRTL]}>{t('programTitle')}</Text>
           <Text style={[styles.sub, isRTL && styles.textRTL]}>{t('programSub')}</Text>
+          <Pressable
+            onPress={() => router.push('/science')}
+            accessibilityRole="link"
+            style={({ pressed }) => [styles.scienceLink, isRTL && styles.rowRTL, pressed && styles.pressed]}
+          >
+            <Text style={[styles.shareText, { color: accent }]}>{t('scienceLink')}</Text>
+            <Chevron color={accent} isRTL={isRTL} size={14} />
+          </Pressable>
 
           {!loaded && <Skeleton cards={3} />}
           {progress && <ProgramProgressCard progress={progress} />}
@@ -231,6 +240,7 @@ const styles = StyleSheet.create({
   },
   textRTL: { textAlign: 'right', writingDirection: 'rtl' },
   pressed: { opacity: 0.7 },
+  scienceLink: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: -10, marginBottom: 18 },
   shareBtn: { alignSelf: 'center', borderWidth: 1, borderRadius: 999, paddingVertical: 10, paddingHorizontal: 22, marginBottom: 18 },
   shareText: { fontSize: 14, fontFamily: FONT.medium, lineHeight: 21 },
   title: { fontSize: 26, fontFamily: FONT.bold, lineHeight: 38, color: NightPalette.textPrimary },

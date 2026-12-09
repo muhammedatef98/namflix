@@ -11,6 +11,7 @@ import {
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useRouter } from 'expo-router';
 import { useLocale } from '@/contexts/LocaleContext';
 import { useFeatureGate } from '@/hooks/useFeatureGate';
 import { LanguageToggle } from '@/components/LanguageToggle';
@@ -84,6 +85,7 @@ function MethodCard({ method }: { method: SleepMethod }) {
 export default function MethodsScreen() {
   const { t, tc, isRTL } = useLocale();
   const todays = pickDaily(SLEEP_METHODS, new Date(), 7);
+  const router = useRouter();
 
   return (
     <LinearGradient colors={[NightPalette.deepEmber, NightPalette.voidBlack]} style={styles.fill}>
@@ -95,6 +97,14 @@ export default function MethodsScreen() {
             <LanguageToggle />
           </View>
           <Text style={[styles.sub, isRTL && styles.textRTL]}>{t('methodsSub')}</Text>
+          <Pressable
+            onPress={() => router.push('/science')}
+            accessibilityRole="link"
+            style={({ pressed }) => [styles.scienceLink, isRTL && styles.rowRTL, pressed && { opacity: 0.7 }]}
+          >
+            <Text style={styles.scienceLinkText}>{t('scienceLink')}</Text>
+            <Chevron color={NightPalette.amber} isRTL={isRTL} size={14} />
+          </Pressable>
 
           {/* Method of the day — a different, cited method each evening. */}
           <View style={styles.todayWrap}>
@@ -126,6 +136,8 @@ export default function MethodsScreen() {
 }
 
 const styles = StyleSheet.create({
+  scienceLink: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 14 },
+  scienceLinkText: { color: NightPalette.amber, fontSize: 13.5, fontFamily: FONT.medium, lineHeight: 20 },
   openBtnRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   rowReverse: { flexDirection: 'row-reverse' },
   fill: { flex: 1 },

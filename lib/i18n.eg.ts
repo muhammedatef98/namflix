@@ -368,6 +368,8 @@ export const EG_STRINGS: Partial<Record<StringKey, string>> = {
   todoDone: 'كده اتكتبت',
   todoSaved: 'اتحفظت للصبح. تقدر تسيبها دلوقتي.',
   instagramLink: 'إنستجرام',
+  scienceTitle: 'العلم اللي ورا البرنامج',
+  scienceLink: 'العلم اللي ورا البرنامج',
   shareDoneCta: 'شارك الـ١٤ ليلة بتوعك',
   shareCta: 'شارك',
   shareTitle: 'شارك لياليك',
