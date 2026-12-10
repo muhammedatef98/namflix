@@ -66,3 +66,8 @@ above. Its display prices are kept roughly in line with the USD base:
 The free-week trial is not yet modeled in the storekit file (`introductoryOffer`
 is null); the live store has it. Add an introductory offer there only if you need
 to exercise the trial path in the simulator.
+
+## Google Play (checked 10 Dec 2026)
+
+- Monthly and yearly match the App Store table above. Algeria, Iraq, Jordan and Morocco use local currency at the same $0.99 / $4.99 level. Lebanon, Libya, Mauritania, Tunisia and Yemen aren't Play storefronts.
+- **Lifetime does NOT match yet:** US $99.99, Egypt E£1,499.99, SAR 429.99, AED 384.99, Kuwait, Bahrain and Oman $99.99–109.99. It can't be edited while the Play promo campaign "Lifetime Free Code" (0/100 redeemed, live until Aug 2027) is running. The owner chose to leave it for now. To fix it: end that campaign, set the prices above, then create a new code campaign.
