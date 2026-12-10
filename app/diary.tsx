@@ -28,6 +28,7 @@ import {
 } from '@/lib/sleepDiary';
 import { DiaryWeekStrip } from '@/components/DiaryWeekStrip';
 import { maybeAskForReview } from '@/lib/rating';
+import { track } from '@/lib/analytics';
 import { syncDiaryNight } from '@/lib/health';
 
 /**
@@ -121,6 +122,7 @@ export default function DiaryScreen() {
     setSaved(true);
     // A logged night is a finished step — the one moment a review ask is fair.
     void maybeAskForReview('diaryLogged');
+    track('diary_logged', {});
   };
 
   const q = (key: Parameters<typeof t>[0]) => (

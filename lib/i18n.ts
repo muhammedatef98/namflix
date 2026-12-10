@@ -871,6 +871,11 @@ export const STRINGS = {
   planStartWith: { en: 'Start with', ar: 'ابدأ بـ' },
   planGoHome: { en: 'Go to the home screen', ar: 'انتقل إلى الشاشة الرئيسية' },
   planSeePremium: { en: 'See what Premium adds', ar: 'اطّلع على ما يضيفه الاشتراك' },
+  analyticsTitle: { en: 'Share anonymous usage', ar: 'مشاركة استخدام مجهول الهوية' },
+  analyticsSub: {
+    en: 'Counts like "finished night 3", with no name, email, diary or health data. Helps us improve Namflix.',
+    ar: 'أعداد مثل «أنهى الليلة ٣» بلا اسم ولا بريد ولا مذكرات ولا بيانات صحية. تساعدنا على تحسين نامفلكس.',
+  },
   planSleepCheck: { en: 'First, a one-minute sleep check: see the change later', ar: 'أولًا اختبار نوم في دقيقة، لترى الفرق لاحقًا' },
 
   // paywall — trial timeline + evidence line

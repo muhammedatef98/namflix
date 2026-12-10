@@ -28,6 +28,7 @@ import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { initNotificationHandler, rescheduleReminders } from '@/lib/notifications';
 import { reconcileDownloads } from '@/lib/offlineAudio';
 import { recordAppUse } from '@/lib/rating';
+import { initAnalytics } from '@/lib/analytics';
 import { NightPalette } from '@/constants/theme';
 
 // Foreground notification presentation + offline-download index reconcile,
@@ -36,6 +37,8 @@ initNotificationHandler();
 void reconcileDownloads();
 // One launch = one use; the review prompt waits for a few of these.
 void recordAppUse();
+// Anonymous usage counts (off without a key, in dev, or when the person opts out).
+void initAnalytics();
 
 // Set once the launch offer has been shown on entry, so it never interrupts
 // again on later launches.

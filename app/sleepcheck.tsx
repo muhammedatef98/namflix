@@ -24,6 +24,7 @@ import {
   saveResult,
   type CheckResult,
 } from '@/lib/sleepCheck';
+import { track } from '@/lib/analytics';
 
 const Q_KEYS = ['checkQ1', 'checkQ2', 'checkQ3', 'checkQ4', 'checkQ5'] as const;
 const A_KEYS = ['checkA0', 'checkA1', 'checkA2', 'checkA3', 'checkA4'] as const;
@@ -49,7 +50,10 @@ export default function SleepCheckScreen() {
     Haptics.selectionAsync().catch(() => undefined);
     const next = [...answers, value];
     setAnswers(next);
-    if (next.length === QUESTION_COUNT) setResults(await saveResult(next));
+    if (next.length !== QUESTION_COUNT) return;
+    const saved = await saveResult(next);
+    setResults(saved);
+    track('sleepcheck_completed', { band: bandFor(saved[0].score), takes: saved.length });
   };
 
   const latest = results?.[0];

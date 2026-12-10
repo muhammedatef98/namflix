@@ -21,6 +21,7 @@ import { StarField } from '@/components/StarField';
 import { NightPalette, FONT } from '@/constants/theme';
 import { trackById } from '@/lib/mediaLibrary';
 import { ReminderSettings } from '@/components/ReminderSettings';
+import { AnalyticsSettings } from '@/components/AnalyticsSettings';
 import { HealthSettings } from '@/components/HealthSettings';
 import { WakeAlarmSettings } from '@/components/WakeAlarmSettings';
 import { downloadedIds, removeDownload, clearAllDownloads } from '@/lib/offlineAudio';
@@ -82,6 +83,7 @@ export default function SettingsScreen() {
           <ReminderSettings />
           <WakeAlarmSettings />
           <HealthSettings />
+          <AnalyticsSettings />
 
           {/* Offline downloads */}
           <Text style={[styles.section, isRTL && styles.rtl]}>{t('downloadsSection')}</Text>

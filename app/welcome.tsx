@@ -23,6 +23,7 @@ import {
 } from '@/lib/onboarding';
 import { saveBedtime } from '@/lib/bedtime';
 import { useFeatureGate } from '@/hooks/useFeatureGate';
+import { track, type OnboardingExit } from '@/lib/analytics';
 
 // Set once the first-run flow has been seen, so it never shows again.
 export const WELCOME_SEEN_KEY = 'namflix.welcomeSeen';
@@ -41,6 +42,8 @@ export default function WelcomeScreen() {
   const num = (n: number) => (lang === 'ar' ? arabicDigits(n) : String(n));
 
   const markSeen = () => AsyncStorage.setItem(WELCOME_SEEN_KEY, '1').catch(() => undefined);
+  const answeredCount = () => Object.values(answers).filter(Boolean).length;
+  const report = (exit: OnboardingExit) => track('onboarding_finished', { exit, answered: answeredCount() });
 
   // The walkthrough was pushed over the home tabs; close it rather than stack
   // a second home screen on top.
@@ -51,24 +54,33 @@ export default function WelcomeScreen() {
   };
 
   // Skipping the whole flow lands on the home screen, never on a paywall.
-  const skipAll = leave;
+  const skipAll = () => {
+    report('skip');
+    leave();
+  };
 
   // The point of the questions: send the person straight to the tool that fits.
   const startFirstTool = () => {
     const first = plan[0];
+    report('tool');
     leave();
     if (first) open(first.route);
   };
 
-  const goHome = leave;
+  const goHome = () => {
+    report('home');
+    leave();
+  };
 
   // A one-minute baseline now, so the person can see the change after the program.
   const takeSleepCheck = () => {
+    report('sleepcheck');
     void markSeen();
     router.replace('/sleepcheck');
   };
 
   const seePremium = () => {
+    report('premium');
     void markSeen();
     router.replace('/premium?source=onboarding');
   };

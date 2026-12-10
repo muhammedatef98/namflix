@@ -12,6 +12,7 @@ import { Skeleton } from '@/components/Skeleton';
 import { NightPalette, FONT } from '@/constants/theme';
 import { useRecordTool } from '@/hooks/useRecordTool';
 import { maybeAskForReview } from '@/lib/rating';
+import { track } from '@/lib/analytics';
 import { ProgramProgressCard } from '@/components/ProgramProgressCard';
 import { MilestoneCelebration } from '@/components/MilestoneCelebration';
 import { Chevron } from '@/components/Chevron';
@@ -77,6 +78,7 @@ export default function ProgramScreen() {
     const wasDone = progress.done.includes(n);
     const next = await markDone(progress, n);
     setProgress(next);
+    if (!wasDone) track('program_night_done', { night: n });
     const reached = milestoneFor(progress, next);
     if (reached) setMilestone(reached);
     // Finishing a night (not un-ticking one) is a fair moment to ask — but not

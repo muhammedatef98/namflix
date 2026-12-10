@@ -109,6 +109,10 @@ export function usePaywall() {
 
   const claimLabel = claim === 'processing' ? t('claiming') : claim === 'done' ? t('claimed') : t('claimFree');
 
+  useEffect(() => {
+    track('paywall_viewed', { source });
+  }, [source]);
+
   const choosePaid = useCallback(
     async (paid: PaidPlan) => {
       const res = await purchase(paid);
