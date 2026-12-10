@@ -442,6 +442,7 @@ export const EG_STRINGS: Partial<Record<StringKey, string>> = {
   planStartWith: 'ابدأ بـ',
   planGoHome: 'روح للصفحة الرئيسية',
   planSeePremium: 'شوف الاشتراك بيزوّد إيه',
+  planSleepCheck: 'الأول اعمل اختبار نوم في دقيقة، عشان تشوف الفرق بعدين',
   planForYou: 'خطّتك',
   timelineTitle: 'التجربة المجانية بتمشي إزاي',
   timelineToday: 'النهارده',

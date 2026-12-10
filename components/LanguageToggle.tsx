@@ -16,6 +16,9 @@ const STYLES: readonly Segment<ArabicStyle>[] = [
   { value: 'eg', label: 'مصري', a11y: 'العامية المصرية' },
 ];
 
+/** A small header control: grows a little with large text, never enough to wrap. */
+const TOGGLE_SCALE = 1.2;
+
 function LangRow({ value, onChange }: { value: Lang; onChange: (v: Lang) => void }) {
   return (
     <View style={styles.langRow} accessibilityRole="radiogroup">
@@ -31,7 +34,7 @@ function LangRow({ value, onChange }: { value: Lang; onChange: (v: Lang) => void
             accessibilityLabel={o.a11y}
             style={[styles.langSeg, on && styles.langOn]}
           >
-            <Text style={[styles.langLabel, on && styles.langLabelOn]}>{o.label}</Text>
+            <Text maxFontSizeMultiplier={TOGGLE_SCALE} numberOfLines={1} style={[styles.langLabel, on && styles.langLabelOn]}>{o.label}</Text>
           </Pressable>
         );
       })}
@@ -54,7 +57,7 @@ function StyleRow({ value, onChange }: { value: ArabicStyle; onChange: (v: Arabi
             accessibilityLabel={o.a11y}
             style={styles.styleSeg}
           >
-            <Text style={[styles.styleLabel, on && styles.styleLabelOn]}>{o.label}</Text>
+            <Text maxFontSizeMultiplier={TOGGLE_SCALE} numberOfLines={1} style={[styles.styleLabel, on && styles.styleLabelOn]}>{o.label}</Text>
             <View style={[styles.dot, on && styles.dotOn]} />
           </Pressable>
         );
@@ -85,7 +88,7 @@ export function LanguageToggle() {
 
 const styles = StyleSheet.create({
   card: {
-    width: 112,
+    minWidth: 112,
     borderRadius: 16,
     borderWidth: 1,
     borderColor: 'rgba(224,138,74,0.22)',

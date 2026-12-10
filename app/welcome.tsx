@@ -62,6 +62,12 @@ export default function WelcomeScreen() {
 
   const goHome = leave;
 
+  // A one-minute baseline now, so the person can see the change after the program.
+  const takeSleepCheck = () => {
+    void markSeen();
+    router.replace('/sleepcheck');
+  };
+
   const seePremium = () => {
     void markSeen();
     router.replace('/premium?source=onboarding');
@@ -187,6 +193,9 @@ export default function WelcomeScreen() {
             >
               <Text style={styles.ctaText}>{`${t('planStartWith')} ${tc(plan[0].title)}`}</Text>
             </Pressable>
+            <Pressable onPress={takeSleepCheck} hitSlop={8} accessibilityRole="button" style={styles.checkLink}>
+              <Text style={[styles.checkLinkText, { color: accent }]}>{t('planSleepCheck')}</Text>
+            </Pressable>
             <View style={[styles.secondaryRow, isRTL && styles.rowRTL]}>
               <Pressable onPress={goHome} hitSlop={8} accessibilityRole="button">
                 <Text style={styles.secondaryText}>{t('planGoHome')}</Text>
@@ -203,6 +212,8 @@ export default function WelcomeScreen() {
 }
 
 const styles = StyleSheet.create({
+  checkLink: { alignSelf: 'center', marginTop: 14 },
+  checkLinkText: { fontSize: 13.5, lineHeight: 20, fontFamily: FONT.medium, textAlign: 'center' },
   fill: { flex: 1 },
   rowRTL: { flexDirection: 'row-reverse' },
   rtl: { textAlign: 'right', writingDirection: 'rtl' },

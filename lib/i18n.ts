@@ -871,6 +871,7 @@ export const STRINGS = {
   planStartWith: { en: 'Start with', ar: 'ابدأ بـ' },
   planGoHome: { en: 'Go to the home screen', ar: 'انتقل إلى الشاشة الرئيسية' },
   planSeePremium: { en: 'See what Premium adds', ar: 'اطّلع على ما يضيفه الاشتراك' },
+  planSleepCheck: { en: 'First, a one-minute sleep check: see the change later', ar: 'أولًا اختبار نوم في دقيقة، لترى الفرق لاحقًا' },
 
   // paywall — trial timeline + evidence line
   timelineTitle: { en: 'How your free trial works', ar: 'كيف تعمل تجربتك المجانية' },
