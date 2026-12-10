@@ -25,7 +25,7 @@
  * file — that is the entire point of hashing them.
  */
 
-import { LEGACY_CODES, BATCH_2026_12 } from './redeemCodes.data';
+import { LEGACY_CODES, BATCH_2026_12, BATCH_2026_12B } from './redeemCodes.data';
 
 /** FNV-1a, one pass with a given offset basis. */
 function fnv1a(input: string, seed: number): number {
@@ -57,7 +57,7 @@ export function normalizeCode(raw: string): string {
 }
 
 /** Digests of the live lifetime codes. Plaintext lives outside the repo. */
-const REDEEM_CODES: ReadonlySet<string> = new Set([...LEGACY_CODES, ...BATCH_2026_12]);
+const REDEEM_CODES: ReadonlySet<string> = new Set([...LEGACY_CODES, ...BATCH_2026_12, ...BATCH_2026_12B]);
 
 /** Shortest real code, used to reject obvious noise before hashing. */
 const MIN_CODE_LENGTH = 6;
