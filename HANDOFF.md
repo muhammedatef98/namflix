@@ -71,6 +71,15 @@ What landed (one commit each, `tsc` clean, 131 jest tests green):
 8. **Test on a device before submitting**: the widget (add, tap, plays), Siri "Play Namflix" (iOS 18), and the wake-up with the phone locked overnight. None of these could be built locally: local Xcode refuses pods with deployment targets below 15.
 9. **App Store text**: optionally mention the widget and the Siri shortcut. The Instagram line is already in `store/ASO_2026-12.md`.
 
+### Analytics (PostHog), added 10 December 2026
+
+- PostHog Cloud **US** project 806210 ("Default project"). Key and host are in `lib/analytics.ts`; the `phc_` key is public and write-only.
+- In the project settings: IP storage is off (`anonymize_ips`), session replay is off, and autocapture is off. Don't turn these on, because the privacy policy promises they're off.
+- Events: `onboarding_finished`, `sleepcheck_completed`, `program_night_done`, `diary_logged`, `paywall_viewed`, `purchase_completed`, plus app lifecycle events. Nothing is sent in dev builds. People can opt out in Settings.
+- The privacy page (live) and `app/privacy.tsx` describe all of this.
+- **Before submitting the next build**, update the App Store "App Privacy" answers to: Usage Data → Product Interaction, Analytics, not linked to the user, not used for tracking. Update the Play "Data safety" form to: App activity → App interactions, Analytics, not shared, optional.
+- Needs a new native build (posthog-react-native, expo-application, expo-device). An OTA update isn't enough.
+
 ### Status on 10 December 2026 (version 1.0.3)
 
 Done:
