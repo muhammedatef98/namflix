@@ -70,4 +70,5 @@ to exercise the trial path in the simulator.
 ## Google Play (checked 10 Dec 2026)
 
 - Monthly and yearly match the App Store table above. Algeria, Iraq, Jordan and Morocco use local currency at the same $0.99 / $4.99 level. Lebanon, Libya, Mauritania, Tunisia and Yemen aren't Play storefronts.
-- **Lifetime does NOT match yet:** US $99.99, Egypt E£1,499.99, SAR 429.99, AED 384.99, Kuwait, Bahrain and Oman $99.99–109.99. It can't be edited while the Play promo campaign "Lifetime Free Code" (0/100 redeemed, live until Aug 2027) is running. The owner chose to leave it for now. To fix it: end that campaign, set the prices above, then create a new code campaign.
+- **Lifetime now matches** (fixed 10 Dec 2026). It was $99.99 before. The base is $39.99, auto-converted everywhere, with these overrides: Egypt E£479.99, SAR 74.99, AED 72.99, QAR 72.99, and Bahrain, Kuwait and Oman $19.99. Algeria DZD 1,300, Iraq IQD 13,000, Jordan JOD 7.000 and Morocco MAD 89.99 are at the ~$9.99 level.
+- Editing a Play price: open the purchase option or base plan URL with `#edit` on the end. Without it, "Set prices" stays greyed out. That isn't caused by the promo campaign, which is still live and unchanged.

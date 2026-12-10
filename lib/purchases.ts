@@ -15,9 +15,9 @@
  *   1. RevenueCat: create the project + iOS app, copy the PUBLIC iOS API key
  *      into .env  →  EXPO_PUBLIC_REVENUECAT_IOS_KEY=appl_xxx
  *   2. App Store Connect → create auto-renewable subscriptions in ONE group:
- *        namflix.premium.monthly   ($7.99 / month, auto-renewable)
- *        namflix.premium.yearly    ($39.99 / year, auto-renewable)
- *        namflix.premium.lifetime  ($99.99 one-off, non-consumable)
+ *        namflix.premium.monthly   ($3.99 / month, auto-renewable)
+ *        namflix.premium.yearly    ($19.99 / year, auto-renewable)
+ *        namflix.premium.lifetime  ($39.99 one-off, non-consumable)
  *      (Display prices only — the paywall always reads the live StoreKit price.)
  *   3. RevenueCat: entitlement "premium"; one offering ("default") whose
  *      packages point at the three products above.
