@@ -27,10 +27,17 @@ const SECTIONS: { title: Localized; body: Localized }[] = [
     },
   },
   {
+    title: { en: 'Anonymous usage counts (you can turn them off)', ar: 'إحصاءات استخدام مجهولة (يمكنك إيقافها)' },
+    body: {
+      en: 'To learn where people stop so we can improve the app, Namflix sends anonymous counts through PostHog (servers in the United States; IP addresses are not stored): opening the app, finishing the first-run questions, finishing the sleep check (the band only), finishing a program night (its number only), logging a night in the diary (that it happened, not what it says), and opening the paywall or buying. They are tied to a random identifier created on your device, not to your name or email. We never send your answers, your diary or any health data, never record the screen, and never use them for ads or to track you across apps. Turn them off any time in Settings → "Share anonymous usage".',
+      ar: 'لنعرف أين يتوقّف الناس فنحسّن التطبيق، يرسل نامفلكس أعدادًا مجهولة الهوية عبر PostHog (خوادم في الولايات المتحدة، ولا يُحفظ عنوان IP): فتح التطبيق، وإنهاء أسئلة البداية، وإنهاء اختبار النوم (الفئة فقط)، وإنهاء ليلة من البرنامج (رقمها فقط)، وتسجيل ليلة في المذكرات (حدوثه فقط، دون محتواه)، وفتح صفحة الاشتراك والشراء. ترتبط بمعرّف عشوائي يُنشأ على جهازك، لا باسمك ولا ببريدك. لا نرسل إجاباتك ولا مذكراتك ولا أي بيانات صحية، ولا نسجّل الشاشة، ولا نستخدمها للإعلانات أو لتتبّعك عبر التطبيقات. يمكنك إيقافها في أي وقت من الإعدادات ← «مشاركة استخدام مجهول الهوية».',
+    },
+  },
+  {
     title: { en: 'What we do NOT collect', ar: 'ما الذي لا نجمعه' },
     body: {
-      en: 'No ads, no ad networks, and no advertising identifiers. No analytics trackers, no location, no contacts, and no selling of data to third parties — ever.',
-      ar: 'لا إعلانات، ولا شبكات إعلانية، ولا معرّفات إعلانية. ولا أدوات تحليل أو تتبّع، ولا موقع، ولا جهات اتصال، ولا بيع للبيانات لأطراف ثالثة — أبدًا.',
+      en: 'No ads, no ad networks, and no advertising identifiers. No ad trackers, no location, no contacts, and no selling of data to third parties — ever.',
+      ar: 'لا إعلانات، ولا شبكات إعلانية، ولا معرّفات إعلانية. ولا أدوات تتبّع إعلاني، ولا موقع، ولا جهات اتصال، ولا بيع للبيانات لأطراف ثالثة — أبدًا.',
     },
   },
   {
@@ -50,8 +57,8 @@ const SECTIONS: { title: Localized; body: Localized }[] = [
   {
     title: { en: 'Where data lives', ar: 'أين تُحفظ البيانات؟' },
     body: {
-      en: 'On your phone. We hold no account and no personal data on any server. The sound library is streamed from our provider Supabase (EU region, London), which serves audio files — it receives no personal data from you. The one exception is the purchase record, described below.',
-      ar: 'على هاتفك. لا نحتفظ بحساب لك ولا ببيانات شخصية على أي خادم. مكتبة الأصوات تُبثّ من مزوّدنا Supabase (منطقة الاتحاد الأوروبي — لندن)، وهو يقدّم ملفات صوتية فقط ولا يستقبل منك أي بيانات شخصية. والاستثناء الوحيد هو سجلّ الشراء الموضّح أدناه.',
+      en: 'On your phone. We hold no account and no personal data on any server. The sound library is streamed from our provider Supabase (EU region, London), which serves audio files — it receives no personal data from you. The exceptions are the anonymous usage counts above and the purchase record below.',
+      ar: 'على هاتفك. لا نحتفظ بحساب لك ولا ببيانات شخصية على أي خادم. مكتبة الأصوات تُبثّ من مزوّدنا Supabase (منطقة الاتحاد الأوروبي — لندن)، وهو يقدّم ملفات صوتية فقط ولا يستقبل منك أي بيانات شخصية. والاستثناءان هما إحصاءات الاستخدام المجهولة أعلاه وسجلّ الشراء الموضّح أدناه.',
     },
   },
   {
@@ -64,8 +71,8 @@ const SECTIONS: { title: Localized; body: Localized }[] = [
   {
     title: { en: 'Purchases', ar: 'المشتريات' },
     body: {
-      en: 'Subscriptions are processed by Apple or Google, never by us, and we never see your payment details. To unlock premium we use RevenueCat, which keeps a record of the purchase itself — which plan, and whether it is still active — against a random identifier created on your device. It never receives your name, your email or any way to contact you, because we never ask you for those. This purchase record is the only data of yours that exists off your device, and it is what makes "Restore purchases" work.',
-      ar: 'الاشتراكات تعالجها Apple أو Google لا نحن، ولا نرى بيانات الدفع إطلاقًا. ولفتح المزايا المدفوعة نستخدم RevenueCat، وهو يحتفظ بسجلّ عملية الشراء نفسها — أي باقة، وهل ما زالت فعّالة — مرتبطًا بمعرّف عشوائي يُنشأ على جهازك. ولا يصله اسمك ولا بريدك الإلكتروني ولا أي وسيلة للتواصل معك، لأننا لا نطلب منك شيئًا من ذلك أصلًا. وسجلّ الشراء هذا هو البيانات الوحيدة الخاصة بك خارج جهازك، وهو ما يجعل زرّ «استرجاع المشتريات» يعمل.',
+      en: 'Subscriptions are processed by Apple or Google, never by us, and we never see your payment details. To unlock premium we use RevenueCat, which keeps a record of the purchase itself — which plan, and whether it is still active — against a random identifier created on your device. It never receives your name, your email or any way to contact you, because we never ask you for those. This record and the anonymous usage counts are all that exists of yours off your device; the record is what makes "Restore purchases" work.',
+      ar: 'الاشتراكات تعالجها Apple أو Google لا نحن، ولا نرى بيانات الدفع إطلاقًا. ولفتح المزايا المدفوعة نستخدم RevenueCat، وهو يحتفظ بسجلّ عملية الشراء نفسها — أي باقة، وهل ما زالت فعّالة — مرتبطًا بمعرّف عشوائي يُنشأ على جهازك. ولا يصله اسمك ولا بريدك الإلكتروني ولا أي وسيلة للتواصل معك، لأننا لا نطلب منك شيئًا من ذلك أصلًا. وهذا السجلّ، مع إحصاءات الاستخدام المجهولة، هو كل ما يخصّك خارج جهازك، والسجلّ هو ما يجعل زرّ «استرجاع المشتريات» يعمل.',
     },
   },
   {
