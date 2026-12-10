@@ -16,8 +16,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import PostHog from 'posthog-react-native';
 
 /** Public project key (write-only; safe in the app). Empty = analytics off. */
-export const POSTHOG_KEY = '';
-export const POSTHOG_HOST = 'https://eu.i.posthog.com';
+export const POSTHOG_KEY = 'phc_AjCVtkHzEGGbg7BLZjFivjrLmqpfhoquCDoVi5NUcYAP';
+export const POSTHOG_HOST = 'https://us.i.posthog.com';
 const OPT_OUT_KEY = 'namflix.analytics.optOut';
 
 export type PurchaseSource = 'lock_screen' | 'paywall' | 'cap_message' | 'onboarding';
