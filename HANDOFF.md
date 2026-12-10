@@ -356,6 +356,10 @@ redemption limit. One click, no build, no resubmission.
 One-time-code redemption URL template (already live):
 `https://apps.apple.com/redeem?ctx=offercodes&id=6794132000&code=CODE`
 
+**Status (10 Dec 2026):** the custom code `NAMFLIXLIFE` exists (500 uses, no expiry), and
+2000 one-time Lifetime codes were generated (valid until 8 Jun 2027). Every code (App Store and
+in-app) is listed in `~/Desktop/namflix/private/namflix-codes.xlsx`, outside the repo.
+
 **To kill the giveaway:** App Store Connect → Lifetime IAP → Offer Codes →
 **Deactivate**. Immediate, no build.
 
