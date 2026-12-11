@@ -10,7 +10,8 @@
  * `lifetime_mode` from 'free' to 'paid' or 'off' takes effect on the next
  * launch, no app build or OTA update required.
  *
- *   free  → Lifetime is granted for free (launch offer)
+ *   free  → retired: the app no longer grants anything locally (Guideline
+ *           3.1.1), so 'free' now behaves like 'off'. Use App Store offer codes.
  *   paid  → Lifetime routes to App Store purchase (needs the IAP build)
  *   off   → the Lifetime card is hidden entirely
  *

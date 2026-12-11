@@ -88,8 +88,10 @@ export default function SettingsScreen() {
           <Text style={[styles.sectionSub, isRTL && styles.rtl]}>{t('remindersSub')}</Text>
           <ReminderSettings />
           <WakeAlarmSettings />
-          <HealthSettings />
           <AnalyticsSettings />
+
+          {/* Apple Health — its own section so the integration is easy to find. */}
+          <HealthSettings headingStyle={[styles.section, styles.healthHeading]} />
 
           {/* Offline downloads */}
           <Text style={[styles.section, isRTL && styles.rtl]}>{t('downloadsSection')}</Text>
@@ -134,6 +136,7 @@ const styles = StyleSheet.create({
   scroll: { paddingHorizontal: 24, paddingBottom: 48, paddingTop: 8 },
   title: { color: '#F2C9A6', fontSize: 28, fontFamily: FONT.bold, lineHeight: 40, marginBottom: 8 },
   section: { color: '#F2C9A6', fontSize: 15, fontFamily: FONT.medium, marginTop: 28, lineHeight: 22 },
+  healthHeading: { marginBottom: 12 },
   sectionSub: { color: NightPalette.dimText, fontSize: 15, lineHeight: 24, marginTop: 4, marginBottom: 12 },
   empty: { color: NightPalette.dimText, fontSize: 13, lineHeight: 20, marginTop: 4, opacity: 0.8 },
   card: {

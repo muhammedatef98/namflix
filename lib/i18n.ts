@@ -532,9 +532,6 @@ export const STRINGS = {
     en: 'One payment. Yours for good — no renewal.',
     ar: 'دفعة واحدة. لك إلى الأبد — بلا تجديد.',
   },
-  planLifetimeFree: { en: 'Free', ar: 'مجانا' },
-  planLifetimeNote: { en: 'Launch offer — limited time', ar: 'عرض الإطلاق — لوقت محدود' },
-  planLifetimeCta: { en: 'Unlock free for life', ar: 'افتحه مجانا مدى الحياة' },
   planPaidCta: { en: 'Choose plan', ar: 'اختر الباقة' },
   premiumActive: { en: 'You’re on Lifetime — everything is unlocked. Rest easy.', ar: 'أنت على باقة مدى الحياة — كل شيء مفتوح. نم مطمئنا.' },
   premiumEntry: { en: 'Unlock every method and sound', ar: 'افتح كل الأساليب والأصوات' },
@@ -553,20 +550,6 @@ export const STRINGS = {
   redeemAndroid: {
     en: 'Open the Play Store, tap your profile, then Payments and subscriptions → Redeem code.',
     ar: 'افتح متجر Play، واضغط صورتك، ثم المدفوعات والاشتراكات ← استخدام رمز.',
-  },
-  // Lifetime-code copy. The field takes both kinds of code: a Namflix lifetime
-  // code, checked on device, and an App Store offer code, handed to Apple's
-  // sheet. The placeholder stays neutral so neither looks like the "real" one.
-  redeemPlaceholder: { en: 'Enter your code', ar: 'أدخل الرمز' },
-  redeemSubmit: { en: 'Redeem', ar: 'تفعيل' },
-  redeemAppStore: { en: 'I have an App Store code', ar: 'لدي رمز من App Store' },
-  redeemLifetimeDone: {
-    en: 'Code accepted — Namflix is yours for life. Everything is unlocked.',
-    ar: 'تم قبول الرمز — نامفليكس لك مدى الحياة. كل شيء مفتوح الآن.',
-  },
-  redeemInvalid: {
-    en: 'That code isn’t valid. Check for typos and try again.',
-    ar: 'هذا الرمز غير صالح. تأكد من كتابته وحاول مرة أخرى.',
   },
   restorePrompt: {
     en: 'Reinstalled, or on a new phone? Your subscription is tied to your store account.',
@@ -595,17 +578,8 @@ export const STRINGS = {
   restoreNone: { en: 'No previous purchase found.', ar: 'لم نجد أي عملية شراء سابقة.' },
   purchaseFailed: { en: 'Purchase could not be completed. Please try again.', ar: 'تعذر إتمام الشراء. من فضلك حاول مرة أخرى.' },
 
-  // limited-time free Lifetime offer (countdown + claim flow)
-  offerEndsIn: { en: 'Free offer ends in', ar: 'ينتهي العرض المجاني خلال' },
-  afterOfferPaid: { en: 'After it ends, access becomes paid.', ar: 'بعد انتهائه، يصبح الوصول مدفوعا.' },
-  cdDays: { en: 'days', ar: 'يوم' },
-  cdHours: { en: 'hrs', ar: 'ساعة' },
-  cdMins: { en: 'min', ar: 'دقيقة' },
-  cdSecs: { en: 'sec', ar: 'ثانية' },
-  claimFree: { en: 'Claim it free', ar: 'احصل عليه مجانا' },
+  // paywall exit
   notNow: { en: 'Not now — keep looking around', ar: 'لاحقا — أكمل التصفح' },
-  claiming: { en: 'Activating…', ar: 'جار التفعيل…' },
-  claimed: { en: 'Activated ✓', ar: 'تم التفعيل ✓' },
 
   // locked content
   lockTitle: { en: 'This one is for members', ar: 'هذا المحتوى للمشتركين' },
@@ -792,6 +766,32 @@ export const STRINGS = {
   healthSub: {
     en: 'Logged sleep and breathing/relaxation minutes. Namflix only writes — it never reads your health data.',
     ar: 'النوم الذي تسجله ودقائق التنفس والاسترخاء. نامفلكس يكتب فقط ولا يقرأ بياناتك الصحية أبدا.',
+  },
+  // Apple Health disclosure (Guideline 2.5.1): named in Settings and at the two
+  // places that produce Health data (diary save, end of a relaxation session).
+  healthSectionIos: { en: 'Apple Health', ar: 'تطبيق «الصحة» (Apple Health)' },
+  healthSectionAndroid: { en: 'Health Connect', ar: 'Health Connect' },
+  healthAppIos: { en: 'Apple Health', ar: 'تطبيق «الصحة»' },
+  healthAppAndroid: { en: 'Health Connect', ar: 'Health Connect' },
+  healthSubIos: {
+    en: 'Optional, and off until you turn it on. Namflix then writes two things to Apple Health: Sleep (one sleep session for each night you log in the sleep diary) and Mindful Minutes (after a breathing or relaxation session of a minute or more). Namflix never reads any Health data.',
+    ar: 'اختياري، ومتوقف حتى تشغله. عند تشغيله يكتب نامفلكس شيئين فقط في تطبيق «الصحة»: النوم (جلسة نوم لكل ليلة تسجلها في مفكرة النوم) ودقائق اليقظة الذهنية (بعد جلسة تنفس أو استرخاء مدتها دقيقة أو أكثر). نامفلكس لا يقرأ أي بيانات صحية أبدا.',
+  },
+  healthUnavailable: {
+    en: 'Apple Health isn’t available on this device.',
+    ar: 'تطبيق «الصحة» غير متاح على هذا الجهاز.',
+  },
+  healthNoteSleepOn: {
+    en: 'Saved nights also go to {app} as Sleep.',
+    ar: 'الليالي التي تحفظها تضاف أيضا إلى {app} كنوم.',
+  },
+  healthNoteMindfulOn: {
+    en: 'This session goes to {app} as Mindful Minutes when you leave (1 minute or more).',
+    ar: 'تضاف هذه الجلسة إلى {app} كدقائق يقظة ذهنية عند الخروج (دقيقة أو أكثر).',
+  },
+  healthNoteOff: {
+    en: 'Optional: save this to {app}. Turn it on in Settings.',
+    ar: 'اختياري: احفظ هذا في {app}. شغله من الإعدادات.',
   },
   healthDeniedTitle: { en: 'Access not granted', ar: 'لم يمنح الإذن' },
   healthDeniedBody: {

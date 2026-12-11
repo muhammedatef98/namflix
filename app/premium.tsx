@@ -1,14 +1,11 @@
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import {
   View,
   Pressable,
   ScrollView,
   StyleSheet,
   Linking,
-  ActivityIndicator,
-  TextInput,
   KeyboardAvoidingView,
-  Keyboard,
 } from 'react-native';
 import { Text } from '@/components/AppText';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -29,32 +26,16 @@ const FEATURE_KEYS = ['premiumFeat1', 'premiumFeat2', 'premiumFeat3', 'premiumFe
 // subscriptions must show (Guideline 3.1.2).
 const EULA_URL = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
 
-/** One two-digit segment of the countdown (days / hours / minutes / seconds). */
-function CdSeg({ value, label }: { value: number; label: string }) {
-  return (
-    <View style={styles.cdBox}>
-      <Text style={styles.cdNum}>{String(value).padStart(2, '0')}</Text>
-      <Text style={styles.cdLabel}>{label}</Text>
-    </View>
-  );
-}
-
 export default function PremiumScreen() {
   const { t, tc, lang, isRTL } = useLocale();
   const { accent } = useTheme();
-  // All purchase / claim / redeem / restore logic and store-derived plan data
+  // All purchase / redeem / restore logic and store-derived plan data
   // live in the usePaywall hook; this screen is purely presentational.
   const {
     router,
     plan,
     isPremium,
     source,
-    offerActive,
-    showCountdown,
-    countdown,
-    claim,
-    claimLabel,
-    claimFree,
     paidPlans,
     hasTrial,
     perLabel,
@@ -63,26 +44,13 @@ export default function PremiumScreen() {
     showYearlySaving,
     trialLabel,
     choosePaid,
-    codeOpen,
-    setCodeOpen,
-    code,
-    setCode,
-    codeBusy,
-    submitCode,
     onRedeem,
     onRestore,
     planItems,
     timelineTrial,
   } = usePaywall();
 
-  // The code field sits at the very bottom of a long page: lift the page with
-  // the keyboard and keep the field in view while it's open.
   const scrollRef = useRef<ScrollView>(null);
-  useEffect(() => {
-    if (!codeOpen) return;
-    const sub = Keyboard.addListener('keyboardDidShow', () => scrollRef.current?.scrollToEnd({ animated: true }));
-    return () => sub.remove();
-  }, [codeOpen]);
 
   return (
     <LinearGradient colors={['#4A1A0A', NightPalette.deepEmber, NightPalette.voidBlack]} style={styles.fill}>
@@ -144,50 +112,6 @@ export default function PremiumScreen() {
             </View>
           )}
 
-          {/* Lifetime — free launch offer, shown only while its window is open.
-              Presented as a claimable "purchase" for $0; once the deadline
-              passes it drops and the paid plans below take over. */}
-          {offerActive && (
-            <View style={[styles.planCard, styles.heroCard, { borderColor: accent }]}>
-              <View style={[styles.planTop, isRTL && styles.rowRTL]}>
-                <Text style={[styles.planName, isRTL && styles.rtl]}>{t('planLifetime')}</Text>
-                <View style={[styles.ribbon, { backgroundColor: accent }]}>
-                  <Text style={styles.ribbonText}>{t('bestValue')}</Text>
-                </View>
-              </View>
-              <Text style={[styles.freePrice, { color: accent }, isRTL && styles.rtl]}>{t('planLifetimeFree')}</Text>
-              <Text style={[styles.planNote, isRTL && styles.rtl]}>{t('planLifetimeNote')}</Text>
-
-              {showCountdown && (
-                <View style={styles.countdownWrap}>
-                  <Text style={[styles.countdownLabel, isRTL && styles.rtl]}>{t('offerEndsIn')}</Text>
-                  <View style={[styles.countdownRow, isRTL && styles.rowRTL]}>
-                    <CdSeg value={countdown.days} label={t('cdDays')} />
-                    <CdSeg value={countdown.hours} label={t('cdHours')} />
-                    <CdSeg value={countdown.minutes} label={t('cdMins')} />
-                    <CdSeg value={countdown.seconds} label={t('cdSecs')} />
-                  </View>
-                  <Text style={[styles.countdownFoot, isRTL && styles.rtl]}>{t('afterOfferPaid')}</Text>
-                </View>
-              )}
-
-              <Pressable
-                onPress={claimFree}
-                disabled={claim !== 'idle'}
-                style={({ pressed }) => [styles.cta, { backgroundColor: accent }, pressed && styles.pressed, claim !== 'idle' && styles.ctaBusy]}
-              >
-                {claim === 'processing' ? (
-                  <View style={styles.ctaBusyRow}>
-                    <ActivityIndicator size="small" color={NightPalette.voidBlack} />
-                    <Text style={styles.ctaText}>{claimLabel}</Text>
-                  </View>
-                ) : (
-                  <Text style={styles.ctaText}>{claimLabel}</Text>
-                )}
-              </Pressable>
-            </View>
-          )}
-
           {/* Paid App Store tiers — only rendered for plans the store actually
               sells, always with the real StoreKit price. */}
           {paidPlans.map(({ plan: paid, priceString, trial }) => (
@@ -246,7 +170,7 @@ export default function PremiumScreen() {
 
           {/* Always an explicit way out: the paywall can appear on entry, and
               nothing here is mandatory — the app is browsable without it. */}
-          {router.canGoBack() && claim === 'idle' && (
+          {router.canGoBack() && (
             <Pressable onPress={() => router.back()} hitSlop={8} style={styles.skipBtn}>
               <Text style={[styles.skipText, isRTL && styles.rtl]}>{t('notNow')}</Text>
             </Pressable>
@@ -264,51 +188,13 @@ export default function PremiumScreen() {
           <Pressable onPress={onRestore} hitSlop={8} style={styles.restoreBtn}>
             <Text style={[styles.restoreText, { color: accent }]}>{t('restorePurchases')}</Text>
           </Pressable>
-          {/* Hidden once premium is active — nothing left to redeem. Tapping
-              opens a field rather than Apple's sheet, because a Namflix
-              lifetime code is checked on device; the link underneath still
-              hands App Store offer codes to Apple, which owns that flow. */}
-          {!isPremium && !codeOpen && (
-            <Pressable onPress={() => setCodeOpen(true)} hitSlop={8} style={styles.redeemBtn}>
+          {/* Hidden once premium is active — nothing left to redeem. Opens
+              Apple's own offer-code sheet (Play's redeem steps on Android);
+              the app never reads, checks or stores a code (Guideline 3.1.1). */}
+          {!isPremium && (
+            <Pressable onPress={onRedeem} hitSlop={8} style={styles.redeemBtn} accessibilityRole="button">
               <Text style={styles.redeemText}>{t('redeemCode')}</Text>
             </Pressable>
-          )}
-          {!isPremium && codeOpen && (
-            <View style={styles.codeBlock}>
-              <View style={[styles.codeRow, isRTL && styles.codeRowRTL]}>
-                <TextInput
-                  value={code}
-                  onChangeText={setCode}
-                  onSubmitEditing={submitCode}
-                  onFocus={() => setTimeout(() => scrollRef.current?.scrollToEnd({ animated: true }), 250)}
-                  placeholder={t('redeemPlaceholder')}
-                  placeholderTextColor={NightPalette.dimText}
-                  autoCapitalize="characters"
-                  autoCorrect={false}
-                  autoFocus
-                  returnKeyType="done"
-                  editable={!codeBusy}
-                  style={[styles.codeInput, { borderColor: accent }, isRTL && styles.rtl]}
-                />
-                <Pressable
-                  onPress={submitCode}
-                  disabled={codeBusy || code.trim().length === 0}
-                  style={({ pressed }) => [
-                    styles.codeSubmit,
-                    { backgroundColor: accent, opacity: codeBusy || code.trim().length === 0 ? 0.45 : pressed ? 0.8 : 1 },
-                  ]}
-                >
-                  {codeBusy ? (
-                    <ActivityIndicator color={NightPalette.voidBlack} />
-                  ) : (
-                    <Text style={styles.codeSubmitText}>{t('redeemSubmit')}</Text>
-                  )}
-                </Pressable>
-              </View>
-              <Pressable onPress={onRedeem} hitSlop={8} style={styles.redeemBtn}>
-                <Text style={styles.redeemText}>{t('redeemAppStore')}</Text>
-              </Pressable>
-            </View>
           )}
           <View style={styles.legalRow}>
             <Pressable onPress={() => Linking.openURL(EULA_URL)} hitSlop={8}>
@@ -390,39 +276,18 @@ const styles = StyleSheet.create({
     padding: 20,
     marginBottom: 16,
   },
-  heroCard: { borderWidth: 1.5, backgroundColor: 'rgba(74,26,10,0.55)' },
   pressed: { opacity: 0.85 },
   planTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   planName: { color: NightPalette.textPrimary, fontSize: 18, fontFamily: FONT.medium, lineHeight: 26 },
   ribbon: { borderRadius: 999, paddingHorizontal: 12, paddingVertical: 5 },
   ribbonText: { color: NightPalette.voidBlack, fontSize: 10, fontFamily: FONT.bold, lineHeight: 14 },
-  freePrice: { fontSize: 40, fontFamily: FONT.black, lineHeight: 52, marginTop: 8 },
   priceRow: { color: NightPalette.textPrimary },
   price: { color: '#F2C9A6', fontSize: 22, fontFamily: FONT.bold },
   per: { color: NightPalette.dimText, fontSize: 13 },
   planNote: { color: NightPalette.dimText, fontSize: 15, lineHeight: 24, marginTop: 6 },
   nameWrap: { flexDirection: 'row', alignItems: 'center', gap: 8, flexShrink: 1 },
   trialNote: { fontSize: 15, fontFamily: FONT.medium, lineHeight: 24, marginTop: 8 },
-  cta: { borderRadius: 999, paddingVertical: 15, alignItems: 'center', marginTop: 18 },
-  ctaText: { color: NightPalette.voidBlack, fontSize: 15, fontFamily: FONT.bold, lineHeight: 22 },
-  ctaBusy: { opacity: 0.92 },
-  ctaBusyRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 },
 
-  countdownWrap: { marginTop: 16 },
-  countdownLabel: { color: NightPalette.dimText, fontSize: 12, lineHeight: 18, marginBottom: 8 },
-  countdownRow: { flexDirection: 'row', gap: 8 },
-  cdBox: {
-    flex: 1,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: 'rgba(242,201,166,0.25)',
-    backgroundColor: 'rgba(10,5,3,0.5)',
-    paddingVertical: 10,
-    alignItems: 'center',
-  },
-  cdNum: { color: '#F2C9A6', fontSize: 22, fontFamily: FONT.bold, lineHeight: 28 },
-  cdLabel: { color: NightPalette.dimText, fontSize: 10, lineHeight: 14, marginTop: 2 },
-  countdownFoot: { color: NightPalette.dimText, fontSize: 11, lineHeight: 16, marginTop: 10 },
   ctaGhost: {
     borderRadius: 999,
     paddingVertical: 13,
@@ -452,34 +317,6 @@ const styles = StyleSheet.create({
   },
   restoreBtn: { alignItems: 'center', paddingVertical: 14, marginTop: 4 },
   redeemBtn: { alignItems: 'center', paddingVertical: 8 },
-  codeBlock: { marginTop: 6 },
-  codeRow: { flexDirection: 'row', alignItems: 'stretch', gap: 8 },
-  codeRowRTL: { flexDirection: 'row-reverse' },
-  codeInput: {
-    flex: 1,
-    height: 46,
-    borderWidth: 1,
-    borderRadius: 12,
-    paddingHorizontal: 14,
-    fontSize: 15,
-    fontFamily: FONT.medium,
-    letterSpacing: 1,
-    color: NightPalette.textPrimary,
-    backgroundColor: NightPalette.deepEmber,
-  },
-  codeSubmit: {
-    minWidth: 92,
-    height: 46,
-    borderRadius: 12,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 18,
-  },
-  codeSubmitText: {
-    fontSize: 15,
-    fontFamily: FONT.bold,
-    color: NightPalette.voidBlack,
-  },
   redeemText: { fontSize: 13, lineHeight: 20, color: NightPalette.dimText },
   restoreText: { fontSize: 14, fontFamily: FONT.medium, lineHeight: 20 },
   legalRow: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 8, marginTop: 2 },
