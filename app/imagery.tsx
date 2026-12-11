@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { View, Pressable, StyleSheet } from 'react-native';
 import { Text } from '@/components/AppText';
+import { HealthNote } from '@/components/HealthNote';
 import { useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -105,6 +106,7 @@ export default function ImageryScreen() {
             </View>
           </View>
         )}
+        <HealthNote kind="mindful" />
       </SafeAreaView>
     </LinearGradient>
   );

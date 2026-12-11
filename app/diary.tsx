@@ -31,6 +31,7 @@ import { DiaryWeekStrip } from '@/components/DiaryWeekStrip';
 import { maybeAskForReview } from '@/lib/rating';
 import { track } from '@/lib/analytics';
 import { syncDiaryNight } from '@/lib/health';
+import { HealthNote } from '@/components/HealthNote';
 
 /**
  * Sleep diary — the CBT-I measurement. One morning entry gives sleep
@@ -194,6 +195,7 @@ export default function DiaryScreen() {
                 {t('diarySaved')}
               </Animated.Text>
             )}
+            <HealthNote kind="sleep" />
           </View>
 
           <DiaryWeekStrip entries={entries} />

@@ -1,6 +1,7 @@
 import { useState, useCallback } from 'react';
 import { View, Pressable, StyleSheet, Platform } from 'react-native';
 import { Text } from '@/components/AppText';
+import { HealthNote } from '@/components/HealthNote';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
@@ -93,6 +94,7 @@ export default function GroundingScreen() {
             </Pressable>
           </Animated.View>
         )}
+        <HealthNote kind="mindful" />
       </SafeAreaView>
     </LinearGradient>
   );
