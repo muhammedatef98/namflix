@@ -1,4 +1,5 @@
-import { View, Text, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
+import { Text } from '@/components/AppText';
 import { useLocale } from '@/contexts/LocaleContext';
 import { NightPalette, FONT } from '@/constants/theme';
 import type { StringKey } from '@/lib/i18n';
@@ -57,6 +58,6 @@ const styles = StyleSheet.create({
   text: { flex: 1 },
   textGap: { paddingBottom: 14 },
   label: { fontSize: 13, fontFamily: FONT.bold, lineHeight: 20 },
-  body: { color: NightPalette.textPrimary, fontSize: 14, lineHeight: 22, opacity: 0.85 },
+  body: { color: NightPalette.textPrimary, fontSize: 15, lineHeight: 24, opacity: 0.85 },
   rtl: { textAlign: 'right', writingDirection: 'rtl' },
 });

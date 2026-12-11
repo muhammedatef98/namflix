@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import {
-  Text,
   View,
   Pressable,
   ScrollView,
@@ -9,12 +8,12 @@ import {
   Platform,
   UIManager,
 } from 'react-native';
+import { Text } from '@/components/AppText';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { useLocale } from '@/contexts/LocaleContext';
 import { useFeatureGate } from '@/hooks/useFeatureGate';
-import { LanguageToggle } from '@/components/LanguageToggle';
 import { StarField } from '@/components/StarField';
 import { Chevron } from '@/components/Chevron';
 import { NightPalette, FONT } from '@/constants/theme';
@@ -94,7 +93,6 @@ export default function MethodsScreen() {
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}>
           <View style={[styles.topBar, isRTL && styles.rowRTL]}>
             <Text style={[styles.title, isRTL && styles.textRTL]}>{t('methodsTitle')}</Text>
-            <LanguageToggle />
           </View>
           <Text style={[styles.sub, isRTL && styles.textRTL]}>{t('methodsSub')}</Text>
           <Pressable
@@ -145,7 +143,7 @@ const styles = StyleSheet.create({
   topBar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12 },
   rowRTL: { flexDirection: 'row-reverse' },
   title: { fontSize: 24, fontFamily: FONT.bold, color: NightPalette.textPrimary, flex: 1 },
-  sub: { fontSize: 13, lineHeight: 20, color: NightPalette.dimText, marginTop: 10, marginBottom: 8 },
+  sub: { fontSize: 15, lineHeight: 24, color: NightPalette.dimText, marginTop: 10, marginBottom: 8 },
 
   group: { marginTop: 26 },
   todayWrap: { marginTop: 18 },

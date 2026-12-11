@@ -1,6 +1,7 @@
 /** Settings card: turn the anonymous usage counts on or off. */
 import { useEffect, useState } from 'react';
-import { View, Text, StyleSheet, Switch } from 'react-native';
+import { View, StyleSheet, Switch } from 'react-native';
+import { Text } from '@/components/AppText';
 import { useLocale } from '@/contexts/LocaleContext';
 import { useTheme } from '@/contexts/ThemeContext';
 import { NightPalette, FONT } from '@/constants/theme';
@@ -54,5 +55,5 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   text: { flex: 1 },
   title: { color: '#F2C9A6', fontSize: 15, lineHeight: 22, fontFamily: FONT.medium },
-  sub: { color: NightPalette.dimText, fontSize: 12, lineHeight: 18, marginTop: 2 },
+  sub: { color: NightPalette.dimText, fontSize: 15, lineHeight: 24, marginTop: 2 },
 });

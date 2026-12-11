@@ -1,4 +1,5 @@
-import { Text, View, ScrollView, StyleSheet } from 'react-native';
+import { View, ScrollView, StyleSheet } from 'react-native';
+import { Text } from '@/components/AppText';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocale } from '@/contexts/LocaleContext';
@@ -57,7 +58,7 @@ const styles = StyleSheet.create({
     color: NightPalette.textPrimary,
     marginTop: 12,
   },
-  sub: { fontSize: 13, color: NightPalette.dimText, lineHeight: 20, marginTop: 8, marginBottom: 12 },
+  sub: { fontSize: 15, color: NightPalette.dimText, lineHeight: 24, marginTop: 8, marginBottom: 12 },
   section: {
     marginTop: 24,
     marginBottom: 14,

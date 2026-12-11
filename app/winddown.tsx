@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
-import { Text, View, Pressable, ScrollView, StyleSheet } from 'react-native';
+import { View, Pressable, ScrollView, StyleSheet } from 'react-native';
+import { Text } from '@/components/AppText';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect } from 'expo-router';
@@ -149,7 +150,7 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
   title: { fontSize: 26, fontFamily: FONT.bold, lineHeight: 38, color: NightPalette.textPrimary },
   count: { fontSize: 18, fontFamily: FONT.bold, lineHeight: 26 },
-  sub: { fontSize: 13, lineHeight: 21, color: NightPalette.dimText, marginTop: 4 },
+  sub: { fontSize: 15, lineHeight: 24, color: NightPalette.dimText, marginTop: 4 },
   track: {
     height: 4,
     borderRadius: 2,

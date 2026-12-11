@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
-import { Text, View, ScrollView, StyleSheet } from 'react-native';
+import { View, ScrollView, StyleSheet } from 'react-native';
+import { Text } from '@/components/AppText';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect } from 'expo-router';
@@ -115,7 +116,7 @@ const styles = StyleSheet.create({
   content: { paddingHorizontal: 22, paddingTop: 12, paddingBottom: 40 },
   textRTL: { textAlign: 'right', writingDirection: 'rtl' },
   title: { fontSize: 26, fontFamily: FONT.bold, lineHeight: 38, color: NightPalette.textPrimary },
-  sub: { fontSize: 13, lineHeight: 21, color: NightPalette.dimText, marginTop: 4 },
+  sub: { fontSize: 15, lineHeight: 24, color: NightPalette.dimText, marginTop: 4 },
   progress: { fontSize: 13, fontFamily: FONT.bold, marginTop: 14, marginBottom: 4 },
   card: {
     marginTop: 14,

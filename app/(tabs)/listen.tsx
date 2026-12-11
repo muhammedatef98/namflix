@@ -1,4 +1,5 @@
-import { Text, View, Pressable, ScrollView, StyleSheet } from 'react-native';
+import { View, Pressable, ScrollView, StyleSheet } from 'react-native';
+import { Text } from '@/components/AppText';
 import Svg, { Path } from 'react-native-svg';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -7,7 +8,6 @@ import { useFeatureGate } from '@/hooks/useFeatureGate';
 import { useTheme } from '@/contexts/ThemeContext';
 import { usePlayback } from '@/contexts/PlaybackContext';
 import { RADIO_CHANNELS } from '@/lib/radio';
-import { LanguageToggle } from '@/components/LanguageToggle';
 import { StarField } from '@/components/StarField';
 import { TrackRow } from '@/components/TrackRow';
 import { NightPalette, FONT } from '@/constants/theme';
@@ -74,7 +74,6 @@ export default function ListenScreen() {
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}>
           <View style={[styles.topBar, isRTL && styles.rowRTL]}>
             <Text style={[styles.title, isRTL && styles.textRTL]}>{t('mediaTitle')}</Text>
-            <LanguageToggle />
           </View>
           <Text style={[styles.sub, isRTL && styles.textRTL]}>{t('mediaSub')}</Text>
 
@@ -167,7 +166,7 @@ const styles = StyleSheet.create({
   },
   rowRTL: { flexDirection: 'row-reverse' },
   title: { fontSize: 24, fontFamily: FONT.light, color: NightPalette.textPrimary, flexShrink: 1 },
-  sub: { fontSize: 13, color: NightPalette.dimText, paddingHorizontal: 24, marginTop: 6, marginBottom: 16 },
+  sub: { fontSize: 15, color: NightPalette.dimText, paddingHorizontal: 24, marginTop: 6, marginBottom: 16, lineHeight: 24},
   surprise: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -189,7 +188,7 @@ const styles = StyleSheet.create({
   textRTL: { textAlign: 'right', writingDirection: 'rtl' },
   radioSection: { paddingHorizontal: 24, marginBottom: 22 },
   radioHeading: { fontSize: 15, fontFamily: FONT.bold, color: '#F2C9A6', marginBottom: 4, lineHeight: 22 },
-  radioSub: { fontSize: 12, color: NightPalette.dimText, marginBottom: 12, lineHeight: 18 },
+  radioSub: { fontSize: 15, color: NightPalette.dimText, marginBottom: 12, lineHeight: 24 },
   radioGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   radioChip: {
     width: '48%',
@@ -201,7 +200,7 @@ const styles = StyleSheet.create({
     minHeight: 86,
   },
   radioChipTitle: { color: NightPalette.textPrimary, fontSize: 14, fontFamily: FONT.bold, lineHeight: 20 },
-  radioChipSub: { color: NightPalette.dimText, fontSize: 11, lineHeight: 16, marginTop: 4 },
+  radioChipSub: { color: NightPalette.dimText, fontSize: 13, lineHeight: 20, marginTop: 4 },
   radioOn: { fontSize: 10, fontFamily: FONT.bold, marginTop: 6, letterSpacing: 1 },
   downloadsPill: {
     alignSelf: 'flex-start',

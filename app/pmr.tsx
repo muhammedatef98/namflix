@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
-import { Text, View, Pressable, StyleSheet } from 'react-native';
+import { View, Pressable, StyleSheet } from 'react-native';
+import { Text } from '@/components/AppText';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
@@ -23,15 +24,15 @@ const KEEP_AWAKE_TAG = 'namflix-pmr';
 
 // Foot-to-face muscle groups: tense, then release.
 const CUES: Localized[] = [
-  { en: 'Curl your toes tight… hold… and release.', ar: 'اقبض أصابع قدميك بقوّة… أمسِك… ثم أرخِها.', eg: 'اقفل صوابع رجلك جامد… استنى… وبعدين سيبها.' },
-  { en: 'Tense your calves… hold… and let them go.', ar: 'شُدّ بطّتي ساقيك… أمسِك… ثم أطلِقهما.', eg: 'شدّ سمانة رجلك… استنى… وبعدين سيبها.' },
-  { en: 'Squeeze your thighs… hold… and soften.', ar: 'اضغط فخذيك… أمسِك… ثم ليّنهما.', eg: 'اضغط فخادك… استنى… وبعدين ريّحهم.' },
-  { en: 'Clench your hips and stomach… hold… release.', ar: 'اقبض وركيك وبطنك… أمسِك… ثم أرخِ.', eg: 'شدّ وسطك وبطنك… استنى… وبعدين ريّح.' },
-  { en: 'Make fists with your hands… hold… and open.', ar: 'اقبض يديك… أمسِك… ثم افتحهما.', eg: 'اقفل إيديك… استنى… وبعدين افتحهم.' },
-  { en: 'Tense your arms… hold… and let them fall heavy.', ar: 'شُدّ ذراعيك… أمسِك… ثم دَعهما يسقطان ثقيلين.', eg: 'شدّ دراعاتك… استنى… وبعدين سيبهم يقعوا تقال.' },
-  { en: 'Lift your shoulders to your ears… hold… drop them.', ar: 'ارفع كتفيك نحو أذنيك… أمسِك… ثم أنزِلهما.', eg: 'ارفع كتافك ناحية ودانك… استنى… وبعدين نزّلهم.' },
-  { en: 'Scrunch your face tight… hold… and smooth it out.', ar: 'قطّب وجهك بشدّة… أمسِك… ثم افرِده.', eg: 'كشّر وشّك جامد… استنى… وبعدين فكّه.' },
-  { en: 'Now your whole body, loose and heavy. Rest.', ar: 'الآن جسدك كلّه، رخوٌ وثقيل. استرِح.', eg: 'دلوقتي جسمك كله مرتخي وتقيل. ارتاح.' },
+  { en: 'Curl your toes tight… hold… and release.', ar: 'اقبض أصابع قدميك بقوة… أمسك… ثم أرخها.', eg: 'اقفل صوابع رجلك جامد… استنى… وبعدين سيبها.' },
+  { en: 'Tense your calves… hold… and let them go.', ar: 'شد بطتي ساقيك… أمسك… ثم أطلقهما.', eg: 'شد سمانة رجلك… استنى… وبعدين سيبها.' },
+  { en: 'Squeeze your thighs… hold… and soften.', ar: 'اضغط فخذيك… أمسك… ثم لينهما.', eg: 'اضغط فخادك… استنى… وبعدين ريحهم.' },
+  { en: 'Clench your hips and stomach… hold… release.', ar: 'اقبض وركيك وبطنك… أمسك… ثم أرخ.', eg: 'شد وسطك وبطنك… استنى… وبعدين ريح.' },
+  { en: 'Make fists with your hands… hold… and open.', ar: 'اقبض يديك… أمسك… ثم افتحهما.', eg: 'اقفل إيديك… استنى… وبعدين افتحهم.' },
+  { en: 'Tense your arms… hold… and let them fall heavy.', ar: 'شد ذراعيك… أمسك… ثم دعهما يسقطان ثقيلين.', eg: 'شد دراعاتك… استنى… وبعدين سيبهم يقعوا تقال.' },
+  { en: 'Lift your shoulders to your ears… hold… drop them.', ar: 'ارفع كتفيك نحو أذنيك… أمسك… ثم أنزلهما.', eg: 'ارفع كتافك ناحية ودانك… استنى… وبعدين نزلهم.' },
+  { en: 'Scrunch your face tight… hold… and smooth it out.', ar: 'قطب وجهك بشدة… أمسك… ثم افرده.', eg: 'كشر وشك جامد… استنى… وبعدين فكه.' },
+  { en: 'Now your whole body, loose and heavy. Rest.', ar: 'الآن جسدك كله، رخو وثقيل. استرح.', eg: 'دلوقتي جسمك كله مرتخي وتقيل. ارتاح.' },
 ];
 
 export default function PmrScreen() {

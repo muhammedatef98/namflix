@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Text, View, Pressable, StyleSheet } from 'react-native';
+import { View, Pressable, StyleSheet } from 'react-native';
+import { Text } from '@/components/AppText';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
@@ -144,7 +145,7 @@ const styles = StyleSheet.create({
     paddingTop: 16,
   },
   scienceLabel: { color: NightPalette.amber, fontSize: 11, lineHeight: 17 },
-  scienceBody: { color: NightPalette.textPrimary, fontSize: 13, lineHeight: 21, marginTop: 8 },
+  scienceBody: { color: NightPalette.textPrimary, fontSize: 15, lineHeight: 24, marginTop: 8 },
   scienceBasis: { color: NightPalette.dimText, fontSize: 11, lineHeight: 18, marginTop: 10, fontStyle: 'italic' },
   stage: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   word: { fontSize: 72, lineHeight: 110, fontFamily: FONT.light, color: RED, textAlign: 'center' },

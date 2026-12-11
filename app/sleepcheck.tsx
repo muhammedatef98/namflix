@@ -3,7 +3,8 @@
  * out of 20 and, on later takes, the change since the first one.
  */
 import { useEffect, useState } from 'react';
-import { View, Text, Pressable, ScrollView, StyleSheet } from 'react-native';
+import { View, Pressable, ScrollView, StyleSheet } from 'react-native';
+import { Text } from '@/components/AppText';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
@@ -135,7 +136,7 @@ const styles = StyleSheet.create({
   rtl: { textAlign: 'right', writingDirection: 'rtl' },
   kicker: { fontSize: 11, fontFamily: FONT.bold, lineHeight: 16 },
   title: { fontSize: 26, fontFamily: FONT.bold, lineHeight: 38, color: NightPalette.textPrimary, marginTop: 4 },
-  sub: { fontSize: 13, lineHeight: 21, color: NightPalette.dimText, marginTop: 6 },
+  sub: { fontSize: 15, lineHeight: 24, color: NightPalette.dimText, marginTop: 6 },
   q: { color: '#F2C9A6', fontSize: 18, lineHeight: 28, fontFamily: FONT.medium, marginTop: 22, marginBottom: 14 },
   option: {
     borderRadius: 14,
@@ -163,5 +164,5 @@ const styles = StyleSheet.create({
   change: { color: '#F2C9A6', fontSize: 14, lineHeight: 22, marginTop: 12, textAlign: 'center' },
   cta: { marginTop: 18, borderRadius: 999, paddingVertical: 12, paddingHorizontal: 26 },
   ctaText: { color: NightPalette.voidBlack, fontSize: 15, fontFamily: FONT.bold, lineHeight: 22 },
-  note: { color: NightPalette.dimText, fontSize: 12, lineHeight: 19, marginTop: 22 },
+  note: { color: NightPalette.dimText, fontSize: 15, lineHeight: 24, marginTop: 22 },
 });

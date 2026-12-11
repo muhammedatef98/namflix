@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
-import { Text, View, Pressable, ScrollView, StyleSheet } from 'react-native';
+import { View, Pressable, ScrollView, StyleSheet } from 'react-native';
+import { Text } from '@/components/AppText';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect } from 'expo-router';
@@ -75,7 +76,7 @@ export default function DiaryScreen() {
   );
 
   const num = (n: number) => (ar ? arNum(String(n)) : String(n));
-  const pct = (n: number) => `${num(n)}${ar ? '٪' : '%'}`;
+  const pct = (n: number) => `${num(n)}%`;
   const hourOpts = (hours: number[]): ChipOption<number>[] =>
     hours.map((h) => ({ value: h, label: formatHour(h, ar) }));
   const minuteOpts: ChipOption<number>[] = MINUTES.map((m) => {
@@ -247,7 +248,7 @@ const styles = StyleSheet.create({
   rowRTL: { flexDirection: 'row-reverse' },
   textRTL: { textAlign: 'right', writingDirection: 'rtl' },
   title: { fontSize: 26, fontFamily: FONT.bold, lineHeight: 38, color: NightPalette.textPrimary },
-  sub: { fontSize: 13, lineHeight: 21, color: NightPalette.dimText, marginTop: 4 },
+  sub: { fontSize: 15, lineHeight: 24, color: NightPalette.dimText, marginTop: 4 },
   q: { fontSize: 14, fontFamily: FONT.medium, color: '#F2C9A6', marginTop: 22, marginBottom: 10, lineHeight: 22 },
   result: {
     marginTop: 26,

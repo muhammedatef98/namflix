@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import {
   View,
-  Text,
   TextInput,
   Pressable,
   StyleSheet,
@@ -9,6 +8,7 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
+import { Text } from '@/components/AppText';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { BackButton } from '@/components/BackButton';
@@ -124,7 +124,7 @@ const styles = StyleSheet.create({
 
     color: NightPalette.textPrimary,
   },
-  sub: { marginTop: 4, fontSize: 13, lineHeight: 20, color: NightPalette.dimText },
+  sub: { marginTop: 4, fontSize: 15, lineHeight: 24, color: NightPalette.dimText },
   textRTL: { textAlign: 'right', writingDirection: 'rtl' },
   stage: { flex: 1, justifyContent: 'center', alignItems: 'center' },
   trail: {

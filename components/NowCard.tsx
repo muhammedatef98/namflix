@@ -1,13 +1,15 @@
 import { useCallback, useState } from 'react';
-import { View, Text, Pressable, StyleSheet } from 'react-native';
+import { View, Pressable, StyleSheet } from 'react-native';
+import { Text } from '@/components/AppText';
 import { useFocusEffect } from 'expo-router';
 import { useLocale } from '@/contexts/LocaleContext';
 import { useTheme } from '@/contexts/ThemeContext';
 import { useFeatureGate } from '@/hooks/useFeatureGate';
-import { NightPalette, FONT, KICKER_TRACKING } from '@/constants/theme';
+import { NightPalette, FONT, KICKER_TRACKING, SPACE } from '@/constants/theme';
 import { Chevron } from '@/components/Chevron';
 import { dayPhase, suggestionFor } from '@/lib/dayPhase';
 import { hasLoggedLastNight, loadDiary } from '@/lib/sleepDiary';
+import { PremiumBadge } from '@/components/PremiumBadge';
 
 /**
  * One step that fits the time of day (see lib/dayPhase). Renders nothing until
@@ -45,7 +47,9 @@ export function NowCard() {
         <View style={[styles.dot, { backgroundColor: accent }]} />
         <Text style={[styles.kicker, { color: accent }, !isRTL && KICKER_TRACKING]}>{t(s.kicker)}</Text>
         {isLocked(s.route) && (
-          <Text style={[styles.lock, { color: accent }]}>{t('premiumBadge')}</Text>
+          <View style={styles.lock}>
+            <PremiumBadge compact />
+          </View>
         )}
       </View>
       <View style={[styles.row, styles.body, isRTL && styles.rowRTL]}>
@@ -61,7 +65,7 @@ export function NowCard() {
 
 const styles = StyleSheet.create({
   card: {
-    marginTop: 16,
+    marginTop: SPACE.cardGap,
     borderRadius: 20,
     borderWidth: 1,
     paddingVertical: 16,
@@ -78,9 +82,9 @@ const styles = StyleSheet.create({
   body: { marginTop: 8, gap: 12 },
   dot: { width: 6, height: 6, borderRadius: 3 },
   kicker: { fontSize: 11.5, fontFamily: FONT.bold, lineHeight: 18 },
-  lock: { fontSize: 10, fontFamily: FONT.bold, lineHeight: 16, marginHorizontal: 4, opacity: 0.9 },
+  lock: { marginHorizontal: 4 },
   text: { flex: 1 },
   title: { color: '#F2C9A6', fontSize: 19, fontFamily: FONT.bold, lineHeight: 28 },
-  sub: { color: NightPalette.dimText, fontSize: 13, lineHeight: 21, marginTop: 3 },
+  sub: { color: NightPalette.dimText, fontSize: 15, lineHeight: 24, marginTop: 3 },
   textRTL: { textAlign: 'right', writingDirection: 'rtl' },
 });

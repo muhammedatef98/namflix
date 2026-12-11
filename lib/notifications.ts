@@ -51,27 +51,27 @@ const L = (en: string, ar: string, eg?: string): Localized => ({ en, ar, eg });
 
 const CONTENT: Record<'winddown' | 'bedtime' | 'morning', { title: Localized; body: Localized }> = {
   winddown: {
-    title: L('Bedtime is getting close', 'اقترب موعد نومك', 'ميعاد نومك قرّب'),
+    title: L('Bedtime is getting close', 'اقترب موعد نومك', 'ميعاد نومك قرب'),
     body: L(
       'Dim the lights and start slowing down. Namflix is ready when you are.',
-      'خفّف الإضاءة وابدأ بالتمهّل. نامفلكس جاهز متى شئت.',
-      'وطّي النور وابدأ تهدى. نامفلكس جاهز معاك.',
+      'خفف الإضاءة وابدأ بالتمهل. نامفلكس جاهز متى شئت.',
+      'وطي النور وابدأ تهدى. نامفلكس جاهز معاك.',
     ),
   },
   bedtime: {
     title: L('It’s your bedtime', 'حان موعد نومك', 'ده ميعاد نومك'),
     body: L(
       'Phone down, lights off. If sleep is slow tonight, Namflix is here.',
-      'ضع الهاتف جانبًا وأطفئ الضوء. وإن تأخّر النوم الليلة فنامفلكس هنا.',
-      'سيب الموبايل واطفي النور. ولو النوم اتأخّر الليلة، نامفلكس موجود.',
+      'ضع الهاتف جانبا وأطفئ الضوء. وإن تأخر النوم الليلة فنامفلكس هنا.',
+      'سيب الموبايل واطفي النور. ولو النوم اتأخر الليلة، نامفلكس موجود.',
     ),
   },
   morning: {
     title: L('How did you sleep?', 'كيف كان نومك؟', 'نمت إزاي؟'),
     body: L(
       'One tap tells Namflix which tools are working for you.',
-      'لمسة واحدة تُخبر نامفلكس أيّ الأدوات تنفعك.',
-      'لمسة واحدة بتعرّف نامفلكس إيه الأدوات اللي نافعة معاك.',
+      'لمسة واحدة تخبر نامفلكس أي الأدوات تنفعك.',
+      'لمسة واحدة بتعرف نامفلكس إيه الأدوات اللي نافعة معاك.',
     ),
   },
 };

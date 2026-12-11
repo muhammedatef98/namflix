@@ -33,7 +33,7 @@ export const RADIO_CHANNELS: RadioChannel[] = [
     title: { en: 'Sleep Radio', ar: 'راديو النوم' },
     subtitle: {
       en: 'Rolls through soft night sounds — set it and forget it',
-      ar: 'يتنقّل بين أصوات ليل هادئة — شغّله وانسَه',
+      ar: 'يتنقل بين أصوات ليل هادئة — شغّله وانسه',
     },
     trackIds: ['brown-deep', 'crickets-night', 'rain-tent', 'fire-camp', 'wind-steppe', 'waves-real'],
   },
@@ -52,7 +52,7 @@ export const RADIO_CHANNELS: RadioChannel[] = [
   {
     id: 'cozy',
     title: { en: 'Fireside', ar: 'بجوار النار' },
-    subtitle: { en: 'Crackling fire, crickets, the woods at night', ar: 'نار تتطقطق، صراصير، الغابة ليلًا' },
+    subtitle: { en: 'Crackling fire, crickets, the woods at night', ar: 'نار تتطقطق، صراصير، الغابة ليلا' },
     trackIds: ['fire-camp', 'fire-crackle', 'crickets-night', 'crickets-pine', 'owls-night'],
   },
 ];

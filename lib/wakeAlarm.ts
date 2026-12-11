@@ -17,13 +17,17 @@ export interface WakeAlarm {
   hour: number;
   minute: number;
   rampMin: number;
+  /** Which soft sound fades in (one of WAKE_SOUND_IDS). */
+  soundId: string;
 }
 
 export const RAMP_OPTIONS = [5, 10, 15] as const;
-export const DEFAULT_WAKE: WakeAlarm = { enabled: false, hour: 7, minute: 0, rampMin: 10 };
+export const WAKE_TRACK_ID = 'birds-spring';
+/** Gentle sounds offered for waking up; the first is the default. */
+export const WAKE_SOUND_IDS = ['birds-spring', 'rain-birds', 'brook-real', 'waves-real', 'fountain', 'crickets-pine'] as const;
+export const DEFAULT_WAKE: WakeAlarm = { enabled: false, hour: 7, minute: 0, rampMin: 10, soundId: WAKE_TRACK_ID };
 export const WAKE_NOTIFICATION_ID = 'wake-alarm';
 export const WAKE_SOUND_FILE = 'wake_chime.wav';
-export const WAKE_TRACK_ID = 'birds-spring';
 
 const KEY = 'namflix.wakeAlarm';
 const CHANNEL_ID = 'wake-alarm';
@@ -48,6 +52,7 @@ export function normalizeWake(raw: unknown): WakeAlarm {
     hour: int(r.hour, 0, 23, DEFAULT_WAKE.hour),
     minute: int(r.minute, 0, 59, DEFAULT_WAKE.minute),
     rampMin: (RAMP_OPTIONS as readonly number[]).includes(r.rampMin as number) ? (r.rampMin as number) : DEFAULT_WAKE.rampMin,
+    soundId: (WAKE_SOUND_IDS as readonly string[]).includes(r.soundId as string) ? (r.soundId as string) : DEFAULT_WAKE.soundId,
   };
 }
 
@@ -82,8 +87,8 @@ const COPY: { title: Localized; body: Localized } = {
   title: { en: 'Good morning', ar: 'صباح الخير', eg: 'صباح الخير' },
   body: {
     en: 'Take a slow breath and open your eyes. Log last night when you’re ready.',
-    ar: 'خُذ نفسًا بطيئًا وافتح عينيك. سجّل ليلتك حين تكون مستعدًا.',
-    eg: 'خد نفس هادي وافتح عينك. سجّل ليلتك لما تكون جاهز.',
+    ar: 'خذ نفسا بطيئا وافتح عينيك. سجل ليلتك حين تكون مستعدا.',
+    eg: 'خد نفس هادي وافتح عينك. سجل ليلتك لما تكون جاهز.',
   },
 };
 

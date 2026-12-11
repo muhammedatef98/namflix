@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
-import { Text, View, ScrollView, StyleSheet } from 'react-native';
+import { View, ScrollView, StyleSheet } from 'react-native';
+import { Text } from '@/components/AppText';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect } from 'expo-router';
@@ -173,7 +174,7 @@ export default function InsightsScreen() {
                   <View style={styles.nightText}>
                     <Text style={[styles.nightDate, isRTL && styles.textRTL]}>
                       {new Date(`${n.night}T12:00:00`).toLocaleDateString(
-                        lang === 'ar' ? 'ar-EG' : 'en-GB',
+                        lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB',
                         { weekday: 'long', day: 'numeric', month: 'long' },
                       )}
                     </Text>
@@ -199,7 +200,7 @@ const styles = StyleSheet.create({
   rowRTL: { flexDirection: 'row-reverse' },
   textRTL: { textAlign: 'right', writingDirection: 'rtl' },
   title: { fontSize: 26, fontFamily: FONT.bold, lineHeight: 38, color: NightPalette.textPrimary },
-  sub: { fontSize: 13, lineHeight: 21, color: NightPalette.dimText, marginTop: 4 },
+  sub: { fontSize: 15, lineHeight: 24, color: NightPalette.dimText, marginTop: 4 },
   section: {
     fontSize: 13,
     fontFamily: FONT.bold,

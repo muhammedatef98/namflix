@@ -1,4 +1,4 @@
-/** Siri & Shortcuts: "Play Namflix" opens the app on the last sound. iOS 18+. */
+/** Siri & Shortcuts: "Play Namflix" (last sound) and "Start sleep routine" (dim sleep screen). iOS 18+. */
 /** @type {import('@bacons/apple-targets/app.plugin').Config} */
 module.exports = {
   type: 'app-intent',

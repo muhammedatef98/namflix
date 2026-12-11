@@ -1,4 +1,5 @@
-import { Text, ScrollView, StyleSheet } from 'react-native';
+import { ScrollView, StyleSheet } from 'react-native';
+import { Text } from '@/components/AppText';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocale } from '@/contexts/LocaleContext';
@@ -97,7 +98,7 @@ const styles = StyleSheet.create({
   fill: { flex: 1 },
   content: { paddingHorizontal: 24, paddingTop: 20, paddingBottom: 24 },
   title: { fontSize: 26, fontFamily: FONT.light, color: NightPalette.textPrimary },
-  sub: { fontSize: 13, color: NightPalette.dimText, marginTop: 6, marginBottom: 10 },
+  sub: { fontSize: 15, color: NightPalette.dimText, marginTop: 6, marginBottom: 10, lineHeight: 24},
   groupHeading: {
     fontSize: 13,
     fontFamily: FONT.bold,

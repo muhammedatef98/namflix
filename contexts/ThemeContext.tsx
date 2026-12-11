@@ -27,7 +27,7 @@ export interface NightTheme {
 export const THEMES: NightTheme[] = [
   {
     id: 'ember',
-    label: { en: 'Ember', ar: 'جَمر' },
+    label: { en: 'Ember', ar: 'جمر' },
     accent: '#C24E1A',
     veil: '#FF6A1A',
     boost: 0,

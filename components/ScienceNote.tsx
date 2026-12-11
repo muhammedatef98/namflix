@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { View, Text, Pressable, StyleSheet, LayoutAnimation, Platform, UIManager } from 'react-native';
+import { View, Pressable, StyleSheet, LayoutAnimation, Platform, UIManager } from 'react-native';
+import { Text } from '@/components/AppText';
 import { useLocale } from '@/contexts/LocaleContext';
 import { NightPalette, FONT } from '@/constants/theme';
 

@@ -43,7 +43,7 @@ export const CATEGORY_LABEL: Record<MediaCategory, Localized> = {
   rain: { en: 'Rain & thunder', ar: 'المطر والرعد' },
   water: { en: 'Water & waves', ar: 'الماء والأمواج' },
   noise: { en: 'Steady noise', ar: 'ضوضاء ثابتة' },
-  cozy: { en: 'Night & nature', ar: 'ليلٌ وطبيعة' },
+  cozy: { en: 'Night & nature', ar: 'ليل وطبيعة' },
 };
 
 export interface SoundTrack {

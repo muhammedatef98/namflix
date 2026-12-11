@@ -1,4 +1,5 @@
-import { Text, View, ScrollView, StyleSheet } from 'react-native';
+import { View, ScrollView, StyleSheet } from 'react-native';
+import { Text } from '@/components/AppText';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocale } from '@/contexts/LocaleContext';
@@ -21,7 +22,7 @@ export default function BathScreen() {
   const [bed, setBed] = useStoredBedtime();
   const win = bathWindow(bed.hour * 60 + bed.minute);
 
-  const num = (s: string) => (ar ? arNum(s.replace('.', '٫')) : s);
+  const num = (s: string) => (ar ? arNum(s) : s);
   const range = `${formatClock(win.start, ar)} – ${formatClock(win.end, ar)}`;
   const facts = [
     {

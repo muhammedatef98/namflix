@@ -1,10 +1,11 @@
 /** Home invite to the one-minute sleep check, shown until it has been taken once. */
 import { useCallback, useState } from 'react';
-import { Text, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { Text } from '@/components/AppText';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useLocale } from '@/contexts/LocaleContext';
 import { useTheme } from '@/contexts/ThemeContext';
-import { NightPalette, FONT } from '@/constants/theme';
+import { NightPalette, FONT, SPACE } from '@/constants/theme';
 import { Chevron } from '@/components/Chevron';
 import { loadResults } from '@/lib/sleepCheck';
 
@@ -49,12 +50,12 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     backgroundColor: 'rgba(74,26,10,0.45)',
     padding: 16,
-    marginBottom: 14,
+    marginTop: SPACE.cardGap,
   },
   rowRTL: { flexDirection: 'row-reverse' },
   pressed: { opacity: 0.75 },
   text: { flex: 1 },
   title: { color: '#F2C9A6', fontSize: 15.5, fontFamily: FONT.medium, lineHeight: 23 },
-  sub: { color: NightPalette.dimText, fontSize: 12.5, lineHeight: 19, marginTop: 3 },
+  sub: { color: NightPalette.dimText, fontSize: 15, lineHeight: 24, marginTop: 3 },
   rtl: { textAlign: 'right', writingDirection: 'rtl' },
 });

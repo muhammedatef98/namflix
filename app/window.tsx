@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
-import { Text, View, Pressable, ScrollView, StyleSheet } from 'react-native';
+import { View, Pressable, ScrollView, StyleSheet } from 'react-native';
+import { Text } from '@/components/AppText';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { saveBedtime } from '@/lib/bedtime';
@@ -174,7 +175,7 @@ const styles = StyleSheet.create({
   rowRTL: { flexDirection: 'row-reverse' },
   textRTL: { textAlign: 'right', writingDirection: 'rtl' },
   title: { fontSize: 26, fontFamily: FONT.bold, lineHeight: 38, color: NightPalette.textPrimary },
-  sub: { fontSize: 13, lineHeight: 21, color: NightPalette.dimText, marginTop: 4 },
+  sub: { fontSize: 15, lineHeight: 24, color: NightPalette.dimText, marginTop: 4 },
   q: {
     fontSize: 14,
     fontFamily: FONT.medium,
@@ -208,7 +209,7 @@ const styles = StyleSheet.create({
   timeCaption: { color: NightPalette.dimText, fontSize: 11, lineHeight: 17, textAlign: 'center' },
   timeValue: { fontSize: 24, fontFamily: FONT.bold, lineHeight: 34, textAlign: 'center', marginTop: 2 },
   timeArrow: { color: NightPalette.dimText, fontSize: 18 },
-  resultNote: { color: '#E0B896', fontSize: 12, lineHeight: 19, marginTop: 12, textAlign: 'center' },
+  resultNote: { color: '#E0B896', fontSize: 15, lineHeight: 24, marginTop: 12, textAlign: 'center' },
   rulesTitle: {
     fontSize: 13,
     fontFamily: FONT.bold,

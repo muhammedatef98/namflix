@@ -1,23 +1,33 @@
+import { setClockFormat } from '@/lib/timeFormat';
 import { sleepEfficiency, efficiencyBand, averageEfficiency } from '@/lib/sleepDiary';
 import { caffeineCutoff, CAFFEINE_MARGIN_H } from '@/lib/caffeine';
 import { PACES } from '@/lib/breathPace';
 import { formatClock, formatHour, formatDuration, arNum } from '@/lib/clock';
 
 describe('clock formatting', () => {
+  beforeEach(() => setClockFormat('12'));
+
+  it('uses a 24-hour clock when chosen', async () => {
+    await setClockFormat('24');
+    expect(formatClock(23 * 60 + 30, false)).toBe('23:30');
+    expect(formatClock(7 * 60 + 5, true)).toBe('07:05');
+    expect(formatHour(0, false)).toBe('00:00');
+  });
+
   it('formats minute-of-day in both languages and wraps midnight', () => {
     expect(formatClock(23 * 60 + 30, false)).toBe('11:30 PM');
     expect(formatClock(-30, false)).toBe('11:30 PM');
-    expect(formatClock(7 * 60, true)).toBe('٧:٠٠ ص');
+    expect(formatClock(7 * 60, true)).toBe('7:00 ص');
   });
 
   it('formats whole hours and durations', () => {
     expect(formatHour(0, false)).toBe('12 AM');
-    expect(formatHour(23, true)).toBe('١١ م');
+    expect(formatHour(23, true)).toBe('11 م');
     expect(formatDuration(440, false)).toBe('7h 20m');
-    expect(formatDuration(440, true)).toBe('٧ س ٢٠ د');
+    expect(formatDuration(440, true)).toBe('7 س 20 د');
     expect(formatDuration(480, false)).toBe('8h');
-    expect(formatDuration(480, true)).toBe('٨ س');
-    expect(arNum(':05')).toBe(':٠٥');
+    expect(formatDuration(480, true)).toBe('8 س');
+    expect(arNum(':05')).toBe(':05');
   });
 });
 

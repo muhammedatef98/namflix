@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
-import { Text, View, Pressable, StyleSheet } from 'react-native';
+import { View, Pressable, StyleSheet } from 'react-native';
+import { Text } from '@/components/AppText';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
@@ -24,17 +25,17 @@ const KEEP_AWAKE_TAG = 'namflix-autogenic';
 // The classic Schultz sequence: heaviness → warmth → heart → breath →
 // belly → cool forehead. Each phrase is repeated inwardly, slowly.
 const CUES: Localized[] = [
-  { en: 'Repeat inwardly, slowly: “My right arm is heavy.”', ar: 'ردّد في داخلك ببطء: «ذراعي اليمنى ثقيلة.»', eg: 'قول جوّاك بالراحة: «دراعي اليمين تقيل.»' },
-  { en: '“My left arm is heavy. Both arms are heavy.”', ar: '«ذراعي اليسرى ثقيلة. كلتا ذراعيّ ثقيلتان.»', eg: '«دراعي الشمال تقيل. الدراعين الاتنين تقال.»' },
-  { en: '“My legs are heavy. My whole body is pleasantly heavy.”', ar: '«ساقاي ثقيلتان. جسدي كلّه ثقيل ثقلًا مريحًا.»', eg: '«رجليا تقال. جسمي كله تقيل تقل مريح.»' },
+  { en: 'Repeat inwardly, slowly: “My right arm is heavy.”', ar: 'ردد في داخلك ببطء: «ذراعي اليمنى ثقيلة.»', eg: 'قول جواك بالراحة: «دراعي اليمين تقيل.»' },
+  { en: '“My left arm is heavy. Both arms are heavy.”', ar: '«ذراعي اليسرى ثقيلة. كلتا ذراعي ثقيلتان.»', eg: '«دراعي الشمال تقيل. الدراعين الاتنين تقال.»' },
+  { en: '“My legs are heavy. My whole body is pleasantly heavy.”', ar: '«ساقاي ثقيلتان. جسدي كله ثقيل ثقلا مريحا.»', eg: '«رجليا تقال. جسمي كله تقيل تقل مريح.»' },
   { en: '“My right arm is warm.”', ar: '«ذراعي اليمنى دافئة.»', eg: '«دراعي اليمين دافي.»' },
-  { en: '“My left arm is warm. Warmth flows through both arms.”', ar: '«ذراعي اليسرى دافئة. الدفء يسري في ذراعيّ.»', eg: '«دراعي الشمال دافي. الدفا ماشي في دراعاتي.»' },
-  { en: '“My legs are warm. My whole body is warm and soft.”', ar: '«ساقاي دافئتان. جسدي كلّه دافئ رخوٌ.»', eg: '«رجليا دافيين. جسمي كله دافي ومرتخي.»' },
+  { en: '“My left arm is warm. Warmth flows through both arms.”', ar: '«ذراعي اليسرى دافئة. الدفء يسري في ذراعي.»', eg: '«دراعي الشمال دافي. الدفا ماشي في دراعاتي.»' },
+  { en: '“My legs are warm. My whole body is warm and soft.”', ar: '«ساقاي دافئتان. جسدي كله دافئ رخو.»', eg: '«رجليا دافيين. جسمي كله دافي ومرتخي.»' },
   { en: '“My heartbeat is calm and regular.”', ar: '«نبض قلبي هادئ منتظم.»', eg: '«دقات قلبي هادية ومنتظمة.»' },
-  { en: '“My breathing is calm. It breathes me.”', ar: '«تنفّسي هادئ. يتنفّس من تلقاء نفسه.»', eg: '«نفَسي هادي. بيتنفّس لوحده.»' },
-  { en: '“My belly is soft and warm.”', ar: '«بطني ليّن دافئ.»', eg: '«بطني طرية ودافية.»' },
+  { en: '“My breathing is calm. It breathes me.”', ar: '«تنفسي هادئ. يتنفس من تلقاء نفسه.»', eg: '«نفسي هادي. بيتنفس لوحده.»' },
+  { en: '“My belly is soft and warm.”', ar: '«بطني لين دافئ.»', eg: '«بطني طرية ودافية.»' },
   { en: '“My forehead is pleasantly cool.”', ar: '«جبيني بارد برودة لطيفة.»', eg: '«جبهتي ساقعة سقعة لطيفة.»' },
-  { en: 'Heavy, warm, calm, cool. Rest inside these words.', ar: 'ثقيل، دافئ، هادئ، بارد. استرِح داخل هذه الكلمات.', eg: 'تقيل، دافي، هادي، ساقع. ارتاح جوّه الكلام ده.' },
+  { en: 'Heavy, warm, calm, cool. Rest inside these words.', ar: 'ثقيل، دافئ، هادئ، بارد. استرح داخل هذه الكلمات.', eg: 'تقيل، دافي، هادي، ساقع. ارتاح جوه الكلام ده.' },
 ];
 
 export default function AutogenicScreen() {

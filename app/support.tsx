@@ -5,7 +5,8 @@
  * the App Store plans reads as steering around in-app purchase. Here it is
  * framed as what it is — a tip that grants nothing.
  */
-import { View, Text, Pressable, ScrollView, StyleSheet, Alert } from 'react-native';
+import { View, Pressable, ScrollView, StyleSheet, Alert } from 'react-native';
+import { Text } from '@/components/AppText';
 import Svg, { Path } from 'react-native-svg';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -109,7 +110,7 @@ const styles = StyleSheet.create({
     padding: 18,
   },
   cardTitle: { color: '#F2C9A6', fontSize: 13, fontFamily: FONT.medium, lineHeight: 20 },
-  cardBody: { color: NightPalette.dimText, fontSize: 13, lineHeight: 22, marginTop: 8 },
+  cardBody: { color: NightPalette.dimText, fontSize: 15, lineHeight: 24, marginTop: 8 },
 
   cta: { borderRadius: 999, paddingVertical: 15, alignItems: 'center', marginTop: 26 },
   ctaText: { color: NightPalette.voidBlack, fontSize: 15, fontFamily: FONT.bold, lineHeight: 22 },
@@ -117,6 +118,6 @@ const styles = StyleSheet.create({
   hint: { color: NightPalette.dimText, fontSize: 12, lineHeight: 19, marginTop: 10, textAlign: 'center' },
 
   note: { marginTop: 26, borderRadius: 14, borderWidth: 1, padding: 14 },
-  noteText: { color: NightPalette.dimText, fontSize: 12, lineHeight: 20 },
+  noteText: { color: NightPalette.dimText, fontSize: 15, lineHeight: 24 },
   soft: { color: NightPalette.dimText, fontSize: 12, lineHeight: 20, marginTop: 16, opacity: 0.85 },
 });

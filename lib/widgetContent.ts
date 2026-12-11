@@ -37,5 +37,5 @@ export async function loadWidgetContent(): Promise<WidgetContent> {
     AsyncStorage.getItem('namflix.lang').catch(() => null),
     AsyncStorage.getItem('namflix.arabicStyle').catch(() => null),
   ]);
-  return buildWidgetContent(trackId, lang === 'en' ? 'en' : 'ar', style === 'eg' ? 'eg' : 'fusha');
+  return buildWidgetContent(trackId, lang === 'en' ? 'en' : 'ar', style === 'fusha' ? 'fusha' : 'eg');
 }

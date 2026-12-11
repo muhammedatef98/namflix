@@ -3,10 +3,10 @@ import { EG_STRINGS } from '@/lib/i18n.eg';
 
 describe('Arabic style (Fusha / Egyptian)', () => {
   it('uses Fusha by default and the Egyptian line when chosen', () => {
-    const v = { en: 'Hi', ar: 'مرحبًا', eg: 'أهلًا' };
-    expect(pick(v, 'ar')).toBe('مرحبًا');
-    expect(pick(v, 'ar', 'fusha')).toBe('مرحبًا');
-    expect(pick(v, 'ar', 'eg')).toBe('أهلًا');
+    const v = { en: 'Hi', ar: 'مرحبا', eg: 'أهلا' };
+    expect(pick(v, 'ar')).toBe('مرحبا');
+    expect(pick(v, 'ar', 'fusha')).toBe('مرحبا');
+    expect(pick(v, 'ar', 'eg')).toBe('أهلا');
     expect(pick(v, 'en', 'eg')).toBe('Hi');
   });
 

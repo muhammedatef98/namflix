@@ -2,7 +2,8 @@
  * Seven little columns, one per night: height = sleep efficiency, colour =
  * how the morning felt. Empty nights stay as a faint dot — no red, no guilt.
  */
-import { View, Text, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
+import { Text } from '@/components/AppText';
 import { useLocale } from '@/contexts/LocaleContext';
 import { useTheme } from '@/contexts/ThemeContext';
 import { NightPalette, FONT } from '@/constants/theme';
@@ -17,7 +18,7 @@ function weekday(key: string, lang: string): string {
   // The night belongs to its evening; label it by the morning after.
   const morning = new Date(y, m - 1, d + 1);
   try {
-    return morning.toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-US', { weekday: 'narrow' });
+    return morning.toLocaleDateString(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US', { weekday: 'narrow' });
   } catch {
     return String(morning.getDate());
   }

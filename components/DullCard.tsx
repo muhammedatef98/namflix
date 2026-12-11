@@ -1,10 +1,11 @@
-import { View, Text, Pressable, StyleSheet } from 'react-native';
-import Svg, { Path, Rect } from 'react-native-svg';
+import { View, Pressable, StyleSheet } from 'react-native';
+import { Text } from '@/components/AppText';
 import { useLocale } from '@/contexts/LocaleContext';
 import { useFeatureGate } from '@/hooks/useFeatureGate';
 import { NightPalette } from '@/constants/theme';
 import { ScienceNote } from '@/components/ScienceNote';
 import type { DullActivity } from '@/lib/dullContent';
+import { PremiumBadge } from '@/components/PremiumBadge';
 
 /**
  * One wind-down activity in the Boring-on-Purpose hub. Routes to its own
@@ -38,16 +39,7 @@ export function DullCard({ item }: { item: DullActivity }) {
         </View>
         {locked && (
           <View style={styles.lock}>
-            <Svg width={13} height={13} viewBox="0 0 24 24">
-              <Path
-                d="M7 10 V7 a5 5 0 0 1 10 0 V10"
-                stroke={NightPalette.dimText}
-                strokeWidth={2.2}
-                strokeLinecap="round"
-                fill="none"
-              />
-              <Rect x="5" y="10" width="14" height="10" rx="2.5" fill={NightPalette.dimText} />
-            </Svg>
+            <PremiumBadge compact />
           </View>
         )}
       </Pressable>
@@ -73,9 +65,9 @@ const styles = StyleSheet.create({
   glyph: { width: 34, alignItems: 'center', marginHorizontal: 14 },
   glyphText: { color: NightPalette.amber, fontSize: 20 },
   text: { flex: 1 },
-  lock: { marginStart: 12, opacity: 0.9 },
+  lock: { marginStart: 12 },
   title: { fontSize: 16, color: NightPalette.textPrimary },
-  subtitle: { fontSize: 12, color: NightPalette.dimText, marginTop: 3, lineHeight: 17 },
+  subtitle: { fontSize: 15, color: NightPalette.dimText, marginTop: 3, lineHeight: 24 },
   textRTL: { textAlign: 'right', writingDirection: 'rtl' },
   notePad: { paddingHorizontal: 18, paddingBottom: 16 },
 });

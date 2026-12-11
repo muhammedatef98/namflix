@@ -1,17 +1,17 @@
 /**
  * Settings hub: sleep reminders (local notifications), offline downloads
- * management, and an on-device diagnostics log. Everything here is on-device —
+ * management. Everything here is on-device —
  * no account, nothing uploaded.
  */
 import { useEffect, useState, useCallback } from 'react';
 import {
   View,
-  Text,
   Pressable,
   ScrollView,
   StyleSheet,
   Alert,
 } from 'react-native';
+import { Text } from '@/components/AppText';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
@@ -24,18 +24,16 @@ import { ReminderSettings } from '@/components/ReminderSettings';
 import { AnalyticsSettings } from '@/components/AnalyticsSettings';
 import { HealthSettings } from '@/components/HealthSettings';
 import { WakeAlarmSettings } from '@/components/WakeAlarmSettings';
+import { TextSizeSetting } from '@/components/TextSizeSetting';
+import { LanguagePill, ArabicStyleSetting, ClockFormatPill } from '@/components/LanguageToggle';
 import { downloadedIds, removeDownload, clearAllDownloads } from '@/lib/offlineAudio';
-import { getErrors, clearErrors, type ErrorEntry } from '@/lib/errorLog';
 
 export default function SettingsScreen() {
   const { t, tc, isRTL } = useLocale();
   const [downloads, setDownloads] = useState<string[]>([]);
-  const [errors, setErrors] = useState<ErrorEntry[]>([]);
 
   const refresh = useCallback(async () => {
-    const [d, e] = await Promise.all([downloadedIds(), getErrors()]);
-    setDownloads(d);
-    setErrors(e);
+    setDownloads(await downloadedIds());
   }, []);
 
   useEffect(() => {
@@ -62,11 +60,6 @@ export default function SettingsScreen() {
     ]);
   };
 
-  const onClearErrors = async () => {
-    await clearErrors();
-    setErrors([]);
-  };
-
   return (
     <LinearGradient colors={[NightPalette.deepEmber, NightPalette.voidBlack]} style={styles.fill}>
       <StarField />
@@ -76,6 +69,19 @@ export default function SettingsScreen() {
         </View>
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scroll}>
           <Text style={[styles.title, isRTL && styles.rtl]}>{t('settingsTitle')}</Text>
+
+          {/* Language — EN | AR, and (Arabic only) Egyptian or Fusha */}
+          <View style={[styles.langRow, isRTL && styles.rowRTL]}>
+            <Text style={[styles.section, styles.langHeading, isRTL && styles.rtl]}>{t('languageLabel')}</Text>
+            <LanguagePill />
+          </View>
+          <ArabicStyleSetting />
+          <View style={[styles.langRow, styles.clockRow, isRTL && styles.rowRTL]}>
+            <Text style={[styles.section, styles.langHeading, isRTL && styles.rtl]}>{t('clockFormatLabel')}</Text>
+            <ClockFormatPill />
+          </View>
+          <Text style={[styles.section, styles.textSizeHeading, isRTL && styles.rtl]}>{t('textSizeLabel')}</Text>
+          <TextSizeSetting />
 
           {/* Reminders */}
           <Text style={[styles.section, isRTL && styles.rtl]}>{t('remindersTitle')}</Text>
@@ -111,24 +117,6 @@ export default function SettingsScreen() {
             </View>
           )}
 
-          {/* Diagnostics */}
-          <Text style={[styles.section, isRTL && styles.rtl]}>{t('diagnosticsTitle')}</Text>
-          <Text style={[styles.sectionSub, isRTL && styles.rtl]}>{t('diagnosticsSub')}</Text>
-          {errors.length === 0 ? (
-            <Text style={[styles.empty, isRTL && styles.rtl]}>{t('diagnosticsEmpty')}</Text>
-          ) : (
-            <View style={styles.card}>
-              {errors.slice(0, 6).map((e, i) => (
-                <View key={`${e.at}-${i}`} style={styles.errorRow}>
-                  <Text style={styles.errorWhen}>{e.at.slice(0, 19).replace('T', ' ')}</Text>
-                  <Text style={styles.errorMsg} numberOfLines={2}>{e.message}</Text>
-                </View>
-              ))}
-              <Pressable onPress={onClearErrors} style={styles.clearBtn} accessibilityRole="button">
-                <Text style={styles.clearText}>{t('diagnosticsClear')}</Text>
-              </Pressable>
-            </View>
-          )}
         </ScrollView>
       </SafeAreaView>
     </LinearGradient>
@@ -136,13 +124,17 @@ export default function SettingsScreen() {
 }
 
 const styles = StyleSheet.create({
+  langRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginTop: 8 },
+  clockRow: { marginTop: 18 },
+  textSizeHeading: { marginTop: 22, marginBottom: 0 },
+  langHeading: { marginTop: 0, marginBottom: 0, flexShrink: 1 },
   fill: { flex: 1 },
   topRow: { paddingHorizontal: 20, paddingTop: 6, flexDirection: 'row' },
   rowRTL: { flexDirection: 'row-reverse' },
   scroll: { paddingHorizontal: 24, paddingBottom: 48, paddingTop: 8 },
   title: { color: '#F2C9A6', fontSize: 28, fontFamily: FONT.bold, lineHeight: 40, marginBottom: 8 },
   section: { color: '#F2C9A6', fontSize: 15, fontFamily: FONT.medium, marginTop: 28, lineHeight: 22 },
-  sectionSub: { color: NightPalette.dimText, fontSize: 12, lineHeight: 19, marginTop: 4, marginBottom: 12 },
+  sectionSub: { color: NightPalette.dimText, fontSize: 15, lineHeight: 24, marginTop: 4, marginBottom: 12 },
   empty: { color: NightPalette.dimText, fontSize: 13, lineHeight: 20, marginTop: 4, opacity: 0.8 },
   card: {
     borderRadius: 16,
@@ -163,8 +155,5 @@ const styles = StyleSheet.create({
   removeText: { color: '#D96A5A', fontSize: 13, lineHeight: 20 },
   clearBtn: { marginTop: 10, paddingTop: 12, borderTopWidth: 1, borderTopColor: 'rgba(140,42,18,0.2)', alignItems: 'center' },
   clearText: { color: '#D96A5A', fontSize: 13, lineHeight: 20 },
-  errorRow: { paddingVertical: 8, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: 'rgba(140,42,18,0.2)' },
-  errorWhen: { color: NightPalette.dimText, fontSize: 11, lineHeight: 16 },
-  errorMsg: { color: '#D99C6E', fontSize: 12, lineHeight: 18, marginTop: 2 },
   rtl: { textAlign: 'right', writingDirection: 'rtl' },
 });
