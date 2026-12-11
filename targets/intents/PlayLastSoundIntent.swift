@@ -28,6 +28,15 @@ struct NamflixShortcuts: AppShortcutsProvider {
       shortTitle: "Play last sound",
       systemImageName: "moon.zzz.fill"
     )
+    AppShortcut(
+      intent: StartSleepRoutineIntent(),
+      phrases: [
+        "Start sleep routine in \(.applicationName)",
+        "Sleep mode in \(.applicationName)",
+      ],
+      shortTitle: "Start sleep routine",
+      systemImageName: "bed.double.fill"
+    )
   }
 }
 

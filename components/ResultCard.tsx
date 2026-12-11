@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { Text, View, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
+import { Text } from '@/components/AppText';
 import { NightPalette, FONT, KICKER_TRACKING } from '@/constants/theme';
 
 type Props = {

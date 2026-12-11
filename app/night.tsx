@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Text, View, Pressable, StyleSheet } from 'react-native';
+import { View, Pressable, StyleSheet } from 'react-native';
+import { Text } from '@/components/AppText';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import Animated, {
   Easing,
@@ -39,6 +40,9 @@ const FALLBACK_TRACK = 'rain-soft';
 
 export default function NightScreen() {
   const router = useRouter();
+  // Arrived from "Turn on sleep mode": say so once, quietly, above the hint.
+  const { sleepMode } = useLocalSearchParams<{ sleepMode?: string }>();
+  const fromSleepMode = sleepMode === '1';
   const { t, tc, isRTL } = useLocale();
   const playback = usePlayback();
   const mixer = useMixer();
@@ -118,7 +122,12 @@ export default function NightScreen() {
           <BackButton />
 
           <View style={styles.center} pointerEvents="box-none">
-            <Text style={[styles.hint, isRTL && styles.rtl]}>{t('nightBreatheHint')}</Text>
+            {fromSleepMode && (
+              <Text style={[styles.sleepOn, isRTL && styles.rtl]}>{t('sleepModeOn')}</Text>
+            )}
+            <Text style={[styles.hint, fromSleepMode && styles.hintAfterSleepOn, isRTL && styles.rtl]}>
+              {t('nightBreatheHint')}
+            </Text>
           </View>
 
           <View style={styles.bottom} pointerEvents="box-none">
@@ -150,6 +159,7 @@ export default function NightScreen() {
 // Colours are dimmer and redder than the rest of the app on purpose: this
 // screen is meant to be looked at with dark-adapted eyes.
 const DIM = 'rgba(176,74,40,0.55)';
+const HINT = 'rgba(214,110,70,0.9)';
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: '#000' },
@@ -157,7 +167,11 @@ const styles = StyleSheet.create({
   glowWrap: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center' },
   glow: { width: 260, height: 260, borderRadius: 130, backgroundColor: '#B2451C' },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 40 },
-  hint: { color: DIM, fontSize: 13, lineHeight: 20, textAlign: 'center', marginTop: 200 },
+  // The one sentence on this screen: larger and clearer (4.5:1) than the
+  // controls, but still a dim ember red so dark-adapted eyes stay at ease.
+  hint: { color: HINT, fontSize: 20, lineHeight: 32, fontFamily: FONT.regular, textAlign: 'center', marginTop: 200 },
+  sleepOn: { color: HINT, fontSize: 16, lineHeight: 26, fontFamily: FONT.medium, textAlign: 'center', marginTop: 200 },
+  hintAfterSleepOn: { marginTop: 10 },
   bottom: { alignItems: 'center', paddingBottom: 36, paddingHorizontal: 32, gap: 14 },
   now: { color: DIM, fontSize: 13, lineHeight: 20, fontFamily: FONT.medium },
   playBtn: {

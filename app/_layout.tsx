@@ -20,7 +20,7 @@ import { PremiumProvider, usePremium } from '@/contexts/PremiumContext';
 import { FavoritesProvider } from '@/contexts/FavoritesContext';
 import { PlaybackProvider } from '@/contexts/PlaybackContext';
 import { MixerProvider } from '@/contexts/MixerContext';
-import { LocaleProvider, useLocale } from '@/contexts/LocaleContext';
+import { LocaleProvider, LocaleTransition, useLocale } from '@/contexts/LocaleContext';
 import { WarmthOverlay } from '@/components/WarmthOverlay';
 import { WakeAlarmRunner } from '@/components/WakeAlarmRunner';
 import { SplashLogo } from '@/components/SplashLogo';
@@ -29,6 +29,8 @@ import { initNotificationHandler, rescheduleReminders } from '@/lib/notification
 import { reconcileDownloads } from '@/lib/offlineAudio';
 import { recordAppUse } from '@/lib/rating';
 import { initAnalytics } from '@/lib/analytics';
+import { loadClockFormat } from '@/lib/timeFormat';
+import { loadTextScale } from '@/lib/textScale';
 import { NightPalette } from '@/constants/theme';
 
 // Foreground notification presentation + offline-download index reconcile,
@@ -39,6 +41,8 @@ void reconcileDownloads();
 void recordAppUse();
 // Anonymous usage counts (off without a key, in dev, or when the person opts out).
 void initAnalytics();
+void loadClockFormat();
+void loadTextScale();
 
 // Set once the launch offer has been shown on entry, so it never interrupts
 // again on later launches.
@@ -139,7 +143,9 @@ function AppTree() {
               <PlaybackProvider>
                 <MixerProvider>
                   <StatusBar style="light" />
-                  <RootNavigator />
+                  <LocaleTransition>
+                    <RootNavigator />
+                  </LocaleTransition>
                   <WarmthOverlay />
                   <WakeAlarmRunner />
                   {!splashDone && <SplashLogo onDone={() => setSplashDone(true)} />}

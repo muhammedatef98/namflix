@@ -4,7 +4,8 @@
  * bedtime. Dismissed with a tap.
  */
 import { useEffect, useRef } from 'react';
-import { Text, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { Text } from '@/components/AppText';
 import Animated, { FadeIn, FadeOut, ZoomIn } from 'react-native-reanimated';
 import * as Haptics from 'expo-haptics';
 import { useLocale } from '@/contexts/LocaleContext';
@@ -76,7 +77,7 @@ const styles = StyleSheet.create({
   },
   glow: { position: 'absolute', top: -80, width: 220, height: 160, borderRadius: 110, opacity: 0.18 },
   title: { color: '#F2C9A6', fontSize: 24, fontFamily: FONT.bold, lineHeight: 34, textAlign: 'center' },
-  body: { color: NightPalette.textPrimary, opacity: 0.85, fontSize: 14.5, lineHeight: 23, textAlign: 'center' },
+  body: { color: NightPalette.textPrimary, opacity: 0.85, fontSize: 15, lineHeight: 24, textAlign: 'center' },
   rtl: { writingDirection: 'rtl' },
   count: { fontSize: 64, lineHeight: 74, fontFamily: FONT.bold },
   brand: { marginTop: 10, color: NightPalette.dimText, fontSize: 12, lineHeight: 18, letterSpacing: 0.4 },

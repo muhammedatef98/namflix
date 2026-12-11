@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { View, Text, Pressable, ScrollView, StyleSheet } from 'react-native';
+import { View, Pressable, ScrollView, StyleSheet } from 'react-native';
+import { Text } from '@/components/AppText';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Animated, { FadeIn } from 'react-native-reanimated';
@@ -110,7 +111,7 @@ const styles = StyleSheet.create({
   pressed: { opacity: 0.7 },
   content: { paddingHorizontal: 24, paddingTop: 8, paddingBottom: 32 },
   title: { fontSize: 26, fontFamily: FONT.light, color: NightPalette.textPrimary, lineHeight: 36 },
-  sub: { fontSize: 14, color: NightPalette.dimText, marginTop: 6, marginBottom: 18, lineHeight: 22 },
+  sub: { fontSize: 15, color: NightPalette.dimText, marginTop: 6, marginBottom: 18, lineHeight: 24 },
   reader: { paddingHorizontal: 28, paddingTop: 12, paddingBottom: 80 },
   storyTitle: { fontSize: 24, fontFamily: FONT.bold, lineHeight: 36, marginBottom: 24 },
   para: { color: NightPalette.textPrimary, fontFamily: FONT.regular, marginBottom: 22, opacity: 0.92 },

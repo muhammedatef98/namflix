@@ -12,7 +12,7 @@ export const NightPalette = {
   surface: '#241109',
   amber: '#C24E1A', // primary accent
   warmRed: '#8C2A12',
-  dimText: '#7A4A33',
+  dimText: '#B98463', // secondary text — 4.5:1+ on every surface (was #7A4A33, ~2.5:1)
   textPrimary: '#D98B5A', // warm, never white
 } as const;
 
@@ -48,4 +48,14 @@ export const KICKER_TRACKING = { letterSpacing: 1.2, textTransform: 'uppercase' 
 export const WORDMARK = {
   regular: 'Fraunces_500Medium',
   bold: 'Fraunces_600SemiBold',
+} as const;
+
+/**
+ * Spacing tokens. `cardGap` is the one gap between stacked cards on a screen,
+ * so nothing ever sits flush against the card above it. `touch` is the
+ * minimum tappable size (Apple HIG / Material: 44pt).
+ */
+export const SPACE = {
+  cardGap: 14,
+  touch: 44,
 } as const;

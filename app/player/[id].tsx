@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { View, Text, Pressable, StyleSheet, ActivityIndicator } from 'react-native';
+import { View, Pressable, StyleSheet, ActivityIndicator } from 'react-native';
+import { Text } from '@/components/AppText';
 import Slider from '@react-native-community/slider';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -338,7 +339,7 @@ const styles = StyleSheet.create({
   body: { flex: 1, paddingHorizontal: 28, justifyContent: 'center' },
   head: { alignItems: 'center' },
   title: { color: '#F2C9A6', fontSize: 28, fontFamily: FONT.bold, lineHeight: 40, textAlign: 'center' },
-  subtitle: { color: NightPalette.dimText, fontSize: 14, marginTop: 6, lineHeight: 22, textAlign: 'center' },
+  subtitle: { color: NightPalette.dimText, fontSize: 15, marginTop: 6, lineHeight: 24, textAlign: 'center' },
   tipArea: { minHeight: 72, justifyContent: 'center', marginTop: 20, marginBottom: 6 },
   tip: { color: NightPalette.textPrimary, fontSize: 17, lineHeight: 28, fontFamily: FONT.medium, textAlign: 'center' },
   rtl: { textAlign: 'right', writingDirection: 'rtl' },

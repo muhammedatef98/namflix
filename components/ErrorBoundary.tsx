@@ -1,5 +1,6 @@
 import { Component, type ReactNode } from 'react';
-import { View, Text, Pressable, StyleSheet } from 'react-native';
+import { View, Pressable, StyleSheet } from 'react-native';
+import { Text } from '@/components/AppText';
 import { NightPalette, FONT } from '@/constants/theme';
 import { logError } from '@/lib/errorLog';
 
@@ -39,12 +40,12 @@ export class ErrorBoundary extends Component<Props, State> {
       <View style={styles.fill}>
         <View style={styles.card}>
           <Text style={styles.title}>Something interrupted the calm</Text>
-          <Text style={styles.titleAr}>حدث خطأٌ غير متوقَّع</Text>
+          <Text style={styles.titleAr}>حدث خطأ غير متوقع</Text>
           <Text style={styles.body}>
             The screen hit an unexpected error. Your sounds and settings are safe.
           </Text>
           <Text style={styles.bodyAr}>
-            واجهت الشاشة خطأً غير متوقَّع. أصواتك وإعداداتك محفوظة.
+            واجهت الشاشة خطأ غير متوقع. أصواتك وإعداداتك محفوظة.
           </Text>
           <Pressable
             onPress={this.reset}
@@ -71,8 +72,8 @@ const styles = StyleSheet.create({
   card: { alignItems: 'center', gap: 10, maxWidth: 340 },
   title: { color: '#F2C9A6', fontSize: 20, fontFamily: FONT.bold, textAlign: 'center', lineHeight: 28 },
   titleAr: { color: '#F2C9A6', fontSize: 17, textAlign: 'center', lineHeight: 26, writingDirection: 'rtl' },
-  body: { color: NightPalette.dimText, fontSize: 13, textAlign: 'center', lineHeight: 20, marginTop: 6 },
-  bodyAr: { color: NightPalette.dimText, fontSize: 13, textAlign: 'center', lineHeight: 22, writingDirection: 'rtl' },
+  body: { color: NightPalette.dimText, fontSize: 15, textAlign: 'center', lineHeight: 24, marginTop: 6 },
+  bodyAr: { color: NightPalette.dimText, fontSize: 15, textAlign: 'center', lineHeight: 24, writingDirection: 'rtl' },
   btn: {
     marginTop: 18,
     backgroundColor: NightPalette.amber,

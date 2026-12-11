@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react';
 import {
   View,
-  Text,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -11,6 +10,7 @@ import {
   KeyboardAvoidingView,
   Keyboard,
 } from 'react-native';
+import { Text } from '@/components/AppText';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocale } from '@/contexts/LocaleContext';
@@ -331,7 +331,7 @@ const styles = StyleSheet.create({
   content: { paddingHorizontal: 24, paddingBottom: 36 },
   head: { alignItems: 'center', marginTop: 8, marginBottom: 22 },
   title: { fontSize: 28, fontFamily: FONT.bold, color: '#F2C9A6', lineHeight: 40, marginTop: 12 },
-  sub: { fontSize: 14, lineHeight: 22, color: NightPalette.dimText, textAlign: 'center', marginTop: 8, maxWidth: 320 },
+  sub: { fontSize: 15, lineHeight: 24, color: NightPalette.dimText, textAlign: 'center', marginTop: 8, maxWidth: 320 },
   rtl: { textAlign: 'right', writingDirection: 'rtl' },
   rowRTL: { flexDirection: 'row-reverse' },
   lockBanner: {
@@ -400,9 +400,9 @@ const styles = StyleSheet.create({
   priceRow: { color: NightPalette.textPrimary },
   price: { color: '#F2C9A6', fontSize: 22, fontFamily: FONT.bold },
   per: { color: NightPalette.dimText, fontSize: 13 },
-  planNote: { color: NightPalette.dimText, fontSize: 12, lineHeight: 18, marginTop: 6 },
+  planNote: { color: NightPalette.dimText, fontSize: 15, lineHeight: 24, marginTop: 6 },
   nameWrap: { flexDirection: 'row', alignItems: 'center', gap: 8, flexShrink: 1 },
-  trialNote: { fontSize: 13, fontFamily: FONT.medium, lineHeight: 20, marginTop: 8 },
+  trialNote: { fontSize: 15, fontFamily: FONT.medium, lineHeight: 24, marginTop: 8 },
   cta: { borderRadius: 999, paddingVertical: 15, alignItems: 'center', marginTop: 18 },
   ctaText: { color: NightPalette.voidBlack, fontSize: 15, fontFamily: FONT.bold, lineHeight: 22 },
   ctaBusy: { opacity: 0.92 },

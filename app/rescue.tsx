@@ -1,5 +1,6 @@
 import { useState, useCallback } from 'react';
-import { Text, View, Pressable, StyleSheet, Platform } from 'react-native';
+import { View, Pressable, StyleSheet, Platform } from 'react-native';
+import { Text } from '@/components/AppText';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import * as Haptics from 'expo-haptics';
@@ -23,15 +24,15 @@ import { useRecordTool } from '@/hooks/useRecordTool';
 const REASSURE: Localized[] = [
   {
     en: 'Waking at night is normal. Sleep runs in ~90-minute cycles, and even great sleepers surface between them.',
-    ar: 'الاستيقاظ ليلًا طبيعي. النوم يجري في دورات نحو ٩٠ دقيقة، وحتى النائمون الممتازون يطفون بينها.', eg: 'إنك تصحى بالليل ده طبيعي. النوم ماشي في دورات حوالي ٩٠ دقيقة، وحتى اللي نومهم ممتاز بيصحوا شوية بينها.',
+    ar: 'الاستيقاظ ليلا طبيعي. النوم يجري في دورات نحو 90 دقيقة، وحتى النائمون الممتازون يطفون بينها.', eg: 'إنك تصحى بالليل ده طبيعي. النوم ماشي في دورات حوالي 90 دقيقة، وحتى اللي نومهم ممتاز بيصحوا شوية بينها.',
   },
   {
     en: "Don't check the time. Clock-watching triggers mental arithmetic and frustration — the two things that keep you up.",
-    ar: 'لا تنظر إلى الساعة. مراقبتها تُشعل حساب الوقت والانزعاج — وهما تحديدًا ما يُبقيك مستيقظًا.', eg: 'متبصّش في الساعة. لما تراقبها بتبدأ تحسب وتتضايق — وده بالظبط اللي بيصحّيك أكتر.',
+    ar: 'لا تنظر إلى الساعة. مراقبتها تشعل حساب الوقت والانزعاج — وهما تحديدا ما يبقيك مستيقظا.', eg: 'متبصش في الساعة. لما تراقبها بتبدأ تحسب وتتضايق — وده بالظبط اللي بيصحيك أكتر.',
   },
   {
     en: 'You need to do nothing. Resting quietly in the dark still restores you — sleep returns when you stop chasing it.',
-    ar: 'لا يلزمك فعل شيء. الراحة الهادئة في الظلام تجدّدك أيضًا — والنوم يعود حين تكفّ عن مطاردته.', eg: 'مش لازم تعمل حاجة. إنك ترتاح في هدوء في الضلمة ده كمان بيجدّدك — والنوم بيرجع لما تبطّل تجري وراه.',
+    ar: 'لا يلزمك فعل شيء. الراحة الهادئة في الظلام تجددك أيضا — والنوم يعود حين تكف عن مطاردته.', eg: 'مش لازم تعمل حاجة. إنك ترتاح في هدوء في الضلمة ده كمان بيجددك — والنوم بيرجع لما تبطل تجري وراه.',
   },
 ];
 
@@ -45,20 +46,20 @@ type Path = {
 const PATHS: Path[] = [
   {
     id: 'racing',
-    label: { en: 'My mind is racing', ar: 'عقلي يتسابق', eg: 'دماغي مش بتبطّل' },
-    hint: { en: 'scatter the thoughts', ar: 'بعثِر الأفكار', eg: 'شتّت الأفكار' },
+    label: { en: 'My mind is racing', ar: 'عقلي يتسابق', eg: 'دماغي مش بتبطل' },
+    hint: { en: 'scatter the thoughts', ar: 'بعثر الأفكار', eg: 'شتت الأفكار' },
     route: '/shuffle',
   },
   {
     id: 'tense',
-    label: { en: 'My body is tense or alert', ar: 'جسدي متوتر أو متيقّظ', eg: 'جسمي مشدود أو صاحي' },
-    hint: { en: 'slow the breath', ar: 'أبطِئ النفَس', eg: 'هدّي نفَسك' },
+    label: { en: 'My body is tense or alert', ar: 'جسدي متوتر أو متيقظ', eg: 'جسمي مشدود أو صاحي' },
+    hint: { en: 'slow the breath', ar: 'أبطئ النفس', eg: 'هدي نفسك' },
     route: '/breathe',
   },
   {
     id: 'sound',
-    label: { en: 'I just want a quiet sound', ar: 'أريد صوتًا خافتًا فقط', eg: 'عايز صوت هادي بس' },
-    hint: { en: 'the lightest rain', ar: 'أخفّ درجات المطر', eg: 'مطر خفيف خالص' },
+    label: { en: 'I just want a quiet sound', ar: 'أريد صوتا خافتا فقط', eg: 'عايز صوت هادي بس' },
+    hint: { en: 'the lightest rain', ar: 'أخف درجات المطر', eg: 'مطر خفيف خالص' },
     route: '/player/rain-soft',
   },
   {
@@ -76,15 +77,15 @@ const STIMULUS_STEPS: Localized[] = [
   },
   {
     en: 'Do something genuinely dull — no phone scrolling, no bright screens, no snacks.',
-    ar: 'افعل شيئًا مملًّا حقًّا — لا تصفّح للهاتف، ولا شاشات ساطعة، ولا وجبات.', eg: 'اعمل حاجة مملة بجد — من غير موبايل، ولا شاشات منوّرة، ولا أكل.',
+    ar: 'افعل شيئا مملا حقا — لا تصفح للهاتف، ولا شاشات ساطعة، ولا وجبات.', eg: 'اعمل حاجة مملة بجد — من غير موبايل، ولا شاشات منورة، ولا أكل.',
   },
   {
     en: 'Return to bed only when your eyes feel heavy — not when you decide "it\'s time".',
-    ar: 'عُد إلى السرير فقط حين تثقل عيناك — لا حين تقرّر أن «الوقت قد حان».', eg: 'ارجع السرير بس لما عينك تتقل — مش لما تقرر إن «خلاص جه الوقت».',
+    ar: 'عد إلى السرير فقط حين تثقل عيناك — لا حين تقرر أن «الوقت قد حان».', eg: 'ارجع السرير بس لما عينك تتقل — مش لما تقرر إن «خلاص جه الوقت».',
   },
   {
     en: 'This trains your brain to link the bed with sleep, not with lying awake. It is a core piece of CBT-I (stimulus control, Bootzin 1972).',
-    ar: 'هذا يدرّب دماغك على ربط السرير بالنوم لا بالسهر. وهو ركن أساسي في العلاج المعرفي السلوكي للأرق (التحكّم بالمثيرات، بوتزين ١٩٧٢).',
+    ar: 'هذا يدرب دماغك على ربط السرير بالنوم لا بالسهر. وهو ركن أساسي في العلاج المعرفي السلوكي للأرق (التحكم بالمثيرات، بوتزين 1972).',
   },
 ];
 

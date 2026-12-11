@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Text, View, Pressable, ScrollView, StyleSheet, TextInput } from 'react-native';
+import { View, Pressable, ScrollView, StyleSheet, TextInput } from 'react-native';
+import { Text } from '@/components/AppText';
 import Slider from '@react-native-community/slider';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -235,7 +236,7 @@ const styles = StyleSheet.create({
   textRTL: { textAlign: 'right', writingDirection: 'rtl' },
   pressed: { opacity: 0.7 },
   title: { fontSize: 26, fontFamily: FONT.bold, lineHeight: 38, color: NightPalette.textPrimary },
-  sub: { fontSize: 13, lineHeight: 21, color: NightPalette.dimText, marginTop: 4, marginBottom: 18 },
+  sub: { fontSize: 15, lineHeight: 24, color: NightPalette.dimText, marginTop: 4, marginBottom: 18 },
   presets: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 18 },
   presetChip: {
     borderRadius: 999,

@@ -1,5 +1,6 @@
 /** "The science behind the program" — what CBT-I is, why it works, sources. */
-import { Text, View, ScrollView, StyleSheet } from 'react-native';
+import { View, ScrollView, StyleSheet } from 'react-native';
+import { Text } from '@/components/AppText';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { BackButton } from '@/components/BackButton';
@@ -56,7 +57,7 @@ const styles = StyleSheet.create({
     padding: 16,
   },
   h: { color: '#F2C9A6', fontSize: 16, fontFamily: FONT.medium, lineHeight: 24, marginBottom: 8 },
-  body: { color: NightPalette.textPrimary, opacity: 0.9, fontSize: 14, lineHeight: 23 },
+  body: { color: NightPalette.textPrimary, opacity: 0.9, fontSize: 15, lineHeight: 24 },
   refsTitle: { marginTop: 28 },
   ref: { color: NightPalette.dimText, fontSize: 11.5, lineHeight: 18, marginBottom: 8, textAlign: 'left', writingDirection: 'ltr' },
 });

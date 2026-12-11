@@ -1,5 +1,7 @@
-import { View, StyleSheet } from 'react-native';
-import { Tabs } from 'expo-router';
+import { useEffect } from 'react';
+import { View, StyleSheet, Easing as RNEasing, InteractionManager } from 'react-native';
+import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSpring } from 'react-native-reanimated';
+import { Tabs, router, type Href } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
 import Svg, { Path, Circle } from 'react-native-svg';
@@ -10,7 +12,55 @@ import { NightPalette, FONT } from '@/constants/theme';
 
 const TAB_BAR_HEIGHT = 88;
 
+/** Tab switch: a quick soft crossfade — fast enough to feel instant, soft enough not to snap. */
+const TAB_FADE = {
+  animation: 'timing',
+  config: { duration: 190, easing: RNEasing.out(RNEasing.cubic) },
+} as const;
+/** The active icon lifts a touch; a calm spring, no bounce. */
+const ICON_ACTIVE_SCALE = 1.1;
+const ICON_SPRING = { damping: 18, stiffness: 260, mass: 0.6 } as const;
+/** Build the other tabs quietly once Home has settled, so the first tap is instant. */
+const PREFETCH_TABS: readonly Href[] = ['/listen', '/methods', '/tools'];
+const PREFETCH_DELAY_MS = 800;
+
 type IconName = 'home' | 'methods' | 'listen' | 'tools';
+
+function AnimatedTabIcon({ name, color, focused }: { name: IconName; color: string; focused: boolean }) {
+  const reduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    let task: { cancel: () => void } | undefined;
+    const timer = setTimeout(() => {
+      task = InteractionManager.runAfterInteractions(() => {
+        PREFETCH_TABS.forEach((href) => {
+          try {
+            router.prefetch(href);
+          } catch {
+            // Prefetch is only an optimisation; the tab still opens normally.
+          }
+        });
+      });
+    }, PREFETCH_DELAY_MS);
+    return () => {
+      clearTimeout(timer);
+      task?.cancel();
+    };
+  }, []);
+  const scale = useSharedValue(focused ? ICON_ACTIVE_SCALE : 1);
+
+  useEffect(() => {
+    const target = focused ? ICON_ACTIVE_SCALE : 1;
+    scale.value = reduceMotion ? target : withSpring(target, ICON_SPRING);
+  }, [focused, reduceMotion, scale]);
+
+  const style = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
+  return (
+    <Animated.View style={style}>
+      <TabIcon name={name} color={color} />
+    </Animated.View>
+  );
+}
 
 function TabIcon({ name, color }: { name: IconName; color: string }) {
   const common = { stroke: color, strokeWidth: 1.6, fill: 'none', strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
@@ -45,6 +95,7 @@ export default function TabsLayout() {
   const { t, isRTL } = useLocale();
   const { accent } = useTheme();
   const insets = useSafeAreaInsets();
+  const reduceMotion = useReducedMotion();
 
   const screens: { name: string; title: string; icon: IconName }[] = [
     { name: 'index', title: t('tabHome'), icon: 'home' },
@@ -61,6 +112,8 @@ export default function TabsLayout() {
       <Tabs
         screenOptions={{
         headerShown: false,
+          animation: reduceMotion ? 'none' : 'fade',
+          transitionSpec: TAB_FADE,
         tabBarActiveTintColor: accent,
         tabBarInactiveTintColor: NightPalette.dimText,
           tabBarStyle: {
@@ -80,7 +133,7 @@ export default function TabsLayout() {
           <Tabs.Screen
             key={s.name}
             name={s.name}
-            options={{ title: s.title, tabBarIcon: ({ color }) => <TabIcon name={s.icon} color={color} /> }}
+            options={{ title: s.title, tabBarIcon: ({ color, focused }) => <AnimatedTabIcon name={s.icon} color={color} focused={focused} /> }}
             listeners={{ tabPress: () => { Haptics.selectionAsync().catch(() => undefined); } }}
           />
         ))}

@@ -1,5 +1,6 @@
 import { useState, useCallback } from 'react';
-import { Text, View, Pressable, StyleSheet, Platform } from 'react-native';
+import { View, Pressable, StyleSheet, Platform } from 'react-native';
+import { Text } from '@/components/AppText';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
@@ -16,11 +17,11 @@ import { useRecordTool } from '@/hooks/useRecordTool';
 const SENSES: { count: number; prompt: Localized }[] = [
   { count: 4, prompt: { en: 'sounds you can hear, near or far', ar: 'أصوات تسمعها، قريبة أو بعيدة', eg: 'أصوات سامعها، قريبة أو بعيدة' } },
   { count: 3, prompt: { en: 'places your body touches the bed', ar: 'مواضع يلامس فيها جسدك السرير', eg: 'أماكن جسمك لامس فيها السرير' } },
-  { count: 2, prompt: { en: 'slow breaths you can feel moving', ar: 'نفَسان بطيئان تشعر بحركتهما', eg: 'نفَسين بالراحة حاسس بحركتهم' } },
-  { count: 1, prompt: { en: 'feeling of your whole body, heavy and still', ar: 'إحساس بجسدك كلّه، ثقيلًا ساكنًا', eg: 'إحساس بجسمك كله، تقيل وهادي' } },
+  { count: 2, prompt: { en: 'slow breaths you can feel moving', ar: 'نفسان بطيئان تشعر بحركتهما', eg: 'نفسين بالراحة حاسس بحركتهم' } },
+  { count: 1, prompt: { en: 'feeling of your whole body, heavy and still', ar: 'إحساس بجسدك كله، ثقيلا ساكنا', eg: 'إحساس بجسمك كله، تقيل وهادي' } },
 ];
 
-const AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+const AR_DIGITS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
 const localDigit = (n: number, ar: boolean) => (ar ? AR_DIGITS[n] : String(n));
 
 type Phase = 'intro' | 'running' | 'done';
@@ -126,7 +127,7 @@ const styles = StyleSheet.create({
   },
   stageHint: { position: 'absolute', bottom: 40, fontSize: 12, color: 'rgba(255,51,0,0.35)', lineHeight: 18 },
   doneTitle: { color: '#FF3300', fontSize: 24, fontFamily: FONT.light, lineHeight: 38, textAlign: 'center' },
-  doneSub: { color: NightPalette.dimText, fontSize: 14, lineHeight: 23, textAlign: 'center', marginTop: 12 },
+  doneSub: { color: NightPalette.dimText, fontSize: 15, lineHeight: 24, textAlign: 'center', marginTop: 12 },
   againBtn: {
     marginTop: 30,
     paddingVertical: 12,

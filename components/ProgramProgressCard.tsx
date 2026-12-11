@@ -4,12 +4,13 @@
  * the next night is waiting. Shown on the home screen and atop the program.
  */
 import { useCallback, useState } from 'react';
-import { View, Text, Pressable, StyleSheet } from 'react-native';
+import { View, Pressable, StyleSheet } from 'react-native';
+import { Text } from '@/components/AppText';
 import { useFocusEffect } from 'expo-router';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import { useLocale } from '@/contexts/LocaleContext';
 import { useTheme } from '@/contexts/ThemeContext';
-import { NightPalette, FONT, KICKER_TRACKING } from '@/constants/theme';
+import { NightPalette, FONT, KICKER_TRACKING, SPACE } from '@/constants/theme';
 import { arabicDigits } from '@/lib/i18n';
 import {
   PROGRAM,
@@ -109,7 +110,7 @@ export function ProgramProgressCard({ onPress, progress: given }: Props) {
 
 const styles = StyleSheet.create({
   card: {
-    marginTop: 16,
+    marginTop: SPACE.cardGap,
     borderRadius: 20,
     borderWidth: 1,
     borderColor: 'rgba(194,78,26,0.35)',
@@ -122,7 +123,7 @@ const styles = StyleSheet.create({
   headRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   kicker: { fontSize: 11.5, fontFamily: FONT.bold, lineHeight: 18 },
   title: { color: '#F2C9A6', fontSize: 20, fontFamily: FONT.bold, lineHeight: 30, marginTop: 4 },
-  sub: { color: NightPalette.dimText, fontSize: 12.5, lineHeight: 19, marginTop: 8 },
+  sub: { color: NightPalette.dimText, fontSize: 15, lineHeight: 24, marginTop: 8 },
   streak: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3 },
   streakText: { fontSize: 11.5, fontFamily: FONT.bold, lineHeight: 16 },
   bar: { flexDirection: 'row', gap: 4, marginTop: 12 },

@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
-import { Text, View, Pressable, ScrollView, StyleSheet } from 'react-native';
+import { View, Pressable, ScrollView, StyleSheet } from 'react-native';
+import { Text } from '@/components/AppText';
 import Svg, { Path } from 'react-native-svg';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -29,7 +30,7 @@ import {
   type ProgramProgress,
 } from '@/lib/program';
 
-const AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+const AR_DIGITS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
 const localNum = (n: number, ar: boolean) =>
   ar ? String(n).split('').map((d) => AR_DIGITS[Number(d)]).join('') : String(n);
 
@@ -255,14 +256,14 @@ const styles = StyleSheet.create({
   shareBtn: { alignSelf: 'center', borderWidth: 1, borderRadius: 999, paddingVertical: 10, paddingHorizontal: 22, marginBottom: 18 },
   shareText: { fontSize: 14, fontFamily: FONT.medium, lineHeight: 21 },
   title: { fontSize: 26, fontFamily: FONT.bold, lineHeight: 38, color: NightPalette.textPrimary },
-  sub: { fontSize: 13, lineHeight: 21, color: NightPalette.dimText, marginTop: 4, marginBottom: 20 },
+  sub: { fontSize: 15, lineHeight: 24, color: NightPalette.dimText, marginTop: 4, marginBottom: 20 },
   introCard: {
     borderRadius: 18,
     borderWidth: 1,
     backgroundColor: 'rgba(74,26,10,0.5)',
     padding: 20,
   },
-  introText: { color: '#E0B896', fontSize: 14, lineHeight: 24 },
+  introText: { color: '#E0B896', fontSize: 15, lineHeight: 24 },
   startBtn: {
     marginTop: 16,
     alignSelf: 'flex-start',

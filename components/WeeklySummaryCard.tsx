@@ -3,11 +3,12 @@
  * once at least two nights this week have an answer (diary or check-in).
  */
 import { useCallback, useState } from 'react';
-import { View, Text, Pressable, StyleSheet } from 'react-native';
+import { View, Pressable, StyleSheet } from 'react-native';
+import { Text } from '@/components/AppText';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useLocale } from '@/contexts/LocaleContext';
 import { useTheme } from '@/contexts/ThemeContext';
-import { NightPalette, FONT, KICKER_TRACKING } from '@/constants/theme';
+import { NightPalette, FONT, KICKER_TRACKING, SPACE } from '@/constants/theme';
 import { arNum } from '@/lib/clock';
 import { loadDiary } from '@/lib/sleepDiary';
 import { allNights } from '@/lib/nightTracking';
@@ -62,7 +63,7 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(140,42,18,0.3)',
     backgroundColor: 'rgba(36,17,9,0.5)',
     padding: 16,
-    marginBottom: 14,
+    marginTop: SPACE.cardGap,
   },
   pressed: { opacity: 0.75 },
   kicker: { fontSize: 11, fontFamily: FONT.bold, lineHeight: 16 },
@@ -70,6 +71,6 @@ const styles = StyleSheet.create({
   rowRTL: { flexDirection: 'row-reverse' },
   big: { fontSize: 40, lineHeight: 48, fontFamily: FONT.bold },
   text: { flex: 1, color: NightPalette.textPrimary, fontSize: 14.5, lineHeight: 22 },
-  sub: { color: NightPalette.dimText, fontSize: 12.5, lineHeight: 19, marginTop: 6 },
+  sub: { color: NightPalette.dimText, fontSize: 15, lineHeight: 24, marginTop: 6 },
   rtl: { textAlign: 'right', writingDirection: 'rtl' },
 });

@@ -5,6 +5,8 @@
  *   no Push capability, so the `aps-environment` entitlement must not be added.
  * - withValidPrivacyManifest: drop empty/invalid keys from PrivacyInfo.xcprivacy
  *   (App Store Connect rejects them with ITMS-91064).
+ * - withPodsMinDeploymentTarget: lift every pod to iOS 15.1 (Xcode 27 SDK
+ *   refuses older deployment targets).
  */
 
 module.exports = ({ config }) => ({
@@ -15,5 +17,6 @@ module.exports = ({ config }) => ({
     './plugins/withoutPushEntitlement',
     ...(config.plugins ?? []),
     './plugins/withValidPrivacyManifest',
+    './plugins/withPodsMinDeploymentTarget',
   ],
 });

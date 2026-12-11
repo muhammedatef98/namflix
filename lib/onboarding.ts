@@ -43,20 +43,20 @@ export const QUESTIONS: [Question<Reason>, Question<BedtimeSlot>, Question<Sound
     key: 'reason',
     title: L('Why is sleep hard for you?', 'لماذا يصعب عليك النوم؟', 'ليه مش بتعرف تنام؟'),
     options: [
-      { id: 'racing', label: L('My mind won’t switch off', 'عقلي لا يتوقف عن التفكير', 'دماغي شغّالة ومش بتبطّل') },
+      { id: 'racing', label: L('My mind won’t switch off', 'عقلي لا يتوقف عن التفكير', 'دماغي شغالة ومش بتبطل') },
       { id: 'waking', label: L('I wake up in the night', 'أستيقظ في منتصف الليل', 'بصحى بالليل') },
-      { id: 'onset', label: L('It takes me ages to fall asleep', 'يصعب عليّ أن أبدأ النوم', 'صعب أبدأ أنام') },
-      { id: 'noise', label: L('Noise around me', 'الضوضاء من حولي', 'دوشة حواليّا') },
+      { id: 'onset', label: L('It takes me ages to fall asleep', 'يصعب علي أن أبدأ النوم', 'صعب أبدأ أنام') },
+      { id: 'noise', label: L('Noise around me', 'الضوضاء من حولي', 'دوشة حواليا') },
     ],
   },
   {
     key: 'bedtime',
-    title: L('When do you usually go to sleep?', 'متى تنام عادةً؟', 'بتنام عادةً إمتى؟'),
+    title: L('When do you usually go to sleep?', 'متى تنام عادة؟', 'بتنام عادة إمتى؟'),
     options: [
-      { id: 'before22', label: L('Before 10 p.m.', 'قبل العاشرة مساءً', 'قبل ١٠ بالليل') },
-      { id: 'to23', label: L('10 – 11 p.m.', 'بين العاشرة والحادية عشرة', 'من ١٠ لـ ١١') },
-      { id: 'to24', label: L('11 p.m. – midnight', 'بين الحادية عشرة ومنتصف الليل', 'من ١١ لـ ١٢') },
-      { id: 'after24', label: L('After midnight', 'بعد منتصف الليل', 'بعد ١٢ بالليل') },
+      { id: 'before22', label: L('Before 10 p.m.', 'قبل العاشرة مساء', 'قبل 10 بالليل') },
+      { id: 'to23', label: L('10 – 11 p.m.', 'بين العاشرة والحادية عشرة', 'من 10 لـ 11') },
+      { id: 'to24', label: L('11 p.m. – midnight', 'بين الحادية عشرة ومنتصف الليل', 'من 11 لـ 12') },
+      { id: 'after24', label: L('After midnight', 'بعد منتصف الليل', 'بعد 12 بالليل') },
     ],
   },
   {
@@ -65,7 +65,7 @@ export const QUESTIONS: [Question<Reason>, Question<BedtimeSlot>, Question<Sound
     options: [
       { id: 'rain', label: L('Rain', 'صوت المطر', 'صوت المطر') },
       { id: 'ocean', label: L('Sea and nature', 'البحر والطبيعة', 'البحر والطبيعة') },
-      { id: 'noise', label: L('Steady noise (brown / white)', 'ضوضاء ثابتة (بنّية / بيضاء)', 'دوشة ثابتة (بني / أبيض)') },
+      { id: 'noise', label: L('Steady noise (brown / white)', 'ضوضاء ثابتة (بنية / بيضاء)', 'دوشة ثابتة (بني / أبيض)') },
       { id: 'fan', label: L('A fan', 'صوت مروحة', 'صوت مروحة') },
       { id: 'stories', label: L('Sleep stories', 'قصص النوم', 'حواديت النوم') },
       { id: 'silence', label: L('Silence', 'الهدوء التام', 'سكوت خالص') },
@@ -99,22 +99,22 @@ const ITEMS: Record<string, PlanItem> = {
   shuffle: {
     route: '/shuffle',
     title: L('Cognitive shuffle', 'الخلط المعرفي', 'اللخبطة الذهنية'),
-    why: L('Gives a busy mind something dull to hold.', 'يمنح العقل المنشغل شيئًا رتيبًا ينشغل به.', 'بيدّي الدماغ المشغولة حاجة مملّة تتلهّى بيها.'),
+    why: L('Gives a busy mind something dull to hold.', 'يمنح العقل المنشغل شيئا رتيبا ينشغل به.', 'بيدي الدماغ المشغولة حاجة مملة تتلهى بيها.'),
   },
   worry: {
     route: '/worry',
-    title: L('Worry download', 'تفريغ القلق', 'فضّي القلق'),
-    why: L('Parks tomorrow’s thoughts on paper, not in bed.', 'يضع أفكار الغد على الورق لا في السرير.', 'بيحطّ أفكار بكرة على الورق مش في السرير.'),
+    title: L('Worry download', 'تفريغ القلق', 'فضي القلق'),
+    why: L('Parks tomorrow’s thoughts on paper, not in bed.', 'يضع أفكار الغد على الورق لا في السرير.', 'بيحط أفكار بكرة على الورق مش في السرير.'),
   },
   breathe: {
     route: '/breathe',
-    title: L('4·7·8 breathing', 'تنفّس ٤·٧·٨'),
-    why: L('A long out-breath slows the heart within minutes.', 'الزفير الطويل يُبطئ القلب في دقائق.', 'الزفير الطويل بيهدّي القلب في دقايق.'),
+    title: L('4·7·8 breathing', 'تنفس 4·7·8'),
+    why: L('A long out-breath slows the heart within minutes.', 'الزفير الطويل يبطئ القلب في دقائق.', 'الزفير الطويل بيهدي القلب في دقايق.'),
   },
   rescue: {
     route: '/rescue',
-    title: L('3 a.m. Night Rescue', 'إنقاذ الثالثة فجرًا', 'إنقاذ الساعة ٣ الفجر'),
-    why: L('A quiet way back to sleep after waking.', 'طريق هادئ للعودة إلى النوم بعد الاستيقاظ.', 'طريقة هادية ترجّعك للنوم بعد ما تصحى.'),
+    title: L('3 a.m. Night Rescue', 'إنقاذ الثالثة فجرا', 'إنقاذ الساعة 3 الفجر'),
+    why: L('A quiet way back to sleep after waking.', 'طريق هادئ للعودة إلى النوم بعد الاستيقاظ.', 'طريقة هادية ترجعك للنوم بعد ما تصحى.'),
   },
   bodyscan: {
     route: '/bodyscan',
@@ -123,13 +123,13 @@ const ITEMS: Record<string, PlanItem> = {
   },
   program: {
     route: '/program',
-    title: L('14-night CBT-I program', 'برنامج ١٤ ليلة للأرق'),
+    title: L('14-night CBT-I program', 'برنامج 14 ليلة للأرق'),
     why: L('The first-line treatment for long-term insomnia.', 'العلاج الأول للأرق المزمن.', 'أول علاج للأرق المزمن.'),
   },
   stories: {
     route: '/stories',
     title: L('Sleep stories', 'قصص النوم', 'حواديت النوم'),
-    why: L('A calm voice gives the mind somewhere to rest.', 'صوت هادئ يمنح العقل مكانًا يستريح فيه.', 'صوت هادي بيدّي دماغك مكان ترتاح فيه.'),
+    why: L('A calm voice gives the mind somewhere to rest.', 'صوت هادئ يمنح العقل مكانا يستريح فيه.', 'صوت هادي بيدي دماغك مكان ترتاح فيه.'),
   },
 };
 
@@ -141,8 +141,8 @@ const soundItem = (sound: SoundPref | undefined): PlanItem | null => {
     title: L('Your sound tonight', 'صوتك الليلة', 'صوتك الليلة'),
     why: L(
       'A steady sound masks the sudden noises that wake you.',
-      'الصوت الثابت يُخفي الضجيج المفاجئ الذي يوقظك.',
-      'الصوت الثابت بيغطّي على الدوشة المفاجئة اللي بتصحّيك.',
+      'الصوت الثابت يخفي الضجيج المفاجئ الذي يوقظك.',
+      'الصوت الثابت بيغطي على الدوشة المفاجئة اللي بتصحيك.',
     ),
   };
 };

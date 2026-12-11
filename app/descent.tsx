@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
-import { View, Text, Pressable, StyleSheet, Platform, ScrollView } from 'react-native';
+import { View, Pressable, StyleSheet, Platform, ScrollView } from 'react-native';
+import { Text } from '@/components/AppText';
 import { useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -315,7 +316,7 @@ const styles = StyleSheet.create({
   intro: { flex: 1, paddingHorizontal: 28, paddingTop: 20 },
   introContent: { paddingBottom: 48 },
   title: { fontSize: 30, fontFamily: FONT.bold, lineHeight: 44, color: NightPalette.textPrimary },
-  sub: { fontSize: 14, lineHeight: 22, color: NightPalette.dimText, marginTop: 10 },
+  sub: { fontSize: 15, lineHeight: 24, color: NightPalette.dimText, marginTop: 10 },
   question: { fontSize: 13, lineHeight: 20, color: NightPalette.amber, marginTop: 30, marginBottom: 14 },
   states: { gap: 10 },
   state: {
@@ -375,7 +376,7 @@ const styles = StyleSheet.create({
   // done
   done: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 34 },
   doneTitle: { color: EMBER, fontSize: 24, lineHeight: 36, fontFamily: FONT.bold },
-  doneSub: { color: NightPalette.dimText, fontSize: 14, lineHeight: 22, textAlign: 'center', marginTop: 14, marginBottom: 30 },
+  doneSub: { color: NightPalette.dimText, fontSize: 15, lineHeight: 24, textAlign: 'center', marginTop: 14, marginBottom: 30 },
   doneBtn: { backgroundColor: 'rgba(74,26,10,0.7)', borderWidth: 1, borderColor: 'rgba(194,78,26,0.5)', borderRadius: 999, paddingVertical: 15, paddingHorizontal: 40 },
   doneBtnText: { color: '#F2C9A6', fontSize: 15, fontFamily: FONT.bold },
   doneGhost: { marginTop: 16, paddingVertical: 10 },

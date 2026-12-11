@@ -5,7 +5,6 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   View,
-  Text,
   TextInput,
   Pressable,
   StyleSheet,
@@ -14,6 +13,7 @@ import {
   Keyboard,
   Platform,
 } from 'react-native';
+import { Text } from '@/components/AppText';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
@@ -129,7 +129,7 @@ const styles = StyleSheet.create({
   fill: { flex: 1 },
   content: { paddingHorizontal: 24, paddingBottom: 48 },
   title: { marginTop: 40, fontSize: 28, lineHeight: 42, fontFamily: FONT.light, color: NightPalette.textPrimary },
-  sub: { marginTop: 4, fontSize: 13, lineHeight: 20, color: NightPalette.dimText },
+  sub: { marginTop: 4, fontSize: 15, lineHeight: 24, color: NightPalette.dimText },
   textRTL: { textAlign: 'right', writingDirection: 'rtl' },
   rowRTL: { flexDirection: 'row-reverse' },
   list: { marginTop: 24, gap: 10 },

@@ -1,18 +1,28 @@
 /** Settings card for the gentle wake-up: on/off, time, and fade-in length. */
-import { useEffect, useState } from 'react';
-import { View, Text, Pressable, StyleSheet, Switch, Platform, Alert } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { View, Pressable, StyleSheet, Switch, Platform, Alert } from 'react-native';
+import { Text } from '@/components/AppText';
 import DateTimePicker, { type DateTimePickerEvent } from '@react-native-community/datetimepicker';
 import * as Haptics from 'expo-haptics';
+import { createAudioPlayer, type AudioPlayer } from 'expo-audio';
+import { SOUND_TRACKS } from '@/lib/mediaLibrary';
+import { playableUri } from '@/lib/offlineAudio';
 import { useLocale } from '@/contexts/LocaleContext';
+import { formatClock } from '@/lib/clock';
+import { pickerLocale, useClockFormat } from '@/lib/timeFormat';
 import { useTheme } from '@/contexts/ThemeContext';
 import { NightPalette, FONT } from '@/constants/theme';
 import { arabicDigits } from '@/lib/i18n';
-import { ensurePermission, formatTime } from '@/lib/notifications';
-import { DEFAULT_WAKE, RAMP_OPTIONS, loadWakeAlarm, saveWakeAlarm, type WakeAlarm } from '@/lib/wakeAlarm';
+import { ensurePermission } from '@/lib/notifications';
+import { DEFAULT_WAKE, RAMP_OPTIONS, WAKE_SOUND_IDS, loadWakeAlarm, saveWakeAlarm, type WakeAlarm } from '@/lib/wakeAlarm';
+
+const PREVIEW_MS = 6000;
+const PREVIEW_VOLUME = 0.6;
 
 export function WakeAlarmSettings() {
   const { t, lang, arabicStyle, isRTL } = useLocale();
   const { accent } = useTheme();
+  const clockFormat = useClockFormat();
   const [alarm, setAlarm] = useState<WakeAlarm>(DEFAULT_WAKE);
   const [picking, setPicking] = useState(false);
   const num = (s: string) => (lang === 'ar' ? s.replace(/[0-9]/g, (d) => arabicDigits(Number(d))) : s);
@@ -20,6 +30,32 @@ export function WakeAlarmSettings() {
   useEffect(() => {
     void loadWakeAlarm().then(setAlarm);
   }, []);
+
+  // A short preview when a wake sound is picked.
+  const previewRef = useRef<{ player: AudioPlayer; timer: ReturnType<typeof setTimeout> } | null>(null);
+  const stopPreview = () => {
+    if (!previewRef.current) return;
+    clearTimeout(previewRef.current.timer);
+    previewRef.current.player.release();
+    previewRef.current = null;
+  };
+  useEffect(() => stopPreview, []);
+
+  const pickSound = (id: string) => {
+    Haptics.selectionAsync().catch(() => undefined);
+    void commit({ ...alarm, soundId: id });
+    stopPreview();
+    const track = SOUND_TRACKS.find((s) => s.id === id);
+    if (!track) return;
+    try {
+      const player = createAudioPlayer({ uri: playableUri(track) });
+      player.volume = PREVIEW_VOLUME;
+      player.play();
+      previewRef.current = { player, timer: setTimeout(stopPreview, PREVIEW_MS) };
+    } catch {
+      // preview is a nicety; the choice is still saved
+    }
+  };
 
   const commit = async (next: WakeAlarm) => {
     if (next.enabled && !alarm.enabled && !(await ensurePermission())) {
@@ -62,7 +98,7 @@ export function WakeAlarmSettings() {
         <>
           <Pressable onPress={() => setPicking(!picking)} style={[styles.timeRow, isRTL && styles.rowRTL]} accessibilityRole="button">
             <Text style={[styles.label, isRTL && styles.rtl]}>{t('wakeAt')}</Text>
-            <Text style={[styles.time, { color: accent }]}>{num(formatTime(alarm.hour, alarm.minute))}</Text>
+            <Text style={[styles.time, { color: accent }]}>{formatClock(alarm.hour * 60 + alarm.minute, lang === 'ar')}</Text>
           </Pressable>
           {picking && (
             <DateTimePicker
@@ -71,6 +107,8 @@ export function WakeAlarmSettings() {
               display={Platform.OS === 'ios' ? 'spinner' : 'default'}
               onChange={onTime}
               themeVariant="dark"
+              locale={pickerLocale(clockFormat)}
+              is24Hour={clockFormat === '24'}
             />
           )}
           <Text style={[styles.label, styles.rampLabel, isRTL && styles.rtl]}>{t('wakeRamp')}</Text>
@@ -86,6 +124,25 @@ export function WakeAlarmSettings() {
                   style={[styles.chip, on && { backgroundColor: accent, borderColor: accent }]}
                 >
                   <Text style={[styles.chipText, on && styles.chipTextOn]}>{`${num(String(m))} ${t('minShort')}`}</Text>
+                </Pressable>
+              );
+            })}
+          </View>
+          <Text style={[styles.label, styles.rampLabel, isRTL && styles.rtl]}>{t('wakeSound')}</Text>
+          <View style={[styles.chips, isRTL && styles.rowRTL]}>
+            {WAKE_SOUND_IDS.map((id) => {
+              const track = SOUND_TRACKS.find((s) => s.id === id);
+              if (!track) return null;
+              const on = alarm.soundId === id;
+              return (
+                <Pressable
+                  key={id}
+                  onPress={() => pickSound(id)}
+                  accessibilityRole="radio"
+                  accessibilityState={{ checked: on }}
+                  style={[styles.chip, on && { backgroundColor: accent, borderColor: accent }]}
+                >
+                  <Text style={[styles.chipText, on && styles.chipTextOn]}>{lang === 'ar' ? track.title.ar : track.title.en}</Text>
                 </Pressable>
               );
             })}
@@ -112,7 +169,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   text: { flex: 1 },
   title: { color: '#F2C9A6', fontSize: 15, lineHeight: 22, fontFamily: FONT.medium },
-  sub: { color: NightPalette.dimText, fontSize: 12, lineHeight: 18, marginTop: 2 },
+  sub: { color: NightPalette.dimText, fontSize: 15, lineHeight: 24, marginTop: 2 },
   timeRow: {
     flexDirection: 'row',
     alignItems: 'center',

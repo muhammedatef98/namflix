@@ -1,10 +1,11 @@
 import { useCallback, useState } from 'react';
-import { Text, View, Pressable, StyleSheet } from 'react-native';
+import { View, Pressable, StyleSheet } from 'react-native';
+import { Text } from '@/components/AppText';
 import { useFocusEffect, useRouter } from 'expo-router';
 import * as Haptics from 'expo-haptics';
 import { useLocale } from '@/contexts/LocaleContext';
 import { useTheme } from '@/contexts/ThemeContext';
-import { NightPalette, FONT } from '@/constants/theme';
+import { NightPalette, FONT, SPACE } from '@/constants/theme';
 import {
   pendingCheckIn,
   rateNight,
@@ -104,7 +105,7 @@ export function MorningCheckIn() {
 
 const styles = StyleSheet.create({
   card: {
-    marginTop: 16,
+    marginTop: SPACE.cardGap,
     borderRadius: 18,
     borderWidth: 1,
     backgroundColor: 'rgba(74,26,10,0.5)',
@@ -113,10 +114,12 @@ const styles = StyleSheet.create({
   rowRTL: { flexDirection: 'row-reverse' },
   textRTL: { textAlign: 'right', writingDirection: 'rtl' },
   greeting: { color: '#F2C9A6', fontSize: 16, fontFamily: FONT.bold, lineHeight: 24 },
-  used: { color: NightPalette.dimText, fontSize: 12, lineHeight: 18, marginTop: 4 },
-  question: { color: NightPalette.textPrimary, fontSize: 14, lineHeight: 22, marginTop: 12 },
-  options: { flexDirection: 'row', gap: 8, marginTop: 12, flexWrap: 'wrap' },
+  used: { color: NightPalette.dimText, fontSize: 14, lineHeight: 22, marginTop: 4 },
+  question: { color: NightPalette.textPrimary, fontSize: 15, lineHeight: 24, marginTop: 12 },
+  options: { flexDirection: 'row', gap: 10, marginTop: 12, flexWrap: 'wrap' },
   option: {
+    minHeight: SPACE.touch,
+    justifyContent: 'center',
     borderRadius: 999,
     borderWidth: 1,
     borderColor: 'rgba(140,42,18,0.45)',
@@ -125,7 +128,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 15,
   },
   pressed: { opacity: 0.6 },
-  optionText: { color: NightPalette.textPrimary, fontSize: 13, lineHeight: 20 },
+  optionText: { color: NightPalette.textPrimary, fontSize: 14, lineHeight: 20 },
   thanks: { color: '#F2C9A6', fontSize: 14, lineHeight: 22 },
   thanksLink: { fontSize: 13, lineHeight: 20, marginTop: 6 },
 });

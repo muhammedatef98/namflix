@@ -1,11 +1,12 @@
-import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
-import Svg, { Path, Rect } from 'react-native-svg';
+import { FlatList, Pressable, StyleSheet, View } from 'react-native';
+import { Text } from '@/components/AppText';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useLocale } from '@/contexts/LocaleContext';
 import { useFeatureGate } from '@/hooks/useFeatureGate';
 import { NightPalette, FONT } from '@/constants/theme';
 import { SoundArt } from '@/components/SoundArt';
 import type { SoundTrack } from '@/lib/mediaLibrary';
+import { PremiumBadge } from '@/components/PremiumBadge';
 
 function TrackCard({ track }: { track: SoundTrack }) {
   const { open, isLocked } = useFeatureGate();
@@ -28,14 +29,7 @@ function TrackCard({ track }: { track: SoundTrack }) {
           <View style={styles.durationPill}>
             <Text style={styles.durationText}>{tc(track.duration)}</Text>
           </View>
-          {locked && (
-            <View style={styles.lockPill}>
-              <Svg width={11} height={11} viewBox="0 0 24 24">
-                <Path d="M7 10 V7 a5 5 0 0 1 10 0 V10" stroke="#F2C9A6" strokeWidth={2.4} fill="none" strokeLinecap="round" />
-                <Rect x="5" y="10" width="14" height="10" rx="2.5" fill="#F2C9A6" />
-              </Svg>
-            </View>
-          )}
+          {locked && <PremiumBadge compact />}
         </View>
         <View>
           <Text style={[styles.title, isRTL && styles.textRTL]} numberOfLines={2}>
@@ -107,16 +101,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 9,
     paddingVertical: 3,
   },
-  lockPill: {
-    width: 24,
-    height: 24,
-    borderRadius: 12,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: 'rgba(10,5,3,0.55)',
-  },
   durationText: { color: NightPalette.textPrimary, fontSize: 10, lineHeight: 15 },
   title: { color: '#F2C9A6', fontSize: 15, fontFamily: FONT.bold, lineHeight: 22 },
-  subtitle: { color: '#E0A878', fontSize: 11, marginTop: 3, lineHeight: 17 },
+  subtitle: { color: '#E0A878', fontSize: 13, marginTop: 3, lineHeight: 20 },
   textRTL: { textAlign: 'right', writingDirection: 'rtl' },
 });

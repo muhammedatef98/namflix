@@ -5,7 +5,8 @@
  * backup notification to the sleep diary.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AppState, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import { AppState, Modal, Pressable, StyleSheet, View } from 'react-native';
+import { Text } from '@/components/AppText';
 import { useRouter } from 'expo-router';
 import * as Notifications from 'expo-notifications';
 import { createAudioPlayer, type AudioPlayer } from 'expo-audio';
@@ -20,8 +21,8 @@ import { playableUri } from '@/lib/offlineAudio';
 import {
   loadWakeAlarm,
   nextRampStart,
+  nextWakeAt,
   onWakeAlarmChange,
-  WAKE_TRACK_ID,
   type WakeAlarm,
 } from '@/lib/wakeAlarm';
 
@@ -39,6 +40,9 @@ export function WakeAlarmRunner() {
   const [ringing, setRinging] = useState(false);
   const playerRef = useRef<AudioPlayer | null>(null);
   const tickRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  // The alarm time already rung (or dismissed), so reopening the app inside
+  // the fade window does not ring it a second time.
+  const rungForRef = useRef<number | null>(null);
   const sleepRef = useRef({ playback, mixer });
   sleepRef.current = { playback, mixer };
 
@@ -65,9 +69,11 @@ export function WakeAlarmRunner() {
   }, []);
 
   const startRamp = useCallback(
-    (rampMs: number) => {
-      const track = SOUND_TRACKS.find((s) => s.id === WAKE_TRACK_ID);
+    (rampMs: number, wakeAt: number, soundId: string) => {
+      const track = SOUND_TRACKS.find((s) => s.id === soundId);
       if (!track || playerRef.current) return;
+      if (rungForRef.current === wakeAt) return;
+      rungForRef.current = wakeAt;
       const { playback: pb, mixer: mx } = sleepRef.current;
       const sleepVol = pb.volume;
       const mixVols = mx.layers.map((l) => [l.track.id, l.volume] as const);
@@ -112,10 +118,11 @@ export function WakeAlarmRunner() {
     const arm = () => {
       if (timer) clearTimeout(timer);
       const rampMs = alarm.rampMin * 60_000;
+      const wakeAt = nextWakeAt(alarm).getTime();
       const delay = nextRampStart(alarm).getTime() - Date.now();
       // Inside the ramp window already (e.g. app reopened mid-ramp): start now.
-      if (delay <= 0 && delay > -rampMs) startRamp(rampMs + delay);
-      else timer = setTimeout(() => startRamp(rampMs), Math.max(0, delay));
+      if (delay <= 0 && delay > -rampMs) startRamp(rampMs + delay, wakeAt, alarm.soundId);
+      else timer = setTimeout(() => startRamp(rampMs, wakeAt, alarm.soundId), Math.max(0, delay));
     };
     arm();
     const sub = AppState.addEventListener('change', (s) => s === 'active' && arm());
@@ -165,7 +172,7 @@ const styles = StyleSheet.create({
     backgroundColor: NightPalette.deepEmber,
   },
   title: { color: '#F2C9A6', fontSize: 26, fontFamily: FONT.bold, lineHeight: 36, textAlign: 'center' },
-  body: { color: NightPalette.textPrimary, opacity: 0.85, fontSize: 14.5, lineHeight: 23, textAlign: 'center' },
+  body: { color: NightPalette.textPrimary, opacity: 0.85, fontSize: 15, lineHeight: 24, textAlign: 'center' },
   rtl: { writingDirection: 'rtl' },
   btn: { marginTop: 6, borderRadius: 999, paddingVertical: 13, paddingHorizontal: 36 },
   btnText: { color: NightPalette.voidBlack, fontSize: 16, fontFamily: FONT.bold, lineHeight: 22 },

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
-import { Text, View, Pressable, StyleSheet } from 'react-native';
+import { View, Pressable, StyleSheet } from 'react-native';
+import { Text } from '@/components/AppText';
 import { useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -136,7 +137,7 @@ const styles = StyleSheet.create({
     paddingTop: 16,
   },
   scienceLabel: { color: NightPalette.amber, fontSize: 11,},
-  scienceBody: { color: NightPalette.textPrimary, fontSize: 13, lineHeight: 20, marginTop: 10 },
+  scienceBody: { color: NightPalette.textPrimary, fontSize: 15, lineHeight: 24, marginTop: 10 },
   scienceBasis: {
     color: NightPalette.dimText,
     fontSize: 11,

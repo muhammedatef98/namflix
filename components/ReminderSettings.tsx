@@ -3,10 +3,13 @@
  * drives both evening reminders; the morning check-in keeps its own time.
  */
 import { useCallback, useEffect, useState } from 'react';
-import { View, Text, Pressable, StyleSheet, Switch, Platform, Alert } from 'react-native';
+import { View, Pressable, StyleSheet, Switch, Platform, Alert } from 'react-native';
+import { Text } from '@/components/AppText';
 import DateTimePicker, { type DateTimePickerEvent } from '@react-native-community/datetimepicker';
 import * as Haptics from 'expo-haptics';
 import { useLocale } from '@/contexts/LocaleContext';
+import { formatClock } from '@/lib/clock';
+import { pickerLocale, useClockFormat } from '@/lib/timeFormat';
 import { useTheme } from '@/contexts/ThemeContext';
 import { NightPalette, FONT } from '@/constants/theme';
 import { arabicDigits } from '@/lib/i18n';
@@ -14,7 +17,6 @@ import { DEFAULT_BED, loadBedtime, saveBedtime, type Bedtime } from '@/lib/bedti
 import {
   applyReminders,
   loadReminders,
-  formatTime,
   minutesBefore,
   rescheduleReminders,
   DEFAULT_REMINDERS,
@@ -27,6 +29,7 @@ type Picking = 'bedtime' | 'morning' | null;
 export function ReminderSettings() {
   const { t, lang, arabicStyle, isRTL } = useLocale();
   const { accent } = useTheme();
+  const clockFormat = useClockFormat();
   const [reminders, setReminders] = useState<RemindersState>(DEFAULT_REMINDERS);
   const [bed, setBed] = useState<Bedtime>(DEFAULT_BED);
   const [picking, setPicking] = useState<Picking>(null);
@@ -38,8 +41,8 @@ export function ReminderSettings() {
     });
   }, []);
 
-  const num = (s: string) => (lang === 'ar' ? s.replace(/\d+/g, (d) => arabicDigits(Number(d))) : s);
-  const clock = (b: Bedtime) => num(formatTime(b.hour, b.minute));
+  const num = (s: string) => (lang === 'ar' ? s.replace(/\d/g, (d) => arabicDigits(Number(d))) : s);
+  const clock = (b: Bedtime) => formatClock(b.hour * 60 + b.minute, lang === 'ar');
 
   const commit = useCallback(
     async (next: RemindersState, turnedOn: boolean) => {
@@ -99,6 +102,8 @@ export function ReminderSettings() {
         display={Platform.OS === 'ios' ? 'spinner' : 'default'}
         onChange={(e, d) => onTime(which, e, d)}
         themeVariant="dark"
+        locale={pickerLocale(clockFormat)}
+        is24Hour={clockFormat === '24'}
       />
     );
 
@@ -195,7 +200,7 @@ const styles = StyleSheet.create({
   cardRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   cardText: { flex: 1 },
   cardTitle: { color: '#F2C9A6', fontSize: 15, lineHeight: 22, fontFamily: FONT.medium },
-  cardSub: { color: NightPalette.dimText, fontSize: 12, lineHeight: 18, marginTop: 2 },
+  cardSub: { color: NightPalette.dimText, fontSize: 15, lineHeight: 24, marginTop: 2 },
   timeRow: {
     flexDirection: 'row',
     alignItems: 'center',

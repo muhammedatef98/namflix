@@ -6,12 +6,13 @@
  * "Not now" hides the card for good; Settings keeps the switch.
  */
 import { useEffect, useState } from 'react';
-import { View, Text, Pressable, StyleSheet, Alert } from 'react-native';
+import { View, Pressable, StyleSheet, Alert } from 'react-native';
+import { Text } from '@/components/AppText';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Haptics from 'expo-haptics';
 import { useLocale } from '@/contexts/LocaleContext';
 import { useTheme } from '@/contexts/ThemeContext';
-import { NightPalette, FONT } from '@/constants/theme';
+import { NightPalette, FONT, SPACE } from '@/constants/theme';
 import { getAppUses } from '@/lib/rating';
 import { anyReminderOn, applyReminders, loadReminders } from '@/lib/notifications';
 
@@ -80,14 +81,14 @@ export function ReminderInvite() {
 
 const styles = StyleSheet.create({
   card: {
-    marginTop: 16,
+    marginTop: SPACE.cardGap,
     borderWidth: 1,
     borderRadius: 18,
     padding: 18,
     backgroundColor: 'rgba(74,26,10,0.35)',
   },
   title: { color: '#F2C9A6', fontSize: 16, fontFamily: FONT.bold, lineHeight: 24 },
-  body: { color: NightPalette.textPrimary, opacity: 0.85, fontSize: 13.5, lineHeight: 21, marginTop: 6 },
+  body: { color: NightPalette.textPrimary, opacity: 0.85, fontSize: 15, lineHeight: 24, marginTop: 6 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 18, marginTop: 14 },
   rowRTL: { flexDirection: 'row-reverse' },
   rtl: { textAlign: 'right', writingDirection: 'rtl' },

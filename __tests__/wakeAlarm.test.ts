@@ -1,7 +1,7 @@
 import { isArmedSoon, nextRampStart, nextWakeAt, normalizeWake } from '@/lib/wakeAlarm';
 
 describe('wake alarm', () => {
-  const alarm = { enabled: true, hour: 7, minute: 0, rampMin: 10 };
+  const alarm = { enabled: true, hour: 7, minute: 0, rampMin: 10, soundId: 'birds-spring' };
 
   test('next wake is tomorrow once today’s time has passed', () => {
     expect(nextWakeAt(alarm, new Date(2026, 11, 10, 6, 0)).getDate()).toBe(10);
@@ -20,6 +20,6 @@ describe('wake alarm', () => {
   });
 
   test('normalize rejects junk', () => {
-    expect(normalizeWake({ enabled: 'yes', hour: 99, rampMin: 7 })).toEqual({ enabled: false, hour: 7, minute: 0, rampMin: 10 });
+    expect(normalizeWake({ enabled: 'yes', hour: 99, rampMin: 7 })).toEqual({ enabled: false, hour: 7, minute: 0, rampMin: 10, soundId: 'birds-spring' });
   });
 });

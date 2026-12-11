@@ -3,7 +3,8 @@
  * mixer. Tapping the active chip cancels the timer.
  */
 import { useEffect, useState } from 'react';
-import { View, Text, Pressable, StyleSheet } from 'react-native';
+import { View, Pressable, StyleSheet } from 'react-native';
+import { Text } from '@/components/AppText';
 import * as Haptics from 'expo-haptics';
 import { useLocale } from '@/contexts/LocaleContext';
 import { NightPalette, FONT } from '@/constants/theme';
@@ -31,7 +32,7 @@ export function SleepTimerPicker({ timerMin, endsAt, onSelect, accent = NightPal
   const label = (min: number) =>
     min < 60
       ? `${num(min)} ${t('minShort')}`
-      : `${lang === 'ar' ? num(min / 60).replace('.', '٫') : String(min / 60)} ${t('hourShort')}`;
+      : `${lang === 'ar' ? num(min / 60) : String(min / 60)} ${t('hourShort')}`;
 
   return (
     <View>
