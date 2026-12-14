@@ -29,14 +29,6 @@
           ]
         }
       ],
-      [
-        "@kingstinct/react-native-healthkit",
-        {
-          "NSHealthUpdateUsageDescription": "Namflix saves the sleep you log in the sleep diary and the minutes you spend in breathing and relaxation exercises to Apple Health, only if you turn this on. Namflix never reads your health data.",
-          "NSHealthShareUsageDescription": "Namflix does not read your health data. This permission text is required by Apple; Namflix only writes sleep and mindful minutes when you turn it on.",
-          "background": false
-        }
-      ],
       "react-native-health-connect",
       [
         "expo-build-properties",

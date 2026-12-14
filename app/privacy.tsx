@@ -12,7 +12,7 @@ import { PRIVACY_POLICY_URL } from '@/lib/links';
 // The full policy, shown in the user's app language. Content mirrors the
 // hosted page (PRIVACY_POLICY_URL, source in legal-site/privacy) that the
 // store consoles link to — keep the two in sync.
-const UPDATED: Localized = { en: 'Last updated: 10 December 2026', ar: 'آخر تحديث: 10 ديسمبر 2026' };
+const UPDATED: Localized = { en: 'Last updated: 14 December 2026', ar: 'آخر تحديث: 14 ديسمبر 2026' };
 const READ_ONLINE: Localized = { en: 'Read it online', ar: 'اقرأها على الويب' };
 const INTRO: Localized = {
   en: 'Namflix is a sleep-support app. We collect as little as possible.',
@@ -42,10 +42,10 @@ const SECTIONS: { title: Localized; body: Localized }[] = [
     },
   },
   {
-    title: { en: 'Apple Health and Health Connect (optional)', ar: 'Apple Health وHealth Connect (اختياري)' },
+    title: { en: 'Health Connect on Android (optional)', ar: 'Health Connect على Android (اختياري)' },
     body: {
-      en: 'If you allow it, Namflix writes to Apple Health on iPhone or Health Connect on Android: your sleep duration as you logged it in the sleep diary, and the minutes you spent in breathing and relaxation exercises. Namflix only writes and never reads health data. This happens on your device; the data never reaches us or any server and is never used for advertising. You can withdraw access at any time in the Health or Health Connect settings.',
-      ar: 'إذا سمحت بذلك، يكتب نامفلكس إلى تطبيق «الصحة» على iPhone أو إلى Health Connect على Android: مدة نومك كما سجلتها في مذكرة النوم، والدقائق التي قضيتها في تمارين التنفس والاسترخاء. نامفلكس يكتب فقط ولا يقرأ أي بيانات صحية. تتم الكتابة على جهازك مباشرة، ولا تصل إلينا ولا إلى أي خادم، ولا تستخدم لأي إعلان. يمكنك سحب الإذن في أي وقت من إعدادات «الصحة» أو Health Connect.',
+      en: 'On Android only, and if you allow it, Namflix writes to Health Connect: your sleep duration as you logged it in the sleep diary, and the minutes you spent in breathing and relaxation exercises. Namflix only writes and never reads health data. This happens on your device; the data never reaches us or any server and is never used for advertising. You can withdraw access at any time in the Health Connect settings.',
+      ar: 'على Android فقط، وإذا سمحت بذلك، يكتب نامفلكس إلى Health Connect: مدة نومك كما سجلتها في مذكرة النوم، والدقائق التي قضيتها في تمارين التنفس والاسترخاء. نامفلكس يكتب فقط ولا يقرأ أي بيانات صحية. تتم الكتابة على جهازك مباشرة، ولا تصل إلينا ولا إلى أي خادم، ولا تستخدم لأي إعلان. يمكنك سحب الإذن في أي وقت من إعدادات Health Connect.',
     },
   },
   {
@@ -65,8 +65,8 @@ const SECTIONS: { title: Localized; body: Localized }[] = [
   {
     title: { en: 'Deleting your data', ar: 'حذف بياناتك' },
     body: {
-      en: 'Because everything lives on your device, deleting the app deletes all of it. Anything written to Health or Health Connect belongs to you and can be deleted there.',
-      ar: 'بما أن كل شيء على جهازك، فحذف التطبيق يحذفه بالكامل. وما كتب في «الصحة» أو Health Connect تملكه أنت وتحذفه من هناك.',
+      en: 'Because everything lives on your device, deleting the app deletes all of it. Anything written to Health Connect belongs to you and can be deleted there.',
+      ar: 'بما أن كل شيء على جهازك، فحذف التطبيق يحذفه بالكامل. وما كتب في Health Connect تملكه أنت وتحذفه من هناك.',
     },
   },
   {

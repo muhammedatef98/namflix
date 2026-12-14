@@ -761,26 +761,15 @@ export const STRINGS = {
   },
   planCta: { en: 'Continue', ar: 'متابعة' },
   planForYou: { en: 'Your plan', ar: 'خطتك' },
-  healthTitleIos: { en: 'Save to Apple Health', ar: 'الحفظ في تطبيق «الصحة»' },
   healthTitleAndroid: { en: 'Save to Health Connect', ar: 'الحفظ في Health Connect' },
   healthSub: {
     en: 'Logged sleep and breathing/relaxation minutes. Namflix only writes — it never reads your health data.',
     ar: 'النوم الذي تسجله ودقائق التنفس والاسترخاء. نامفلكس يكتب فقط ولا يقرأ بياناتك الصحية أبدا.',
   },
-  // Apple Health disclosure (Guideline 2.5.1): named in Settings and at the two
-  // places that produce Health data (diary save, end of a relaxation session).
-  healthSectionIos: { en: 'Apple Health', ar: 'تطبيق «الصحة» (Apple Health)' },
+  // Health Connect (Android only): named in Settings and at the two places
+  // that produce Health data (diary save, end of a relaxation session).
   healthSectionAndroid: { en: 'Health Connect', ar: 'Health Connect' },
-  healthAppIos: { en: 'Apple Health', ar: 'تطبيق «الصحة»' },
   healthAppAndroid: { en: 'Health Connect', ar: 'Health Connect' },
-  healthSubIos: {
-    en: 'Optional, and off until you turn it on. Namflix then writes two things to Apple Health: Sleep (one sleep session for each night you log in the sleep diary) and Mindful Minutes (after a breathing or relaxation session of a minute or more). Namflix never reads any Health data.',
-    ar: 'اختياري، ومتوقف حتى تشغله. عند تشغيله يكتب نامفلكس شيئين فقط في تطبيق «الصحة»: النوم (جلسة نوم لكل ليلة تسجلها في مفكرة النوم) ودقائق اليقظة الذهنية (بعد جلسة تنفس أو استرخاء مدتها دقيقة أو أكثر). نامفلكس لا يقرأ أي بيانات صحية أبدا.',
-  },
-  healthUnavailable: {
-    en: 'Apple Health isn’t available on this device.',
-    ar: 'تطبيق «الصحة» غير متاح على هذا الجهاز.',
-  },
   healthNoteSleepOn: {
     en: 'Saved nights also go to {app} as Sleep.',
     ar: 'الليالي التي تحفظها تضاف أيضا إلى {app} كنوم.',
@@ -795,8 +784,8 @@ export const STRINGS = {
   },
   healthDeniedTitle: { en: 'Access not granted', ar: 'لم يمنح الإذن' },
   healthDeniedBody: {
-    en: 'You can allow Namflix later in the Health or Health Connect settings.',
-    ar: 'يمكنك السماح لنامفلكس لاحقا من إعدادات «الصحة» أو Health Connect.',
+    en: 'You can allow Namflix later in the Health Connect settings.',
+    ar: 'يمكنك السماح لنامفلكس لاحقا من إعدادات Health Connect.',
   },
   lockScreenAlbum: { en: 'Sleep sounds', ar: 'أصوات النوم' },
   methodOfTheDay: { en: 'Method of the day', ar: 'أسلوب اليوم' },
