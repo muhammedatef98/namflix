@@ -1,5 +1,5 @@
 /**
- * Optional, write-only sync to Apple Health (iOS) / Health Connect (Android).
+ * Optional, write-only sync to Health Connect (Android; iOS has no health store).
  *
  * Off until the person turns it on in Settings. Writes two things only:
  *   - a sleep session from a sleep-diary entry (sleep onset → wake), and

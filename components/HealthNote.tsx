@@ -1,12 +1,12 @@
 /**
- * One-line Apple Health / Health Connect note shown where Health data is
+ * One-line Health Connect note (Android only) shown where Health data is
  * produced: under the diary's save button and at the bottom of each breathing
- * / relaxation screen. App Review (Guideline 2.5.1) needs the integration to be
- * visible where it acts, not only in Settings. When sync is off, the line links
- * to Settings; nothing is written until the person turns it on there.
+ * / relaxation screen. When sync is off, the line links to Settings; nothing is
+ * written until the person turns it on there. Hidden where no health store is
+ * available, which includes every iPhone and iPad.
  */
 import { useCallback, useState } from 'react';
-import { Pressable, StyleSheet, Platform } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { Text } from '@/components/AppText';
 import { useLocale } from '@/contexts/LocaleContext';
@@ -35,7 +35,7 @@ export function HealthNote({ kind }: Props) {
 
   if (state === 'hidden') return null;
 
-  const app = Platform.OS === 'ios' ? t('healthAppIos') : t('healthAppAndroid');
+  const app = t('healthAppAndroid');
   const key = state === 'off' ? 'healthNoteOff' : kind === 'sleep' ? 'healthNoteSleepOn' : 'healthNoteMindfulOn';
   const text = `♥  ${t(key).replace('{app}', app)}`;
 

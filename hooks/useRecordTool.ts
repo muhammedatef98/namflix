@@ -9,7 +9,7 @@ const MINDFUL_TOOLS = new Set(['breathe', 'pmr', 'bodyscan', 'autogenic', 'groun
 /**
  * Record that a tool/method screen was used tonight (nightly Sleep Log), with a
  * soft haptic to mark the session starting. For breathing / relaxation tools,
- * the time spent on the screen is offered to Apple Health / Health Connect as
+ * the time spent on the screen is offered to Health Connect as
  * mindful minutes when the person has turned that on (and it lasted ≥ 1 min).
  */
 export function useRecordTool(toolId: string): void {

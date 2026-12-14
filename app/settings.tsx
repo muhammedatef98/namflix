@@ -90,7 +90,7 @@ export default function SettingsScreen() {
           <WakeAlarmSettings />
           <AnalyticsSettings />
 
-          {/* Apple Health — its own section so the integration is easy to find. */}
+          {/* Health Connect (Android only; renders nothing on iOS). */}
           <HealthSettings headingStyle={[styles.section, styles.healthHeading]} />
 
           {/* Offline downloads */}

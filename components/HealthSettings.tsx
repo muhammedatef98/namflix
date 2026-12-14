@@ -1,12 +1,11 @@
 /**
- * Settings card: write sleep + mindful minutes to Apple Health / Health
- * Connect, under its own "Apple Health" heading so App Review can find it
- * (Guideline 2.5.1). On iOS the card always shows, with the switch disabled
- * where Health isn't available; on Android it hides where Health Connect is
- * missing. Write-only — Namflix never reads health data.
+ * Settings card (Android only): write sleep + mindful minutes to Health
+ * Connect. Hidden wherever no health store is available, which includes every
+ * iPhone and iPad: the iOS build has no HealthKit. Write-only — Namflix never
+ * reads health data.
  */
 import { useEffect, useState } from 'react';
-import { View, StyleSheet, Switch, Platform, Alert, type StyleProp, type TextStyle } from 'react-native';
+import { View, StyleSheet, Switch, Alert, type StyleProp, type TextStyle } from 'react-native';
 import { Text } from '@/components/AppText';
 import { useLocale } from '@/contexts/LocaleContext';
 import { useTheme } from '@/contexts/ThemeContext';
@@ -37,8 +36,7 @@ export function HealthSettings({ headingStyle }: Props) {
     };
   }, []);
 
-  const isIos = Platform.OS === 'ios';
-  if (!available && !isIos) return null;
+  if (!available) return null;
 
   const onChange = async (on: boolean) => {
     setBusy(true);
@@ -48,23 +46,22 @@ export function HealthSettings({ headingStyle }: Props) {
     if (on && !next) Alert.alert(t('healthDeniedTitle'), t('healthDeniedBody'));
   };
 
-  const title = isIos ? t('healthTitleIos') : t('healthTitleAndroid');
+  const title = t('healthTitleAndroid');
 
   return (
     <>
     <Text style={[headingStyle, isRTL && styles.rtl]} accessibilityRole="header">
-      {isIos ? t('healthSectionIos') : t('healthSectionAndroid')}
+      {t('healthSectionAndroid')}
     </Text>
     <View style={styles.card}>
       <View style={[styles.row, isRTL && styles.rowRTL]}>
         <View style={styles.text}>
           <Text style={[styles.title, isRTL && styles.rtl]}>{title}</Text>
-          <Text style={[styles.sub, isRTL && styles.rtl]}>{isIos ? t('healthSubIos') : t('healthSub')}</Text>
-          {!available && <Text style={[styles.sub, isRTL && styles.rtl]}>{t('healthUnavailable')}</Text>}
+          <Text style={[styles.sub, isRTL && styles.rtl]}>{t('healthSub')}</Text>
         </View>
         <Switch
           value={enabled}
-          disabled={busy || !available}
+          disabled={busy}
           accessibilityLabel={title}
           onValueChange={onChange}
           trackColor={{ false: NightPalette.surface, true: accent }}
