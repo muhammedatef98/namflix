@@ -14,7 +14,7 @@ What landed (one commit each, `tsc` clean, 131 jest tests green):
 - **First-run questions** (`lib/onboarding.ts`): three skippable questions that open the right tool. The hard first-run paywall is gone.
 - **One bedtime drives every reminder** (`components/ReminderSettings.tsx`, `lib/bedtime.ts`): wind-down, at-bedtime, morning check-in.
 - **14-night program**: progress card on home and program, forgiving streak, week-1 / done celebrations. Missing a day never resets progress.
-- **Privacy and support pages on Vercel** (`legal-site/`, project `namflix-legal`): https://namflix-legal.vercel.app/privacy and `/support`. The base URL is `LEGAL_SITE_URL` in `lib/links.ts`. Redeploying: the Vercel MCP `create_deployment` with the files in `legal-site/`.
+- **Privacy and support pages on Vercel** (`legal-site/`, project `namflix-legal`): https://namflix-legal.vercel.app/privacy and `/support`. The base URL is `LEGAL_SITE_URL` in `lib/links.ts`. Redeploying: the Vercel MCP `create_deployment` with `gitSource` (github, muhammedatef98/namflix, ref main, the pushed sha), `target: production`, and ALWAYS `projectSettings.rootDirectory: "legal-site"`. Without it Vercel serves the repo root and the privacy page goes down. The home page is now a landing page (AR at `/`, EN at `/en`).
 - **ASO texts**: `store/ASO_2026-12.md`.
 - **Redeem-code field stays above the keyboard** (`app/premium.tsx`).
 - **1000 lifetime codes**: plain list at `~/Desktop/namflix/private/lifetime-codes.txt` (outside the repo, chmod 600). The repo holds only digests (`lib/redeemCodes.data.ts`). The support section on home shows only for code holders (`lifetimeViaCode`). The grant is local, so a reinstall loses it and the person re-enters the code.
