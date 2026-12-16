@@ -147,3 +147,4 @@ footer a:hover { color: var(--ink); }
 @media (min-width: 560px) and (max-width: 900px) {
   .c-nar { grid-column: span 1; }
 }
+.credit { color: var(--ink-2); font-weight: 500; }
