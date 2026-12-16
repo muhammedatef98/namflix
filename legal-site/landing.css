@@ -150,3 +150,4 @@ footer a:hover { color: var(--ink); }
 .credit { color: var(--ink-2); font-weight: 500; }
 .credit-link { color: var(--amber-hi); text-decoration: underline; text-decoration-color: rgba(224, 116, 61, 0.4); }
 .credit-link:hover { color: var(--ink); }
+h1:lang(ar) { line-height: 1.5; }
