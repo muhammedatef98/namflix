@@ -151,3 +151,4 @@ footer a:hover { color: var(--ink); }
 .credit-link { color: var(--amber-hi); text-decoration: underline; text-decoration-color: rgba(224, 116, 61, 0.4); }
 .credit-link:hover { color: var(--ink); }
 h1:lang(ar) { line-height: 1.5; }
+.dl-note { margin: -6px 0 22px; padding: 12px 14px; border-radius: 12px; background: var(--surface-hi); border-inline-start: 3px solid var(--amber-hi); color: var(--ink-2); font-size: .95em; line-height: 1.7; }
