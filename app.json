@@ -3,7 +3,7 @@
     "name": "Namflix",
     "slug": "namflix",
     "scheme": "namflix",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "platforms": [
       "ios",
       "android"
