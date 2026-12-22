@@ -20,6 +20,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Notifications from 'expo-notifications';
 import { pick, type ArabicStyle, type Lang, type Localized } from '@/lib/i18n';
 import { loadBedtime, type Bedtime } from '@/lib/bedtime';
+import { createSerialQueue } from '@/lib/serialQueue';
 
 export interface ReminderSetting {
   enabled: boolean;
@@ -48,6 +49,9 @@ const CHANNEL_ID = 'sleep-reminders';
 const KEEP_IDS = new Set(['trial-ending', 'wake-alarm']);
 
 const L = (en: string, ar: string, eg?: string): Localized => ({ en, ar, eg });
+
+/** Reschedules never overlap: each clears and re-creates, so the last call wins. */
+const serial = createSerialQueue();
 
 const CONTENT: Record<'winddown' | 'bedtime' | 'morning', { title: Localized; body: Localized }> = {
   winddown: {
@@ -205,11 +209,15 @@ async function scheduleDaily(
  * active language. Returns what was persisted — with everything switched off if
  * notification permission was refused.
  */
-export async function applyReminders(
+export function applyReminders(
   state: RemindersState,
   lang: Lang,
   style: ArabicStyle = 'fusha',
 ): Promise<RemindersState> {
+  return serial(() => applyNow(state, lang, style));
+}
+
+async function applyNow(state: RemindersState, lang: Lang, style: ArabicStyle): Promise<RemindersState> {
   let effective = state;
   if (anyReminderOn(state) && !(await ensurePermission())) {
     effective = {

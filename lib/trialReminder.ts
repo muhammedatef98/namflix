@@ -4,9 +4,11 @@
  * bedtime reminders it is scheduled on-device only; nothing leaves the phone.
  */
 
+import { Platform } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Notifications from 'expo-notifications';
 import type { FreeTrial } from '@/lib/purchases';
-import type { Lang } from '@/lib/i18n';
+import { pick, type ArabicStyle, type Lang, type Localized } from '@/lib/i18n';
 import { ensurePermission } from '@/lib/notifications';
 
 export const TRIAL_REMINDER_ID = 'trial-ending';
@@ -31,30 +33,75 @@ export function trialReminderDate(trial: FreeTrial, start: Date): Date {
   return new Date(start.getTime() + (days - lead) * DAY_MS);
 }
 
-const COPY: Record<Lang, { title: string; body: string }> = {
-  en: {
-    title: 'Your free trial ends in 2 days',
-    body: 'Nothing to do if you’re staying. To cancel, open Settings › Apple ID › Subscriptions.',
-  },
-  ar: {
-    title: 'تنتهي تجربتك المجانية بعد يومين',
-    body: 'لا شيء عليك إن أردت الاستمرار. وللإلغاء: الإعدادات ‹ حساب Apple ‹ الاشتراكات.',
-  },
+type Store = 'ios' | 'android';
+
+const L = (en: string, ar: string, eg: string): Localized => ({ en, ar, eg });
+
+const TITLE = L(
+  'Your free trial ends in 2 days',
+  'تنتهي تجربتك المجانية بعد يومين',
+  'التجربة المجانية هتخلص بعد يومين',
+);
+const BODY: Record<Store, Localized> = {
+  ios: L(
+    'Nothing to do if you’re staying. To cancel, open Settings › Apple ID › Subscriptions.',
+    'لا شيء عليك إن أردت الاستمرار. وللإلغاء: الإعدادات ‹ حساب Apple ‹ الاشتراكات.',
+    'لو هتكمل مش محتاج تعمل حاجة. ولو عايز تلغي: الإعدادات ‹ حساب Apple ‹ الاشتراكات.',
+  ),
+  android: L(
+    'Nothing to do if you’re staying. To cancel, open Google Play › Payments & subscriptions › Subscriptions.',
+    'لا شيء عليك إن أردت الاستمرار. وللإلغاء: جوجل بلاي ‹ المدفوعات والاشتراكات ‹ الاشتراكات.',
+    'لو هتكمل مش محتاج تعمل حاجة. ولو عايز تلغي: جوجل بلاي ‹ المدفوعات والاشتراكات ‹ الاشتراكات.',
+  ),
 };
 
+/** The reminder's words in the app's language and Arabic dialect. Pure. */
+export function trialReminderCopy(lang: Lang, style: ArabicStyle, store: Store): { title: string; body: string } {
+  return { title: pick(TITLE, lang, style), body: pick(BODY[store], lang, style) };
+}
+
+/** Where the scheduled fire time is kept, so a language change can re-word it. */
+const FIRE_AT_KEY = 'namflix.trialReminderAt';
+
+async function scheduleAt(date: Date, lang: Lang, style: ArabicStyle): Promise<void> {
+  await Notifications.cancelScheduledNotificationAsync(TRIAL_REMINDER_ID).catch(() => undefined);
+  await Notifications.scheduleNotificationAsync({
+    identifier: TRIAL_REMINDER_ID,
+    content: trialReminderCopy(lang, style, Platform.OS === 'android' ? 'android' : 'ios'),
+    trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date },
+  });
+}
+
 /** Schedule (or replace) the trial-end reminder. Best-effort, never throws. */
-export async function scheduleTrialReminder(trial: FreeTrial, lang: Lang, start = new Date()): Promise<void> {
+export async function scheduleTrialReminder(
+  trial: FreeTrial,
+  lang: Lang,
+  style: ArabicStyle = 'fusha',
+  start = new Date(),
+): Promise<void> {
   try {
     if (!(await ensurePermission())) return;
-    await Notifications.cancelScheduledNotificationAsync(TRIAL_REMINDER_ID).catch(() => undefined);
     const date = trialReminderDate(trial, start);
     if (date.getTime() <= Date.now()) return;
-    await Notifications.scheduleNotificationAsync({
-      identifier: TRIAL_REMINDER_ID,
-      content: COPY[lang],
-      trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date },
-    });
+    await scheduleAt(date, lang, style);
+    await AsyncStorage.setItem(FIRE_AT_KEY, String(date.getTime())).catch(() => undefined);
   } catch {
     // A missed reminder must never break the purchase flow.
+  }
+}
+
+/**
+ * Re-word a pending trial reminder after a language or dialect change, keeping
+ * its time. Does nothing if none is pending (already fired, or cancelled).
+ */
+export async function rewordTrialReminder(lang: Lang, style: ArabicStyle): Promise<void> {
+  try {
+    const at = Number(await AsyncStorage.getItem(FIRE_AT_KEY));
+    if (!Number.isFinite(at) || at <= Date.now()) return;
+    const pending = await Notifications.getAllScheduledNotificationsAsync();
+    if (!pending.some((n) => n.identifier === TRIAL_REMINDER_ID)) return;
+    await scheduleAt(new Date(at), lang, style);
+  } catch {
+    // Best-effort: the old wording is still a working reminder.
   }
 }

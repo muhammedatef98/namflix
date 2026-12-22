@@ -24,7 +24,7 @@ const TRIAL_UNIT_KEYS = {
 
 export function usePaywall() {
   const router = useRouter();
-  const { t, lang } = useLocale();
+  const { t, lang, arabicStyle } = useLocale();
   const {
     plan,
     isPremium,
@@ -89,14 +89,14 @@ export function usePaywall() {
         track('purchase_completed', { plan: paid, source });
         // Keep the timeline's promise: remind before the trial converts.
         const trial = purchasablePlans.find((p) => p.plan === paid)?.trial;
-        if (trial) void scheduleTrialReminder(trial, lang);
+        if (trial) void scheduleTrialReminder(trial, lang, arabicStyle);
         router.back();
         return;
       }
       if (res.reason === 'cancelled') return;
       Alert.alert(t('premiumTitle'), t('purchaseFailed'));
     },
-    [purchase, purchasablePlans, lang, source, router, t],
+    [purchase, purchasablePlans, lang, arabicStyle, source, router, t],
   );
 
   // Apple's sheet completes the redemption itself (at the offer's price, often

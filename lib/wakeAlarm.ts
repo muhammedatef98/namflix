@@ -120,6 +120,18 @@ async function scheduleBackup(alarm: WakeAlarm, lang: Lang, style: ArabicStyle):
   }).catch(() => undefined);
 }
 
+/**
+ * Re-word the morning notification after a language or dialect change,
+ * keeping its time. Does nothing when the alarm is off.
+ */
+export async function rewordWakeAlarm(lang: Lang, style: ArabicStyle): Promise<void> {
+  const alarm = await loadWakeAlarm();
+  if (!alarm.enabled) return;
+  const permission = await Notifications.getPermissionsAsync().catch(() => null);
+  if (!permission?.granted) return;
+  await scheduleBackup(alarm, lang, style).catch(() => undefined);
+}
+
 /** Persist, notify listeners, and (re)schedule the backup notification. */
 export async function saveWakeAlarm(alarm: WakeAlarm, lang: Lang, style: ArabicStyle = 'fusha'): Promise<WakeAlarm> {
   cached = normalizeWake(alarm);

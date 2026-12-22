@@ -25,6 +25,8 @@ import { WakeAlarmRunner } from '@/components/WakeAlarmRunner';
 import { SplashLogo } from '@/components/SplashLogo';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { initNotificationHandler, rescheduleReminders } from '@/lib/notifications';
+import { rewordWakeAlarm } from '@/lib/wakeAlarm';
+import { rewordTrialReminder } from '@/lib/trialReminder';
 import { reconcileDownloads } from '@/lib/offlineAudio';
 import { recordAppUse } from '@/lib/rating';
 import { initAnalytics } from '@/lib/analytics';
@@ -64,10 +66,14 @@ function RootNavigator() {
   const firstRunHandled = useRef(false);
   const { lang, arabicStyle } = useLocale();
 
-  // Reminder copy is written in the app language: re-word scheduled reminders
-  // whenever the language or Arabic register changes. No-op when all are off.
+  // Every scheduled notification is written in the app language and Arabic
+  // dialect: re-word them all whenever either changes (the daily reminders,
+  // the morning wake-up and a pending trial-end reminder). Each is a no-op
+  // when nothing of that kind is scheduled.
   useEffect(() => {
     void rescheduleReminders(lang, arabicStyle);
+    void rewordWakeAlarm(lang, arabicStyle);
+    void rewordTrialReminder(lang, arabicStyle);
   }, [lang, arabicStyle]);
 
   // First entry per install: show the onboarding walkthrough once, then the
