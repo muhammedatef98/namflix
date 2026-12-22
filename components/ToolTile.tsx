@@ -1,5 +1,5 @@
 /**
- * A compact tool tile for the Tools tab: an icon for the kind of tool, a
+ * A compact tool tile for the Tools tab: the tool's own icon (or its kind's), a
  * title, two lines of description, and the premium badge when locked.
  * Two of these sit side by side.
  */
@@ -11,9 +11,14 @@ import { useTheme } from '@/contexts/ThemeContext';
 import { PremiumBadge } from '@/components/PremiumBadge';
 import { NightPalette, FONT } from '@/constants/theme';
 
-export type ToolKind = 'journey' | 'habit' | 'mind' | 'body';
+import { toolIcon } from '@/components/toolIcons';
+import type { ToolKind } from '@/lib/toolCatalog';
+
+export type { ToolKind };
 
 type Props = {
+  /** The tool's route — picks its own icon. */
+  route: string;
   kind: ToolKind;
   title: string;
   subtitle: string;
@@ -40,7 +45,7 @@ function KindIcon({ kind, color }: { kind: ToolKind; color: string }) {
   }
 }
 
-export function ToolTile({ kind, title, subtitle, locked, onPress }: Props) {
+export function ToolTile({ route, kind, title, subtitle, locked, onPress }: Props) {
   const { isRTL } = useLocale();
   const { accent } = useTheme();
 
@@ -54,7 +59,7 @@ export function ToolTile({ kind, title, subtitle, locked, onPress }: Props) {
       <View style={[styles.top, isRTL && styles.rowRTL]}>
         <View style={styles.iconWrap}>
           <Svg width={20} height={20} viewBox="0 0 24 24">
-            <KindIcon kind={kind} color={accent} />
+            {toolIcon(route, accent) ?? <KindIcon kind={kind} color={accent} />}
           </Svg>
         </View>
         {locked && <PremiumBadge compact />}
