@@ -150,7 +150,7 @@ export const EG_STRINGS: Partial<Record<StringKey, string>> = {
   groundAgain: 'تاني',
 
   // Morning check-in and insights
-  checkinGreeting: 'صباح الخير',
+  checkinGreeting: 'عن ليلة امبارح',
   checkinUsed: 'استخدمت امبارح:',
   checkinQuestion: 'نمت بسهولة؟',
   checkinEasy: 'بسهولة',
@@ -447,6 +447,8 @@ export const EG_STRINGS: Partial<Record<StringKey, string>> = {
 
   // Home extras
   tipOfNight: 'نصيحة الليلة',
+  greetAfternoon: 'يومك حلو',
+  greetNight: 'يلا نرتاح',
   nightGreeting: 'الوقت اتأخر، خليها بسيطة.',
   nightMore: 'وريني كل حاجة',
   storiesTitle: 'حواديت للقراية',

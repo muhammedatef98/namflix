@@ -5,6 +5,7 @@
  * getting close" reminder, which is what triggers the system permission sheet.
  * "Not now" hides the card for good; Settings keeps the switch.
  */
+import { useReportVisibility } from '@/hooks/useReportVisibility';
 import { useEffect, useState } from 'react';
 import { View, Pressable, StyleSheet, Alert } from 'react-native';
 import { Text } from '@/components/AppText';
@@ -20,7 +21,7 @@ const DISMISSED_KEY = 'namflix.reminderInvite.dismissed';
 /** Launches before we ask — the first visit is for the app, not for permissions. */
 export const INVITE_AFTER_USES = 2;
 
-export function ReminderInvite() {
+export function ReminderInvite({ onVisibilityChange }: { onVisibilityChange?: (visible: boolean) => void } = {}) {
   const { t, lang, arabicStyle, isRTL } = useLocale();
   const { accent } = useTheme();
   const [visible, setVisible] = useState(false);
@@ -40,6 +41,7 @@ export function ReminderInvite() {
     };
   }, []);
 
+  useReportVisibility(visible, onVisibilityChange);
   if (!visible) return null;
 
   const close = () => {

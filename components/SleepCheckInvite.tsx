@@ -1,4 +1,5 @@
 /** Home invite to the one-minute sleep check, shown until it has been taken once. */
+import { useReportVisibility } from '@/hooks/useReportVisibility';
 import { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/AppText';
@@ -9,7 +10,7 @@ import { NightPalette, FONT, SPACE } from '@/constants/theme';
 import { Chevron } from '@/components/Chevron';
 import { loadResults } from '@/lib/sleepCheck';
 
-export function SleepCheckInvite() {
+export function SleepCheckInvite({ onVisibilityChange }: { onVisibilityChange?: (visible: boolean) => void } = {}) {
   const { t, isRTL } = useLocale();
   const { accent } = useTheme();
   const router = useRouter();
@@ -25,6 +26,7 @@ export function SleepCheckInvite() {
     }, []),
   );
 
+  useReportVisibility(show, onVisibilityChange);
   if (!show) return null;
   return (
     <Pressable

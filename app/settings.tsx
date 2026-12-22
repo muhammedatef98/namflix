@@ -26,6 +26,8 @@ import { HealthSettings } from '@/components/HealthSettings';
 import { WakeAlarmSettings } from '@/components/WakeAlarmSettings';
 import { TextSizeSetting } from '@/components/TextSizeSetting';
 import { CalmSettings } from '@/components/CalmSettings';
+import { AppearanceSettings } from '@/components/AppearanceSettings';
+import { AboutSettings } from '@/components/AboutSettings';
 import { LanguagePill, ArabicStyleSetting, ClockFormatPill } from '@/components/LanguageToggle';
 import { downloadedIds, removeDownload, clearAllDownloads } from '@/lib/offlineAudio';
 
@@ -84,6 +86,7 @@ export default function SettingsScreen() {
           <Text style={[styles.section, styles.textSizeHeading, isRTL && styles.rtl]}>{t('textSizeLabel')}</Text>
           <TextSizeSetting />
           <CalmSettings />
+          <AppearanceSettings headingStyle={styles.section} />
 
           {/* Reminders */}
           <Text style={[styles.section, isRTL && styles.rtl]}>{t('remindersTitle')}</Text>
@@ -121,6 +124,7 @@ export default function SettingsScreen() {
             </View>
           )}
 
+          <AboutSettings headingStyle={styles.section} />
         </ScrollView>
       </SafeAreaView>
     </LinearGradient>

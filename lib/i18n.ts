@@ -294,7 +294,7 @@ export const STRINGS = {
   groundAgain: { en: 'Once more', ar: 'مرة أخرى' },
 
   // morning check-in
-  checkinGreeting: { en: 'Good morning', ar: 'صباح الخير' },
+  checkinGreeting: { en: 'About last night', ar: 'عن ليلة أمس' },
   checkinUsed: { en: 'Last night you used:', ar: 'استخدمت البارحة:' },
   checkinQuestion: { en: 'How easily did you fall asleep?', ar: 'كيف كان دخولك في النوم؟' },
   checkinEasy: { en: 'Easily', ar: 'بسهولة' },
@@ -646,6 +646,12 @@ export const STRINGS = {
   settingsTitle: { en: 'Settings', ar: 'الإعدادات' },
   settingsSub: { en: 'Reminders, downloads and the basics.', ar: 'التذكيرات والتنزيلات والأساسيات.' },
   settingsLink: { en: 'Settings', ar: 'الإعدادات' },
+  appearanceSection: { en: 'Appearance', ar: 'المظهر' },
+  aboutSection: { en: 'About Namflix', ar: 'عن نامفليكس' },
+  greetMorning: { en: 'Good morning', ar: 'صباح الخير' },
+  greetAfternoon: { en: 'Good afternoon', ar: 'طاب يومك' },
+  greetEvening: { en: 'Good evening', ar: 'مساء الخير' },
+  greetNight: { en: 'Time to rest', ar: 'حان وقت الراحة' },
 
   // reminders
   remindersTitle: { en: 'Sleep reminders', ar: 'تذكيرات النوم' },

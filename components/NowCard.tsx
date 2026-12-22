@@ -10,13 +10,14 @@ import { Chevron } from '@/components/Chevron';
 import { dayPhase, suggestionFor } from '@/lib/dayPhase';
 import { hasLoggedLastNight, loadDiary } from '@/lib/sleepDiary';
 import { PremiumBadge } from '@/components/PremiumBadge';
+import { useReportVisibility } from '@/hooks/useReportVisibility';
 
 /**
  * One step that fits the time of day (see lib/dayPhase). Renders nothing until
  * the diary has loaded, so a morning prompt never flashes for someone who has
  * already logged last night.
  */
-export function NowCard() {
+export function NowCard({ onVisibilityChange }: { onVisibilityChange?: (visible: boolean) => void } = {}) {
   const { t, isRTL } = useLocale();
   const { accent } = useTheme();
   const { open, isLocked } = useFeatureGate();
@@ -32,8 +33,8 @@ export function NowCard() {
     }, []),
   );
 
-  if (logged === null) return null;
-  const s = suggestionFor(dayPhase(), logged);
+  const s = logged === null ? null : suggestionFor(dayPhase(), logged);
+  useReportVisibility(s !== null, onVisibilityChange);
   if (!s) return null;
 
   return (

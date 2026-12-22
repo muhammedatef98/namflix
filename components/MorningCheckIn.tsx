@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react';
+import { useReportVisibility } from '@/hooks/useReportVisibility';
 import { View, Pressable, StyleSheet } from 'react-native';
 import { Text } from '@/components/AppText';
 import { useFocusEffect, useRouter } from 'expo-router';
@@ -30,7 +31,7 @@ const OPTIONS: { rating: SleepRating; labelKey: string }[] = [
  * "what works for me" map. Appears on Home only when last night has recorded
  * tool use and no rating yet.
  */
-export function MorningCheckIn() {
+export function MorningCheckIn({ onVisibilityChange }: { onVisibilityChange?: (visible: boolean) => void } = {}) {
   const { t, tc, isRTL } = useLocale();
   const { accent } = useTheme();
   const router = useRouter();
@@ -49,6 +50,7 @@ export function MorningCheckIn() {
     }, []),
   );
 
+  useReportVisibility(night !== null, onVisibilityChange);
   if (!night) return null;
 
   const toolNames = night.tools

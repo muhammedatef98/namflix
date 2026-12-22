@@ -2,6 +2,7 @@
  * Home card: how many good nights this week, next to last week. Shown only
  * once at least two nights this week have an answer (diary or check-in).
  */
+import { useReportVisibility } from '@/hooks/useReportVisibility';
 import { useCallback, useState } from 'react';
 import { View, Pressable, StyleSheet } from 'react-native';
 import { Text } from '@/components/AppText';
@@ -14,7 +15,7 @@ import { loadDiary } from '@/lib/sleepDiary';
 import { allNights } from '@/lib/nightTracking';
 import { MIN_TRACKED_TO_SHOW, weekSummary, type WeekSummary } from '@/lib/weeklySummary';
 
-export function WeeklySummaryCard() {
+export function WeeklySummaryCard({ onVisibilityChange }: { onVisibilityChange?: (visible: boolean) => void } = {}) {
   const { t, lang, isRTL } = useLocale();
   const { accent } = useTheme();
   const router = useRouter();
@@ -32,7 +33,9 @@ export function WeeklySummaryCard() {
     }, []),
   );
 
-  if (!week || week.tracked < MIN_TRACKED_TO_SHOW) return null;
+  const hasWeek = week !== null && week.tracked >= MIN_TRACKED_TO_SHOW;
+  useReportVisibility(hasWeek, onVisibilityChange);
+  if (!week || !hasWeek) return null;
 
   const num = (n: number) => (lang === 'ar' ? arNum(String(n)) : String(n));
   const fill = (key: Parameters<typeof t>[0]) =>
