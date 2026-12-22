@@ -449,6 +449,7 @@ export const STRINGS = {
   },
   sleepTimer: { en: 'Sleep timer', ar: 'مؤقت النوم' },
   timerOffShort: { en: 'Off', ar: 'بدون' },
+  screenAutoOff: { en: 'The screen goes dark by itself after a minute untouched', ar: 'تنطفئ الشاشة وحدها بعد دقيقة دون لمس' },
   volume: { en: 'Volume', ar: 'مستوى الصوت' },
   timerFades: { en: 'Fades out in {n} min', ar: 'يخفت ويتوقف بعد {n} دقيقة' },
   minShort: { en: 'min', ar: 'د' },

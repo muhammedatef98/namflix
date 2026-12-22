@@ -235,6 +235,7 @@ export const EG_STRINGS: Partial<Record<StringKey, string>> = {
   mediaSub: 'صوت طبيعي حقيقي وطويل، بيشتغل على طول وبيتكرر طول الليل.',
   sleepTimer: 'تايمر النوم',
   timerFades: 'هيهدى ويقف بعد {n} دقيقة',
+  screenAutoOff: 'الشاشة هتطفي لوحدها لو ما لمستهاش دقيقة',
   timerLeft: 'هيوطى بالراحة · هيقف بعد {n} دقيقة',
   screenOff: 'اطفي الشاشة',
   tapToWake: 'دوس عشان الشاشة تنور',

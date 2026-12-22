@@ -28,9 +28,14 @@ import { SLEEP_TIPS } from '@/lib/sleepTips';
 import { dailyIndex } from '@/lib/daily';
 import { localUriFor, downloadTrack, removeDownload } from '@/lib/offlineAudio';
 import { minutesLeft } from '@/lib/sleepTimer';
+import { createIdleTimer, type IdleTimer } from '@/lib/idleTimer';
+import { BreathPacer } from '@/components/BreathPacer';
+import { setScreenDark } from '@/lib/screenDark';
 import { arabicDigits } from '@/lib/i18n';
 
 const COUNTDOWN_TICK_MS = 15_000;
+/** With a sleep timer running, the screen goes dark after this long untouched. */
+const AUTO_DARK_MS = 60_000;
 
 /** "Fades out in N min", shown large under the title while a timer runs. */
 function TimerCountdown({ endsAt }: { endsAt: number }) {
@@ -204,6 +209,30 @@ export default function PlayerScreen() {
     blackoutOpacity.value = withTiming(next ? 1 : 0, { duration: 600 });
   };
 
+  // Tell the app-wide warm veil to step aside while the screen is black, and
+  // put it back on leaving the player.
+  useEffect(() => {
+    setScreenDark(blackout);
+    return () => setScreenDark(false);
+  }, [blackout]);
+
+  // With a sleep timer set and the sound playing, darken the screen on its own
+  // after a minute untouched: the person has most likely put the phone down.
+  const idleRef = useRef<IdleTimer | null>(null);
+  const autoDark = playing && playback.timerEndsAt !== null && !blackout;
+  useEffect(() => {
+    if (!autoDark) return;
+    const idle = createIdleTimer(AUTO_DARK_MS, () => {
+      setBlackout(true);
+      blackoutOpacity.value = withTiming(1, { duration: 1500 });
+    });
+    idleRef.current = idle;
+    return () => {
+      idle.cancel();
+      idleRef.current = null;
+    };
+  }, [autoDark, blackoutOpacity]);
+
   const blackoutStyle = useAnimatedStyle(() => ({ opacity: blackoutOpacity.value }));
   const tipStyle = useAnimatedStyle(() => ({ opacity: tipOpacity.value }));
 
@@ -216,7 +245,7 @@ export default function PlayerScreen() {
   }
 
   return (
-    <View style={styles.fill}>
+    <View style={styles.fill} onTouchStart={() => idleRef.current?.poke()}>
       <SoundArt type={screenTrack.art} />
       <LinearGradient
         colors={['rgba(10,5,3,0.25)', 'rgba(10,5,3,0.75)', NightPalette.voidBlack]}
@@ -344,13 +373,15 @@ export default function PlayerScreen() {
               <ScreenOffIcon color={accent} />
               <Text style={styles.blackoutText}>{t('screenOff')}</Text>
             </Pressable>
+            {autoDark && <Text style={styles.autoDarkHint}>{t('screenAutoOff')}</Text>}
           </View>
         </SafeAreaView>
       </LinearGradient>
 
       <Animated.View pointerEvents={blackout ? 'auto' : 'none'} style={[styles.blackout, blackoutStyle]}>
-        <Pressable style={styles.blackoutFill} onPress={toggleBlackout}>
-          <Text style={styles.wakeHint}>{t('tapToWake')}</Text>
+        <Pressable style={styles.blackoutFill} onPress={toggleBlackout} accessibilityLabel={t('tapToWake')}>
+          {blackout && <BreathPacer />}
+          <Text style={[styles.wakeHint, styles.wakeHintBottom]}>{t('tapToWake')}</Text>
         </Pressable>
       </Animated.View>
     </View>
@@ -435,4 +466,6 @@ const styles = StyleSheet.create({
   blackout: { ...StyleSheet.absoluteFillObject, backgroundColor: '#000000' },
   blackoutFill: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   wakeHint: { color: 'rgba(255,51,0,0.14)', fontSize: 13, lineHeight: 20 },
+  wakeHintBottom: { position: 'absolute', bottom: 60 },
+  autoDarkHint: { color: NightPalette.dimText, fontSize: 12.5, lineHeight: 19, textAlign: 'center', marginTop: 10, opacity: 0.85 },
 });

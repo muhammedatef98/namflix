@@ -1,5 +1,6 @@
 import { View, StyleSheet } from 'react-native';
 import { useTheme } from '@/contexts/ThemeContext';
+import { useScreenDark } from '@/lib/screenDark';
 
 const MAX_TINT = 0.34; // strongest warm veil at full intensity
 
@@ -12,6 +13,9 @@ const MAX_TINT = 0.34; // strongest warm veil at full intensity
  */
 export function WarmthOverlay() {
   const { intensity, theme } = useTheme();
+  const screenDark = useScreenDark();
+  // The player's screen-off view must stay pure black: no veil over it.
+  if (screenDark) return null;
   const opacity = Math.min(1, intensity + theme.boost) * MAX_TINT;
   return (
     <View
