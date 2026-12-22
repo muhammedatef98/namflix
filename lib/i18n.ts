@@ -259,6 +259,9 @@ export const STRINGS = {
   toolsGroupJourneys: { en: 'Guided journeys', ar: 'رحلات موجهة' },
   toolsGroupMind: { en: 'Quiet the mind', ar: 'تهدئة العقل' },
   toolsGroupBody: { en: 'Relax the body', ar: 'إرخاء الجسد' },
+  toolsNeedQuestion: { en: 'What do you need right now?', ar: 'ماذا تحتاج الآن؟' },
+  toolsFilterAll: { en: 'All', ar: 'الكل' },
+  toolsRecent: { en: 'Used recently', ar: 'استخدمتها مؤخرا' },
 
   // progressive muscle relaxation
   pmrTitle: { en: 'Muscle Release', ar: 'ترخية العضلات' },

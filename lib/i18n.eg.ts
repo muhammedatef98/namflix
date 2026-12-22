@@ -131,6 +131,8 @@ export const EG_STRINGS: Partial<Record<StringKey, string>> = {
   toolsGroupJourneys: 'رحلات بتمشيك',
   toolsGroupMind: 'هدي دماغك',
   toolsGroupBody: 'ريح جسمك',
+  toolsNeedQuestion: 'محتاج إيه دلوقتي؟',
+  toolsRecent: 'جربتها قبل كده',
 
   // PMR, body scan, grounding
   pmrTitle: 'إرخاء العضلات',
