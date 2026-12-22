@@ -31,6 +31,8 @@ import { minutesLeft } from '@/lib/sleepTimer';
 import { createIdleTimer, type IdleTimer } from '@/lib/idleTimer';
 import { BreathPacer } from '@/components/BreathPacer';
 import { setScreenDark } from '@/lib/screenDark';
+import { usePlayerSwitch } from '@/hooks/usePlayerSwitch';
+import { LayerSheet } from '@/components/LayerSheet';
 import { arabicDigits } from '@/lib/i18n';
 
 const COUNTDOWN_TICK_MS = 15_000;
@@ -51,6 +53,24 @@ function TimerCountdown({ endsAt }: { endsAt: number }) {
     <Text style={styles.countdown} accessibilityLiveRegion="polite">
       {t('timerFades').replace('{n}', lang === 'ar' ? arabicDigits(n) : String(n))}
     </Text>
+  );
+}
+
+/** Small chevron to step to the previous / next sound. */
+function StepButton({ dir, label, onPress }: { dir: 'left' | 'right'; label: string; onPress: () => void }) {
+  return (
+    <Pressable onPress={onPress} hitSlop={12} accessibilityRole="button" accessibilityLabel={label} style={styles.stepBtn}>
+      <Svg width={18} height={18} viewBox="0 0 24 24">
+        <Path
+          d={dir === 'left' ? 'M15 6l-6 6 6 6' : 'M9 6l6 6-6 6'}
+          stroke="rgba(242,201,166,0.55)"
+          strokeWidth={1.8}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          fill="none"
+        />
+      </Svg>
+    </Pressable>
   );
 }
 
@@ -129,6 +149,7 @@ export default function PlayerScreen() {
   const router = useRouter();
 
   const screenTrack = trackById(id);
+  const nav = usePlayerSwitch(screenTrack);
 
   // Captions start on today's tip and walk the list in order, so each night
   // opens on a different one.
@@ -293,10 +314,24 @@ export default function PlayerScreen() {
           </View>
 
           <View style={styles.body}>
-            <View style={styles.head}>
-              <Text style={styles.title}>{tc(screenTrack.title)}</Text>
+            {/* Swipe sideways here for the next / previous sound of this kind. */}
+            <View style={styles.head} {...nav.panHandlers}>
+              <View style={styles.titleRow}>
+                {/* Left chevron: back in English, onward in Arabic. */}
+                <StepButton dir="left" label={t(isRTL ? 'nextSound' : 'prevSound')} onPress={() => nav.go(isRTL ? 1 : -1)} />
+                <Text style={styles.title}>{tc(screenTrack.title)}</Text>
+                <StepButton dir="right" label={t(isRTL ? 'prevSound' : 'nextSound')} onPress={() => nav.go(isRTL ? -1 : 1)} />
+              </View>
               <Text style={styles.subtitle}>{tc(screenTrack.subtitle)}</Text>
               {playback.timerEndsAt !== null && <TimerCountdown endsAt={playback.timerEndsAt} />}
+              <Pressable
+                onPress={() => nav.setLayerOpen(true)}
+                accessibilityRole="button"
+                style={({ pressed }) => [styles.layerPill, { borderColor: accent }, isRTL && styles.rowRTL, pressed && styles.heartPressed]}
+              >
+                <Text style={[styles.layerPlus, { color: accent }]}>+</Text>
+                <Text style={[styles.layerText, { color: accent }]}>{t('addLayer')}</Text>
+              </Pressable>
             </View>
 
             {isThisTrack && playback.error ? (
@@ -378,6 +413,15 @@ export default function PlayerScreen() {
         </SafeAreaView>
       </LinearGradient>
 
+      <LayerSheet
+        visible={nav.layerOpen}
+        tracks={nav.layerTracks}
+        locked={nav.mixerLocked}
+        accent={accent}
+        onPick={nav.pickLayer}
+        onClose={() => nav.setLayerOpen(false)}
+      />
+
       <Animated.View pointerEvents={blackout ? 'auto' : 'none'} style={[styles.blackout, blackoutStyle]}>
         <Pressable style={styles.blackoutFill} onPress={toggleBlackout} accessibilityLabel={t('tapToWake')}>
           {blackout && <BreathPacer />}
@@ -411,7 +455,22 @@ const styles = StyleSheet.create({
   heartPressed: { opacity: 0.7 },
   body: { flex: 1, paddingHorizontal: 24, justifyContent: 'center', paddingBottom: 24 },
   head: { alignItems: 'center' },
-  title: { color: '#F2C9A6', fontSize: 28, fontFamily: FONT.bold, lineHeight: 40, textAlign: 'center' },
+  titleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 },
+  stepBtn: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
+  title: { color: '#F2C9A6', fontSize: 28, fontFamily: FONT.bold, lineHeight: 40, textAlign: 'center', flexShrink: 1 },
+  layerPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    marginTop: 14,
+    paddingVertical: 7,
+    paddingHorizontal: 14,
+    borderRadius: 999,
+    borderWidth: 1,
+    backgroundColor: 'rgba(16,8,4,0.6)',
+  },
+  layerPlus: { fontSize: 16, lineHeight: 20, fontFamily: FONT.bold },
+  layerText: { fontSize: 13.5, lineHeight: 20, fontFamily: FONT.medium },
   subtitle: { color: NightPalette.dimText, fontSize: 15, marginTop: 6, lineHeight: 24, textAlign: 'center' },
   countdown: { color: '#F2C9A6', fontSize: 15, fontFamily: FONT.medium, marginTop: 14, lineHeight: 22, textAlign: 'center', opacity: 0.9 },
   tipArea: { minHeight: 72, justifyContent: 'center', marginTop: 20, marginBottom: 6 },
