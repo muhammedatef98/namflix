@@ -107,9 +107,35 @@ other major sleep app is built this way. Arabic: «تطبيق النوم الذ�
 - EN: `Three quick questions now build a personal plan on first launch. New: slow stories to read in calm language, a sleep tip every night, a calmer bedtime home screen after 9 p.m., and a clear free-trial timeline with a reminder before it ends.`
 - AR: `ثلاثة أسئلة سريعة تبني لك الآن خطّة شخصية عند أول فتح. وجديدنا: قصص هادئة للقراءة بلغة رصينة، ونصيحة نوم كل ليلة، وشاشة رئيسية أهدأ بعد التاسعة مساءً، وخطّ زمني واضح للتجربة المجانية مع تذكير قبل انتهائها.`
 
-### v1.0.4 — a calmer player and smarter reminders
-- EN: `A calmer home screen and a redesigned Tools tab, with an icon for every tool. In the player: swipe to the next sound, layer a second sound on top, and let the screen go fully dark with a gentle breathing circle. Your sleep timer is remembered. Reminders now follow your chosen language, a tap opens exactly what they mention, and a new Friday summary shows your week. Shooting stars and vibration can be turned off. Still no ads.`
-- AR: `شاشة رئيسية أهدأ، وتبويب أدوات بتصميم جديد وأيقونة لكل أداة. وفي المشغّل: اسحب للصوت التالي، وأضف صوتًا ثانيًا فوقه، ودَع الشاشة تُظلم تمامًا مع دائرة تنفّس هادئة. ويتذكّر التطبيق مؤقّت النوم. وأصبحت التذكيرات بلغتك المختارة، ولمسها يفتح ما تتحدث عنه مباشرة، وملخّص جديد كل جمعة يريك أسبوعك. ويمكنك إيقاف الشهب والاهتزاز. وما زال بلا إعلانات.`
+### v1.0.4 — feature list (as submitted to App Store)
+EN:
+```
+What's new in 1.0.4:
+• Swipe left or right in the player to switch sounds
+• Layer a second sound on top of the first
+• Screen-off mode: a fully dark screen with a gentle breathing circle
+• Your sleep timer is remembered for next time
+• Redesigned Tools tab, with its own icon for every tool
+• New weekly sleep summary, every Friday morning
+• Reminders now follow your chosen language
+• Tapping a notification opens exactly what it was about
+• Turn off shooting stars and vibration in Settings
+• A calmer, clearer home screen
+```
+AR:
+```
+الجديد في 1.0.4:
+• اسحب يمينًا أو يسارًا في المشغّل للتنقّل بين الأصوات
+• أضف صوتًا ثانيًا فوق الصوت الأول
+• وضع إطفاء الشاشة: شاشة مظلمة تمامًا مع دائرة تنفّس هادئة
+• يتذكّر التطبيق مؤقّت النوم للمرة القادمة
+• تبويب أدوات بتصميم جديد وأيقونة خاصة لكل أداة
+• ملخّص أسبوعي جديد لنومك كل جمعة صباحًا
+• التذكيرات أصبحت بلغتك المختارة
+• لمس الإشعار يفتح ما يتحدث عنه مباشرة
+• إمكانية إيقاف الشهب والاهتزاز من الإعدادات
+• شاشة رئيسية أهدأ وأوضح
+```
 
 ## Category & audience
 
