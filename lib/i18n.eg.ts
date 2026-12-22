@@ -459,7 +459,7 @@ export const EG_STRINGS: Partial<Record<StringKey, string>> = {
 
   // Home extras
   tipOfNight: 'نصيحة الليلة',
-  greetAfternoon: 'يومك حلو',
+  greetAfternoon: 'نهارك سعيد',
   greetNight: 'يلا نرتاح',
   nightGreeting: 'الوقت اتأخر، خليها بسيطة.',
   nightMore: 'وريني كل حاجة',
