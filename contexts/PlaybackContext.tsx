@@ -106,7 +106,12 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
       if (timerRef.current) clearTimeout(timerRef.current);
       if (radioRotationRef.current) clearTimeout(radioRotationRef.current);
       subRef.current?.remove();
+      subRef.current = null;
       playerRef.current?.release();
+      // Drop the reference too: if the provider mounts again (Fast Refresh, a
+      // remount), a released player must never be touched — that throws
+      // NativeSharedObjectNotFoundException.
+      playerRef.current = null;
     };
   }, []);
 
@@ -321,7 +326,11 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
 
   const toggle = useCallback(() => {
     const player = playerRef.current;
-    if (!player) return;
+    if (!player) {
+      // The player is gone but a sound is still shown: load it again.
+      if (track) loadAndPlay(track);
+      return;
+    }
     clearFade();
     player.volume = volumeRef.current;
     if (playing) {
@@ -331,7 +340,7 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
       player.play();
       setPlaying(true);
     }
-  }, [playing]);
+  }, [playing, track, loadAndPlay]);
 
   const setTimer = useCallback(
     (min: number | null) => {
