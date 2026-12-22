@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { View, Pressable, StyleSheet } from 'react-native';
 import { Text } from '@/components/AppText';
-import { useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
@@ -26,7 +25,6 @@ const KEEP_AWAKE_TAG = 'namflix-shuffle';
 
 export default function ShuffleScreen() {
   useRecordTool('shuffle');
-  const router = useRouter();
   const { t, lang, isRTL } = useLocale();
   const [running, setRunning] = useState(false);
   const [word, setWord] = useState<string>('');

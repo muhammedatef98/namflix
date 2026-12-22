@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { View, Pressable, StyleSheet, Switch, Platform, Alert } from 'react-native';
 import { Text } from '@/components/AppText';
 import DateTimePicker, { type DateTimePickerEvent } from '@react-native-community/datetimepicker';
-import * as Haptics from 'expo-haptics';
+import * as Haptics from '@/lib/haptics';
 import { createAudioPlayer, type AudioPlayer } from 'expo-audio';
 import { SOUND_TRACKS } from '@/lib/mediaLibrary';
 import { playableUri } from '@/lib/offlineAudio';

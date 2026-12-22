@@ -12,7 +12,7 @@ import Animated, {
   Easing,
   type SharedValue,
 } from 'react-native-reanimated';
-import * as Haptics from 'expo-haptics';
+import * as Haptics from '@/lib/haptics';
 import { setClockFormat, useClockFormat, type ClockFormat } from '@/lib/timeFormat';
 import { useLocale } from '@/contexts/LocaleContext';
 import { NightPalette, FONT, SPACE } from '@/constants/theme';

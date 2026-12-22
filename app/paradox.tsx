@@ -1,7 +1,6 @@
 import { useEffect, useCallback } from 'react';
-import { View, Pressable, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import { Text } from '@/components/AppText';
-import { useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
@@ -23,7 +22,6 @@ const KEEP_AWAKE_TAG = 'namflix-paradox';
 
 export default function ParadoxScreen() {
   useRecordTool('paradox');
-  const router = useRouter();
   const { t, isRTL } = useLocale();
   const cues = [t('paradoxCue1'), t('paradoxCue2'), t('paradoxCue3'), t('paradoxCue4')];
   const glow = useSharedValue(0.3);

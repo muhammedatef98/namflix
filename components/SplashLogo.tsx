@@ -1,13 +1,11 @@
 import { useEffect } from 'react';
 import { View, StyleSheet } from 'react-native';
-import { Text } from '@/components/AppText';
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
   withTiming,
   withRepeat,
   withSequence,
-  withDelay,
   interpolate,
   Easing,
   runOnJS,

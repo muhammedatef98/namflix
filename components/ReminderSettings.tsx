@@ -6,7 +6,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { View, Pressable, StyleSheet, Switch, Platform, Alert } from 'react-native';
 import { Text } from '@/components/AppText';
 import DateTimePicker, { type DateTimePickerEvent } from '@react-native-community/datetimepicker';
-import * as Haptics from 'expo-haptics';
+import * as Haptics from '@/lib/haptics';
 import { useLocale } from '@/contexts/LocaleContext';
 import { formatClock } from '@/lib/clock';
 import { pickerLocale, useClockFormat } from '@/lib/timeFormat';

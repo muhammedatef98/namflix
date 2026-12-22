@@ -3,12 +3,12 @@
  * out of 20 and, on later takes, the change since the first one.
  */
 import { useEffect, useState } from 'react';
-import { View, Pressable, ScrollView, StyleSheet } from 'react-native';
+import { Pressable, ScrollView, StyleSheet } from 'react-native';
 import { Text } from '@/components/AppText';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
-import * as Haptics from 'expo-haptics';
+import * as Haptics from '@/lib/haptics';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import { BackButton } from '@/components/BackButton';
 import { StarField } from '@/components/StarField';

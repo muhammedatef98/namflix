@@ -5,7 +5,7 @@
 import { useEffect, useState } from 'react';
 import { View, Pressable, StyleSheet } from 'react-native';
 import { Text } from '@/components/AppText';
-import * as Haptics from 'expo-haptics';
+import * as Haptics from '@/lib/haptics';
 import { useLocale } from '@/contexts/LocaleContext';
 import { NightPalette, FONT } from '@/constants/theme';
 import { arabicDigits } from '@/lib/i18n';
@@ -25,6 +25,9 @@ export function SleepTimerPicker({ timerMin, endsAt, onSelect, accent = NightPal
 
   useEffect(() => {
     if (!endsAt) return;
+    // Read the clock now too, not only on the next tick: a stale `now` from
+    // before the timer was set would show one minute too many.
+    setNow(Date.now());
     const id = setInterval(() => setNow(Date.now()), 15_000);
     return () => clearInterval(id);
   }, [endsAt]);

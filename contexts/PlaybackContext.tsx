@@ -17,6 +17,7 @@ import { currentWakeAlarm, isArmedSoon } from '@/lib/wakeAlarm';
 import { playableUri } from '@/lib/offlineAudio';
 import { recordToolUse } from '@/lib/nightTracking';
 import { rememberLastTrack } from '@/lib/lastSession';
+import { getRememberedTimer, rememberTimer } from '@/lib/timerMemory';
 import { syncWidgets } from '@/lib/widgetSync';
 import {
   RADIO_ROTATE_MINUTES,
@@ -243,6 +244,24 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
     }
   }, [tc, t]);
 
+  // Start a sleep timer of `min` minutes, replacing any running one.
+  const armTimer = useCallback(
+    (min: number) => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+      setTimerMin(min);
+      setTimerEndsAt(Date.now() + min * 60_000);
+      timerRef.current = setTimeout(() => startFadeOut(fadeMsFor(min)), fadeStartMs(min));
+    },
+    [startFadeOut],
+  );
+
+  // A sound starting with no timer running gets the timer chosen last time.
+  const armRememberedTimer = useCallback(() => {
+    if (timerRef.current) return;
+    const min = getRememberedTimer();
+    if (min !== null) armTimer(min);
+  }, [armTimer]);
+
   const play = useCallback(
     (trackId: string) => {
       const next = trackById(trackId);
@@ -254,12 +273,14 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
         if (!playing) {
           playerRef.current.play();
           setPlaying(true);
+          armRememberedTimer();
         }
         return;
       }
       loadAndPlay(next);
+      armRememberedTimer();
     },
-    [track, playing, error, loadAndPlay, clearRadio],
+    [track, playing, error, loadAndPlay, clearRadio, armRememberedTimer],
   );
 
   // Walk the channel's queue, looping it; rescheduled on every advance.
@@ -289,8 +310,9 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
       const first = trackById(queue[0]);
       if (first) loadAndPlay(first);
       scheduleRotation();
+      armRememberedTimer();
     },
-    [radioChannel, loadAndPlay, scheduleRotation],
+    [radioChannel, loadAndPlay, scheduleRotation, armRememberedTimer],
   );
 
   const retry = useCallback(() => {
@@ -320,13 +342,13 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
         if (playerRef.current) playerRef.current.volume = volumeRef.current;
         setTimerMin(null);
         setTimerEndsAt(null);
+        void rememberTimer(null);
         return;
       }
-      setTimerMin(min);
-      setTimerEndsAt(Date.now() + min * 60_000);
-      timerRef.current = setTimeout(() => startFadeOut(fadeMsFor(min)), fadeStartMs(min));
+      armTimer(min);
+      void rememberTimer(min);
     },
-    [timerMin, startFadeOut],
+    [timerMin, armTimer],
   );
 
   const value = useMemo<PlaybackValue>(

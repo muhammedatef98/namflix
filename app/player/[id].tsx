@@ -6,7 +6,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
-import * as Haptics from 'expo-haptics';
+import * as Haptics from '@/lib/haptics';
 import Svg, { Path, Rect } from 'react-native-svg';
 import Animated, {
   useSharedValue,
@@ -125,6 +125,8 @@ export default function PlayerScreen() {
   useEffect(() => {
     if (!screenTrack) return;
     setDownloadState(localUriFor(screenTrack.id) ? 'done' : 'idle');
+    // Keyed on the id: the track object is looked up fresh each render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [screenTrack?.id]);
 
   const onDownloadPress = async () => {

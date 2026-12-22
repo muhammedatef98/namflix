@@ -9,7 +9,7 @@ import { useEffect, useState } from 'react';
 import { View, Pressable, StyleSheet, Alert } from 'react-native';
 import { Text } from '@/components/AppText';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import * as Haptics from 'expo-haptics';
+import * as Haptics from '@/lib/haptics';
 import { useLocale } from '@/contexts/LocaleContext';
 import { useTheme } from '@/contexts/ThemeContext';
 import { NightPalette, FONT, SPACE } from '@/constants/theme';

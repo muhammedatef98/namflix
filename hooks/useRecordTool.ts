@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import * as Haptics from 'expo-haptics';
+import * as Haptics from '@/lib/haptics';
 import { recordToolUse } from '@/lib/nightTracking';
 import { syncMindfulSession } from '@/lib/health';
 

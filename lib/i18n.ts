@@ -721,6 +721,16 @@ export const STRINGS = {
 
   // diagnostics
   wakeSound: { en: 'Wake-up sound (tap to hear it)', ar: 'صوت الصحيان (اضغط لتسمعه)' },
+  meteorsTitle: { en: 'Shooting stars', ar: 'الشهب' },
+  meteorsSub: {
+    en: 'Meteors that cross the starry background now and then. Turn them off for a completely still sky.',
+    ar: 'شهب تعبر خلفية النجوم من حين لآخر. أطفئها إن أردت سماء ساكنة تماما.',
+  },
+  hapticsTitle: { en: 'Vibration', ar: 'الاهتزاز' },
+  hapticsSub: {
+    en: 'A light buzz when you tap. Turn it off if the phone is next to you in bed.',
+    ar: 'اهتزاز خفيف عند اللمس. أطفئه إن كان الهاتف بجانبك في السرير.',
+  },
   textSizeLabel: { en: 'Text size', ar: 'حجم الخط' },
   textSizeSmall: { en: 'Small', ar: 'صغير' },
   textSizeDefault: { en: 'Default', ar: 'عادي' },

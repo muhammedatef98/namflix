@@ -14,7 +14,7 @@ import {
 import { Text } from '@/components/AppText';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import * as Haptics from 'expo-haptics';
+import * as Haptics from '@/lib/haptics';
 import { useLocale } from '@/contexts/LocaleContext';
 import { BackButton } from '@/components/BackButton';
 import { StarField } from '@/components/StarField';
@@ -25,6 +25,7 @@ import { AnalyticsSettings } from '@/components/AnalyticsSettings';
 import { HealthSettings } from '@/components/HealthSettings';
 import { WakeAlarmSettings } from '@/components/WakeAlarmSettings';
 import { TextSizeSetting } from '@/components/TextSizeSetting';
+import { CalmSettings } from '@/components/CalmSettings';
 import { LanguagePill, ArabicStyleSetting, ClockFormatPill } from '@/components/LanguageToggle';
 import { downloadedIds, removeDownload, clearAllDownloads } from '@/lib/offlineAudio';
 
@@ -82,6 +83,7 @@ export default function SettingsScreen() {
           </View>
           <Text style={[styles.section, styles.textSizeHeading, isRTL && styles.rtl]}>{t('textSizeLabel')}</Text>
           <TextSizeSetting />
+          <CalmSettings />
 
           {/* Reminders */}
           <Text style={[styles.section, isRTL && styles.rtl]}>{t('remindersTitle')}</Text>

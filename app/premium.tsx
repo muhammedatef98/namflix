@@ -27,7 +27,7 @@ const FEATURE_KEYS = ['premiumFeat1', 'premiumFeat2', 'premiumFeat3', 'premiumFe
 const EULA_URL = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
 
 export default function PremiumScreen() {
-  const { t, tc, lang, isRTL } = useLocale();
+  const { t, tc, isRTL } = useLocale();
   const { accent } = useTheme();
   // All purchase / redeem / restore logic and store-derived plan data
   // live in the usePaywall hook; this screen is purely presentational.

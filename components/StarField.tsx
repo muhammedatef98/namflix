@@ -17,6 +17,7 @@ import Svg, {
   Path,
   Circle,
 } from 'react-native-svg';
+import { useMeteorsOn } from '@/lib/meteors';
 
 // Fixed scatter of faint stars — [xPercent, yPercent, size].
 const STARS: [number, number, number][] = [
@@ -177,6 +178,8 @@ export function StarField({ opacity = 0.5 }: { opacity?: number }) {
   // Respect the OS "Reduce Motion" setting: keep the calm static stars, but
   // drop the streaking meteors so nothing darts across the screen at bedtime.
   const reduceMotion = useReducedMotion();
+  // …and the user's own choice in Settings to switch shooting stars off.
+  const meteorsOn = useMeteorsOn();
   return (
     <View pointerEvents="none" style={StyleSheet.absoluteFill}>
       {STARS.map(([x, y, s], i) =>
@@ -198,7 +201,7 @@ export function StarField({ opacity = 0.5 }: { opacity?: number }) {
         />
         ),
       )}
-      {!reduceMotion &&
+      {!reduceMotion && meteorsOn &&
         Array.from({ length: METEOR_COUNT }).map((_, i) => (
           <Meteor key={i} initialDelay={2000 + i * 4000 + Math.random() * 3000} />
         ))}

@@ -1,6 +1,6 @@
 /** Settings row: four text sizes, each shown as an "A" at that size. */
 import { View, Pressable, StyleSheet } from 'react-native';
-import * as Haptics from 'expo-haptics';
+import * as Haptics from '@/lib/haptics';
 import { Text } from '@/components/AppText';
 import { useLocale } from '@/contexts/LocaleContext';
 import { useTheme } from '@/contexts/ThemeContext';

@@ -6,7 +6,7 @@ import { HealthNote } from '@/components/HealthNote';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import * as Haptics from 'expo-haptics';
+import * as Haptics from '@/lib/haptics';
 import Svg, { Path, Circle, G } from 'react-native-svg';
 import Animated, {
   useSharedValue,

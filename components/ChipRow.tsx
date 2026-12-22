@@ -1,6 +1,6 @@
 import { View, Pressable, StyleSheet } from 'react-native';
 import { Text } from '@/components/AppText';
-import * as Haptics from 'expo-haptics';
+import * as Haptics from '@/lib/haptics';
 import { NightPalette, FONT } from '@/constants/theme';
 
 export interface ChipOption<T> {

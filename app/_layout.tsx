@@ -1,6 +1,6 @@
 // Must run before any screen renders so every <Text> inherits Tajawal.
 import '@/lib/patchTextFont';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { View, ActivityIndicator, StyleSheet } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Stack, useRouter, useSegments } from 'expo-router';
@@ -14,7 +14,6 @@ import {
   Tajawal_800ExtraBold,
 } from '@expo-google-fonts/tajawal';
 import { Fraunces_500Medium, Fraunces_600SemiBold } from '@expo-google-fonts/fraunces';
-import { useState } from 'react';
 import { ThemeProvider } from '@/contexts/ThemeContext';
 import { PremiumProvider, usePremium } from '@/contexts/PremiumContext';
 import { FavoritesProvider } from '@/contexts/FavoritesContext';
@@ -31,6 +30,9 @@ import { recordAppUse } from '@/lib/rating';
 import { initAnalytics } from '@/lib/analytics';
 import { loadClockFormat } from '@/lib/timeFormat';
 import { loadTextScale } from '@/lib/textScale';
+import { loadMeteorsOn } from '@/lib/meteors';
+import { loadHapticsOn } from '@/lib/haptics';
+import { loadRememberedTimer } from '@/lib/timerMemory';
 import { NightPalette } from '@/constants/theme';
 
 // Foreground notification presentation + offline-download index reconcile,
@@ -43,6 +45,9 @@ void recordAppUse();
 void initAnalytics();
 void loadClockFormat();
 void loadTextScale();
+void loadMeteorsOn();
+void loadHapticsOn();
+void loadRememberedTimer();
 
 // Set once the launch offer has been shown on entry, so it never interrupts
 // again on later launches.
