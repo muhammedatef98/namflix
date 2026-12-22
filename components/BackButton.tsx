@@ -9,16 +9,19 @@ import { NightPalette } from '@/constants/theme';
  * sits in a faint pill — gentler than a bare "‹ back". Aligns to the leading
  * edge (right in Arabic).
  */
-export function BackButton({ onPress }: { onPress?: () => void }) {
+/** `solid` gives it an opaque backdrop, for screens with artwork behind it. */
+export function BackButton({ onPress, solid = false }: { onPress?: () => void; solid?: boolean }) {
   const router = useRouter();
-  const { isRTL } = useLocale();
+  const { isRTL, t } = useLocale();
   const go = onPress ?? (() => router.back());
 
   return (
     <Pressable
       onPress={go}
       hitSlop={14}
-      style={({ pressed }) => [styles.btn, isRTL && styles.btnRTL, pressed && styles.pressed]}
+      accessibilityRole="button"
+      accessibilityLabel={t('back')}
+      style={({ pressed }) => [styles.btn, solid && styles.solid, isRTL && styles.btnRTL, pressed && styles.pressed]}
     >
       <Svg width={20} height={20} viewBox="0 0 24 24">
         <Path
@@ -49,5 +52,6 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
   },
   btnRTL: { alignSelf: 'flex-end' },
+  solid: { backgroundColor: 'rgba(16,8,4,0.88)', borderColor: 'rgba(194,78,26,0.45)' },
   pressed: { opacity: 0.6 },
 });

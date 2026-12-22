@@ -27,6 +27,36 @@ import { trackById } from '@/lib/mediaLibrary';
 import { SLEEP_TIPS } from '@/lib/sleepTips';
 import { dailyIndex } from '@/lib/daily';
 import { localUriFor, downloadTrack, removeDownload } from '@/lib/offlineAudio';
+import { minutesLeft } from '@/lib/sleepTimer';
+import { arabicDigits } from '@/lib/i18n';
+
+const COUNTDOWN_TICK_MS = 15_000;
+
+/** "Fades out in N min", shown large under the title while a timer runs. */
+function TimerCountdown({ endsAt }: { endsAt: number }) {
+  const { t, lang } = useLocale();
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => {
+    setNow(Date.now());
+    const id = setInterval(() => setNow(Date.now()), COUNTDOWN_TICK_MS);
+    return () => clearInterval(id);
+  }, [endsAt]);
+  const n = minutesLeft(endsAt, now);
+  return (
+    <Text style={styles.countdown} accessibilityLiveRegion="polite">
+      {t('timerFades').replace('{n}', lang === 'ar' ? arabicDigits(n) : String(n))}
+    </Text>
+  );
+}
+
+/** Phone with a crescent: the screen-off control. */
+function ScreenOffIcon({ color }: { color: string }) {
+  return (
+    <Svg width={18} height={18} viewBox="0 0 24 24">
+      <Path d="M20 14.5 A 7.5 7.5 0 1 1 9.5 4 A 6 6 0 0 0 20 14.5 Z" fill="none" stroke={color} strokeWidth={1.7} strokeLinejoin="round" />
+    </Svg>
+  );
+}
 
 type DownloadState = 'idle' | 'busy' | 'done';
 
@@ -195,7 +225,7 @@ export default function PlayerScreen() {
       >
         <SafeAreaView style={styles.fill}>
           <View style={[styles.topRow, isRTL && styles.rowRTL]}>
-            <BackButton />
+            <BackButton solid />
             <View style={[styles.topActions, isRTL && styles.rowRTL]}>
               <Pressable
                 onPress={onDownloadPress}
@@ -237,6 +267,7 @@ export default function PlayerScreen() {
             <View style={styles.head}>
               <Text style={styles.title}>{tc(screenTrack.title)}</Text>
               <Text style={styles.subtitle}>{tc(screenTrack.subtitle)}</Text>
+              {playback.timerEndsAt !== null && <TimerCountdown endsAt={playback.timerEndsAt} />}
             </View>
 
             {isThisTrack && playback.error ? (
@@ -259,7 +290,7 @@ export default function PlayerScreen() {
             )}
 
             <Pressable
-              style={styles.playBtn}
+              style={[styles.playBtn, { backgroundColor: accent }]}
               accessibilityRole="button"
               accessibilityLabel={playing ? t('pause') : t('play')}
               onPress={() => {
@@ -272,12 +303,14 @@ export default function PlayerScreen() {
             </Pressable>
 
             {/* Volume */}
-            <View style={[styles.volumeRow, isRTL && styles.rowRTL]}>
+            {/* Always quiet → loud from left to right: the native slider can't mirror. */}
+            <View style={styles.volumeRow}>
               <Svg width={16} height={16} viewBox="0 0 24 24">
                 <Path d="M4 9v6h4l5 4V5L8 9H4z" fill="rgba(242,201,166,0.5)" />
               </Svg>
               <Slider
                 style={styles.volumeSlider}
+                accessibilityLabel={t('volume')}
                 value={playback.volume}
                 onValueChange={playback.setVolume}
                 minimumTrackTintColor={accent}
@@ -299,9 +332,16 @@ export default function PlayerScreen() {
               timerMin={playback.timerMin}
               endsAt={playback.timerEndsAt}
               onSelect={playback.setTimer}
+              accent={accent}
+              showLeft={false}
             />
 
-            <Pressable style={styles.blackoutBtn} onPress={toggleBlackout}>
+            <Pressable
+              style={({ pressed }) => [styles.blackoutBtn, isRTL && styles.rowRTL, pressed && styles.heartPressed]}
+              onPress={toggleBlackout}
+              accessibilityRole="button"
+            >
+              <ScreenOffIcon color={accent} />
               <Text style={styles.blackoutText}>{t('screenOff')}</Text>
             </Pressable>
           </View>
@@ -332,16 +372,17 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'rgba(36,17,9,0.6)',
+    backgroundColor: 'rgba(16,8,4,0.88)',
     borderWidth: 1,
-    borderColor: 'rgba(140,42,18,0.4)',
+    borderColor: 'rgba(194,78,26,0.45)',
     marginTop: 6,
   },
   heartPressed: { opacity: 0.7 },
-  body: { flex: 1, paddingHorizontal: 28, justifyContent: 'center' },
+  body: { flex: 1, paddingHorizontal: 24, justifyContent: 'center', paddingBottom: 24 },
   head: { alignItems: 'center' },
   title: { color: '#F2C9A6', fontSize: 28, fontFamily: FONT.bold, lineHeight: 40, textAlign: 'center' },
   subtitle: { color: NightPalette.dimText, fontSize: 15, marginTop: 6, lineHeight: 24, textAlign: 'center' },
+  countdown: { color: '#F2C9A6', fontSize: 15, fontFamily: FONT.medium, marginTop: 14, lineHeight: 22, textAlign: 'center', opacity: 0.9 },
   tipArea: { minHeight: 72, justifyContent: 'center', marginTop: 20, marginBottom: 6 },
   tip: { color: NightPalette.textPrimary, fontSize: 17, lineHeight: 28, fontFamily: FONT.medium, textAlign: 'center' },
   rtl: { textAlign: 'right', writingDirection: 'rtl' },
@@ -355,7 +396,6 @@ const styles = StyleSheet.create({
     width: 76,
     height: 76,
     borderRadius: 38,
-    backgroundColor: RED,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -380,14 +420,18 @@ const styles = StyleSheet.create({
   chipText: { color: NightPalette.dimText, fontSize: 14, lineHeight: 20 },
   chipTextOn: { color: NightPalette.voidBlack, fontFamily: FONT.bold },
   blackoutBtn: {
-    marginTop: 22,
-    paddingVertical: 14,
-    borderRadius: 14,
+    marginTop: 26,
+    paddingVertical: 15,
+    borderRadius: 16,
     borderWidth: 1,
-    borderColor: 'rgba(140,42,18,0.4)',
+    borderColor: 'rgba(194,78,26,0.4)',
+    backgroundColor: 'rgba(36,17,9,0.7)',
+    flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
+    gap: 10,
   },
-  blackoutText: { color: NightPalette.textPrimary, fontSize: 15, lineHeight: 22 },
+  blackoutText: { color: '#F2C9A6', fontSize: 15, fontFamily: FONT.medium, lineHeight: 22 },
   blackout: { ...StyleSheet.absoluteFillObject, backgroundColor: '#000000' },
   blackoutFill: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   wakeHint: { color: 'rgba(255,51,0,0.14)', fontSize: 13, lineHeight: 20 },

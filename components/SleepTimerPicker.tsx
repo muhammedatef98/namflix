@@ -16,9 +16,11 @@ type Props = {
   endsAt: number | null;
   onSelect: (min: number | null) => void;
   accent?: string;
+  /** Hide the small "stops in N min" line when the screen shows its own. */
+  showLeft?: boolean;
 };
 
-export function SleepTimerPicker({ timerMin, endsAt, onSelect, accent = NightPalette.amber }: Props) {
+export function SleepTimerPicker({ timerMin, endsAt, onSelect, accent = NightPalette.amber, showLeft = true }: Props) {
   const { t, lang, isRTL } = useLocale();
   const [now, setNow] = useState(Date.now());
   const num = (n: number) => (lang === 'ar' ? arabicDigits(n) : String(n));
@@ -41,6 +43,19 @@ export function SleepTimerPicker({ timerMin, endsAt, onSelect, accent = NightPal
     <View>
       <Text style={styles.label}>{t('sleepTimer')}</Text>
       <View style={[styles.row, isRTL && styles.rowRTL]}>
+        <Pressable
+          onPress={() => {
+            Haptics.selectionAsync().catch(() => undefined);
+            onSelect(null);
+          }}
+          accessibilityRole="button"
+          accessibilityState={{ selected: timerMin === null }}
+          style={[styles.chip, timerMin === null && { backgroundColor: accent, borderColor: accent }]}
+        >
+          <Text style={[styles.chipText, timerMin === null && styles.chipTextOn]} numberOfLines={1}>
+            {t('timerOffShort')}
+          </Text>
+        </Pressable>
         {TIMER_OPTIONS.map((min) => {
           const on = timerMin === min;
           return (
@@ -54,12 +69,12 @@ export function SleepTimerPicker({ timerMin, endsAt, onSelect, accent = NightPal
               accessibilityState={{ selected: on }}
               style={[styles.chip, on && { backgroundColor: accent, borderColor: accent }]}
             >
-              <Text style={[styles.chipText, on && styles.chipTextOn]}>{label(min)}</Text>
+              <Text style={[styles.chipText, on && styles.chipTextOn]} numberOfLines={1}>{label(min)}</Text>
             </Pressable>
           );
         })}
       </View>
-      {endsAt !== null && (
+      {showLeft && endsAt !== null && (
         <Text style={styles.left}>{t('timerLeft').replace('{n}', num(minutesLeft(endsAt, now)))}</Text>
       )}
     </View>
@@ -68,16 +83,19 @@ export function SleepTimerPicker({ timerMin, endsAt, onSelect, accent = NightPal
 
 const styles = StyleSheet.create({
   label: { color: NightPalette.dimText, fontSize: 12, marginTop: 18, marginBottom: 12, lineHeight: 18, textAlign: 'center' },
-  row: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, justifyContent: 'center' },
+  // One row, equal widths: seven options never wrap into an orphan line.
+  row: { flexDirection: 'row', gap: 6 },
   rowRTL: { flexDirection: 'row-reverse' },
   chip: {
-    paddingVertical: 8,
-    paddingHorizontal: 14,
+    flex: 1,
+    alignItems: 'center',
+    paddingVertical: 9,
+    paddingHorizontal: 2,
     borderRadius: 999,
     borderWidth: 1,
     borderColor: 'rgba(140,42,18,0.4)',
   },
-  chipText: { color: NightPalette.dimText, fontSize: 14, lineHeight: 20 },
+  chipText: { color: NightPalette.dimText, fontSize: 13, lineHeight: 20 },
   chipTextOn: { color: NightPalette.voidBlack, fontFamily: FONT.bold },
   left: { color: NightPalette.dimText, fontSize: 12, lineHeight: 18, textAlign: 'center', marginTop: 10 },
 });
