@@ -7,7 +7,7 @@
 const sharp = require('sharp');
 const fs = require('fs');
 
-const RAW = '/Users/mohamed/Desktop/namflix/namflix-app/store/screens-raw';
+const RAW = '/Users/mohamed/Desktop/namflix/namflix-app/store/screens-raw/v104';
 const OUTBASE = '/Users/mohamed/Desktop/namflix/namflix-app/store/ios/screenshots/iphone';
 const W = 1290, H = 2796;
 
@@ -55,7 +55,11 @@ async function makeSlide({ raw, headline, sub, rtl, out }) {
   const mask = await sharp(APPLE_MASK).resize(devW, devH).ensureAlpha().toBuffer();
   const screen = await sharp(raw)
     .resize(devW, devH)
-    .composite([{ input: mask, blend: 'dest-in' }])
+    .composite([
+      { input: mask, blend: 'dest-in' },
+      // Dynamic Island, drawn on every slide (simulator captures don't always include it)
+      { input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${devW}" height="${devH}"><rect x="${Math.round(devW * 0.3576)}" y="${Math.round(devW * 0.0318)}" width="${Math.round(devW * 0.2841)}" height="${Math.round(devW * 0.0833)}" rx="${Math.round(devW * 0.0417)}" fill="#000"/></svg>`), left: 0, top: 0 },
+    ])
     .png().toBuffer();
 
   // iPhone 17 Pro Max titanium body: thin black bezel + brushed titanium rail + side buttons
@@ -111,15 +115,17 @@ async function makeSlide({ raw, headline, sub, rtl, out }) {
 const DECKS = {
   en: [
     { raw: 'en-01-home.png',    headline: 'Your journey to sleep',      sub: 'Built to calm you, not grab you', rtl: false },
-    { raw: 'en-02-methods.png', headline: 'Beat insomnia with evidence', sub: 'Clinically-proven sleep methods', rtl: false },
-    { raw: 'en-03-sounds.png',  headline: 'Sounds that melt insomnia',   sub: 'Rain, waves, endless calm', rtl: false },
-    { raw: 'en-04-mixer.png',   headline: 'Mix your perfect night',      sub: 'Up to 3 sounds, your levels', rtl: false },
+    { raw: 'en-05-player.png',  headline: 'Sounds that melt insomnia',  sub: 'Layer sounds, let the screen go dark', rtl: false },
+    { raw: 'en-02-tools.png',   headline: 'A tool for every night',     sub: 'Breathing, wind-down, a 14-night plan', rtl: false },
+    { raw: 'en-03-listen.png',  headline: 'Sleep radio, all night',     sub: 'Rain, shore, fireside, endless calm', rtl: false },
+    { raw: 'en-04-methods.png', headline: 'Beat insomnia with evidence', sub: 'Clinically-proven sleep methods', rtl: false },
   ],
   ar: [
-    { raw: '01-home.png',    headline: 'رحلتك إلى النوم',     sub: 'مصمَّمة لتهدّيك، لا لتشدّك', rtl: true },
-    { raw: '02-methods.png', headline: 'علاج الأرق بالأدلّة',  sub: 'أساليب نوم مثبتة علميًا', rtl: true },
-    { raw: '03-sounds.png',  headline: 'أصوات تُذيب الأرق',    sub: 'مطر وأمواج وسكون بلا نهاية', rtl: true },
-    { raw: '04-mixer.png',   headline: 'امزج ليلتك المثالية', sub: 'حتى ٣ أصوات، بمستواك الخاص', rtl: true },
+    { raw: 'ar-01-home.png',    headline: 'رحلتك إلى النوم',       sub: 'مصمَّمة لتهدّئك، لا لتشدّك', rtl: true },
+    { raw: 'ar-05-player.png',  headline: 'أصوات تُذيب الأرق',      sub: 'امزج صوتين، ودَع الشاشة تُظلم', rtl: true },
+    { raw: 'ar-02-tools.png',   headline: 'أداة لكل ليلة',          sub: 'تنفّس وتهدئة وبرنامج 14 ليلة', rtl: true },
+    { raw: 'ar-03-listen.png',  headline: 'راديو النوم طوال الليل', sub: 'مطر وشاطئ ونار وسكون بلا نهاية', rtl: true },
+    { raw: 'ar-04-methods.png', headline: 'علاج الأرق بالأدلّة',    sub: 'أساليب نوم مثبتة علميًا', rtl: true },
   ],
 };
 
