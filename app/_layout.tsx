@@ -1,7 +1,7 @@
 // Must run before any screen renders so every <Text> inherits Tajawal.
 import '@/lib/patchTextFont';
 import { useEffect, useRef, useState } from 'react';
-import { View, ActivityIndicator, StyleSheet } from 'react-native';
+import { View, ActivityIndicator, AppState, StyleSheet } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Stack, useRouter, useSegments } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
@@ -27,6 +27,7 @@ import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { initNotificationHandler, rescheduleReminders } from '@/lib/notifications';
 import { rewordWakeAlarm } from '@/lib/wakeAlarm';
 import { rewordTrialReminder } from '@/lib/trialReminder';
+import { scheduleWeeklyNotice } from '@/lib/weeklyNotice';
 import { reconcileDownloads } from '@/lib/offlineAudio';
 import { recordAppUse } from '@/lib/rating';
 import { initAnalytics } from '@/lib/analytics';
@@ -74,6 +75,16 @@ function RootNavigator() {
     void rescheduleReminders(lang, arabicStyle);
     void rewordWakeAlarm(lang, arabicStyle);
     void rewordTrialReminder(lang, arabicStyle);
+    void scheduleWeeklyNotice(lang, arabicStyle);
+  }, [lang, arabicStyle]);
+
+  // The Friday summary carries this week's numbers, fixed when scheduled:
+  // re-write it each time the app is left, so it includes the latest log.
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state === 'background') void scheduleWeeklyNotice(lang, arabicStyle);
+    });
+    return () => sub.remove();
   }, [lang, arabicStyle]);
 
   // First entry per install: show the onboarding walkthrough once, then the

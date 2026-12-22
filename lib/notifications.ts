@@ -46,7 +46,7 @@ export const DEFAULT_REMINDERS: RemindersState = {
 const STORAGE_KEY = 'namflix.reminders';
 const CHANNEL_ID = 'sleep-reminders';
 /** One-off notifications that a reminder reschedule must not wipe. */
-const KEEP_IDS = new Set(['trial-ending', 'wake-alarm']);
+const KEEP_IDS = new Set(['trial-ending', 'wake-alarm', 'weekly-summary']);
 
 const L = (en: string, ar: string, eg?: string): Localized => ({ en, ar, eg });
 

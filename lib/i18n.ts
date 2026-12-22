@@ -676,6 +676,11 @@ export const STRINGS = {
   reminderBedtimeSub: { en: 'A nudge to start easing toward sleep.', ar: 'تنبيه لتبدأ الاسترخاء نحو النوم.' },
   reminderMorning: { en: 'Morning check-in', ar: 'تسجيل الصباح' },
   reminderMorningSub: { en: 'A nudge to log how you slept.', ar: 'تنبيه لتسجل كيف كان نومك.' },
+  reminderWeekly: { en: 'Weekly summary', ar: 'ملخص أسبوعي' },
+  reminderWeeklySub: {
+    en: 'Friday morning: how many good nights you had, next to last week.',
+    ar: 'صباح الجمعة: كم ليلة نمت فيها جيدا، مقارنة بالأسبوع الماضي.',
+  },
   reminderTime: { en: 'Time', ar: 'الوقت' },
   yourBedtime: { en: 'Your bedtime', ar: 'موعد نومك' },
   yourBedtimeSub: {
@@ -1086,6 +1091,7 @@ export const STRINGS = {
   feelTired: { en: 'Tired', ar: 'متعب' },
   feelDrained: { en: 'Drained', ar: 'منهك' },
   weekKicker: { en: 'YOUR WEEK', ar: 'أسبوعك' },
+  weekNoticeTitle: { en: 'Your sleep this week', ar: 'نومك هذا الأسبوع' },
   weekGood: { en: 'good nights this week, out of {t} you told us about', ar: 'ليال جيدة هذا الأسبوع، من أصل {t} سجلتها' },
   weekBetter: { en: 'Up from {p} last week — it’s working.', ar: 'أكثر من {p} في الأسبوع الماضي، الأمر يجدي.' },
   weekSame: { en: 'Same as last week ({p}). Steady counts.', ar: 'مثل الأسبوع الماضي ({p}). الثبات تقدم أيضا.' },

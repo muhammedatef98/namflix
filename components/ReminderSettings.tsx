@@ -14,8 +14,11 @@ import { useTheme } from '@/contexts/ThemeContext';
 import { NightPalette, FONT } from '@/constants/theme';
 import { arabicDigits } from '@/lib/i18n';
 import { DEFAULT_BED, loadBedtime, saveBedtime, type Bedtime } from '@/lib/bedtime';
+import * as Notifications from 'expo-notifications';
+import { isWeeklyNoticeOn, scheduleWeeklyNotice, setWeeklyNoticeOn } from '@/lib/weeklyNotice';
 import {
   applyReminders,
+  ensurePermission,
   loadReminders,
   minutesBefore,
   rescheduleReminders,
@@ -33,13 +36,29 @@ export function ReminderSettings() {
   const [reminders, setReminders] = useState<RemindersState>(DEFAULT_REMINDERS);
   const [bed, setBed] = useState<Bedtime>(DEFAULT_BED);
   const [picking, setPicking] = useState<Picking>(null);
+  // Shown on only when it can actually arrive: switched on and allowed.
+  const [weekly, setWeekly] = useState(false);
 
   useEffect(() => {
     void Promise.all([loadReminders(), loadBedtime()]).then(([r, b]) => {
       setReminders(r);
       if (b) setBed(b);
     });
+    void Promise.all([isWeeklyNoticeOn(), Notifications.getPermissionsAsync().catch(() => null)]).then(
+      ([on, permission]) => setWeekly(on && permission?.granted === true),
+    );
   }, []);
+
+  const toggleWeekly = async (on: boolean) => {
+    Haptics.selectionAsync().catch(() => undefined);
+    if (on && !(await ensurePermission())) {
+      Alert.alert(t('remindersTitle'), t('reminderDenied'));
+      return;
+    }
+    setWeekly(on);
+    await setWeeklyNoticeOn(on);
+    await scheduleWeeklyNotice(lang, arabicStyle);
+  };
 
   const num = (s: string) => (lang === 'ar' ? s.replace(/\d/g, (d) => arabicDigits(Number(d))) : s);
   const clock = (b: Bedtime) => formatClock(b.hour * 60 + b.minute, lang === 'ar');
@@ -180,6 +199,11 @@ export function ReminderSettings() {
           </Pressable>
         )}
         {picker('morning', reminders.morning)}
+      </View>
+
+      {/* Friday-morning summary of the week */}
+      <View style={styles.card}>
+        {row(t('reminderWeekly'), t('reminderWeeklySub'), weekly, (v) => void toggleWeekly(v))}
       </View>
     </View>
   );
