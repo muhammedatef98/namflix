@@ -7,10 +7,10 @@
 const sharp = require('sharp');
 const fs = require('fs');
 
-const RAW = '/Users/mohamed/Desktop/namflix/namflix-app/store/screens-raw';
+const RAW = '/Users/mohamed/Desktop/namflix/namflix-app/store/screens-raw/v104';
 const OUTBASE = '/Users/mohamed/Desktop/namflix/namflix-app/store/android/screenshots/phone';
 const W = 1080, H = 1920;
-const IOS_BAR = 182; // px of iOS status bar to crop off the top of each capture
+const IOS_BAR = 200; // px of iOS status bar to crop off the top of each 1320px-wide capture
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -110,15 +110,17 @@ async function makeSlide({ raw, headline, sub, rtl, out }) {
 const DECKS = {
   en: [
     { raw: 'en-01-home.png',    headline: 'Your journey to sleep',      sub: 'Built to calm you, not grab you', rtl: false },
-    { raw: 'en-02-methods.png', headline: 'Beat insomnia with evidence', sub: 'Clinically-proven sleep methods', rtl: false },
-    { raw: 'en-03-sounds.png',  headline: 'Sounds that melt insomnia',   sub: 'Rain, waves, endless calm', rtl: false },
-    { raw: 'en-04-mixer.png',   headline: 'Mix your perfect night',      sub: 'Up to 3 sounds, your levels', rtl: false },
+    { raw: 'en-05-player.png',  headline: 'Sounds that melt insomnia',  sub: 'Layer sounds, let the screen go dark', rtl: false },
+    { raw: 'en-02-tools.png',   headline: 'A tool for every night',     sub: 'Breathing, wind-down, a 14-night plan', rtl: false },
+    { raw: 'en-03-listen.png',  headline: 'Sleep radio, all night',     sub: 'Rain, shore, fireside, endless calm', rtl: false },
+    { raw: 'en-04-methods.png', headline: 'Beat insomnia with evidence', sub: 'Clinically-proven sleep methods', rtl: false },
   ],
   ar: [
-    { raw: '01-home.png',    headline: 'رحلتك إلى النوم',     sub: 'مصمَّمة لتهدّيك، لا لتشدّك', rtl: true },
-    { raw: '02-methods.png', headline: 'علاج الأرق بالأدلّة',  sub: 'أساليب نوم مثبتة علميًا', rtl: true },
-    { raw: '03-sounds.png',  headline: 'أصوات تُذيب الأرق',    sub: 'مطر وأمواج وسكون بلا نهاية', rtl: true },
-    { raw: '04-mixer.png',   headline: 'امزج ليلتك المثالية', sub: 'حتى ٣ أصوات، بمستواك الخاص', rtl: true },
+    { raw: 'ar-01-home.png',    headline: 'رحلتك إلى النوم',       sub: 'مصمَّمة لتهدّئك، لا لتشدّك', rtl: true },
+    { raw: 'ar-05-player.png',  headline: 'أصوات تُذيب الأرق',      sub: 'امزج صوتين، ودَع الشاشة تُظلم', rtl: true },
+    { raw: 'ar-02-tools.png',   headline: 'أداة لكل ليلة',          sub: 'تنفّس وتهدئة وبرنامج 14 ليلة', rtl: true },
+    { raw: 'ar-03-listen.png',  headline: 'راديو النوم طوال الليل', sub: 'مطر وشاطئ ونار وسكون بلا نهاية', rtl: true },
+    { raw: 'ar-04-methods.png', headline: 'علاج الأرق بالأدلّة',    sub: 'أساليب نوم مثبتة علميًا', rtl: true },
   ],
 };
 
