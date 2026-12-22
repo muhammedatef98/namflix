@@ -1,4 +1,5 @@
-import { View, Pressable, StyleSheet } from 'react-native';
+import { useRef } from 'react';
+import { View, Pressable, ScrollView, StyleSheet } from 'react-native';
 import { Text } from '@/components/AppText';
 import * as Haptics from '@/lib/haptics';
 import { NightPalette, FONT } from '@/constants/theme';
@@ -15,8 +16,11 @@ type Props<T> = {
   accent: string;
   isRTL: boolean;
   label?: string; // accessible group name
-  /** 'segmented' keeps every option on one row at equal width (for scales). */
-  variant?: 'wrap' | 'segmented';
+  /**
+   * 'segmented' keeps every option on one row at equal width (for scales).
+   * 'scroll' keeps them on one row that scrolls sideways (for filters).
+   */
+  variant?: 'wrap' | 'segmented' | 'scroll';
 };
 
 /** A wrap-row of single-select pills — the app's standard picker. */
@@ -30,11 +34,13 @@ export function ChipRow<T extends string | number | boolean>({
   variant = 'wrap',
 }: Props<T>) {
   const seg = variant === 'segmented';
-  return (
+  const scroll = variant === 'scroll';
+  const scrollRef = useRef<ScrollView>(null);
+  const chips = (
     <View
       accessibilityRole="radiogroup"
       accessibilityLabel={label}
-      style={[styles.row, seg && styles.rowSeg, isRTL && styles.rowRTL]}
+      style={[styles.row, (seg || scroll) && styles.rowSeg, isRTL && styles.rowRTL]}
     >
       {options.map((o) => {
         const on = o.value === selected;
@@ -62,12 +68,30 @@ export function ChipRow<T extends string | number | boolean>({
       })}
     </View>
   );
+  if (!scroll) return chips;
+  return (
+    <ScrollView
+      ref={scrollRef}
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      style={styles.scroller}
+      contentContainerStyle={styles.scrollContent}
+      // Right-to-left: start at the right edge, where the first option is.
+      onContentSizeChange={() => {
+        if (isRTL) scrollRef.current?.scrollToEnd({ animated: false });
+      }}
+    >
+      {chips}
+    </ScrollView>
+  );
 }
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   rowSeg: { flexWrap: 'nowrap', gap: 6 },
   rowRTL: { flexDirection: 'row-reverse' },
+  scroller: { marginHorizontal: -24 },
+  scrollContent: { paddingHorizontal: 24 },
   chip: {
     borderRadius: 999,
     borderWidth: 1,

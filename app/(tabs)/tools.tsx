@@ -12,6 +12,7 @@ import { ChipRow } from '@/components/ChipRow';
 import { ToolTile, type ToolKind } from '@/components/ToolTile';
 import { NightPalette, FONT } from '@/constants/theme';
 import { Reveal } from '@/components/Reveal';
+import { TabHeader } from '@/components/TabHeader';
 import { allNights } from '@/lib/nightTracking';
 import { recentToolRoutes } from '@/lib/recentTools';
 import type { StringKey } from '@/lib/i18n';
@@ -121,8 +122,7 @@ export default function ToolsScreen() {
       <StarField />
       <SafeAreaView style={styles.fill} edges={['top']}>
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}>
-          <Text style={[styles.title, isRTL && styles.textRTL]}>{t('toolsTitle')}</Text>
-          <Text style={[styles.sub, isRTL && styles.textRTL]}>{t('toolsSub')}</Text>
+          <TabHeader title={t('toolsTitle')} subtitle={t('toolsSub')} />
 
           {/* What do you need right now? — narrows the grid to one kind */}
           <Text style={[styles.question, isRTL && styles.textRTL]}>{t('toolsNeedQuestion')}</Text>
@@ -133,6 +133,7 @@ export default function ToolsScreen() {
             accent={accent}
             isRTL={isRTL}
             label={t('toolsNeedQuestion')}
+            variant="scroll"
           />
 
           {filter === 'all' && recentTools.length > 0 && (
@@ -161,8 +162,6 @@ export default function ToolsScreen() {
 const styles = StyleSheet.create({
   fill: { flex: 1 },
   content: { paddingHorizontal: 24, paddingTop: 20, paddingBottom: 120 },
-  title: { fontSize: 26, fontFamily: FONT.light, color: NightPalette.textPrimary },
-  sub: { fontSize: 15, color: NightPalette.dimText, marginTop: 6, lineHeight: 24 },
   question: { fontSize: 15, fontFamily: FONT.medium, color: '#F2C9A6', marginTop: 22, marginBottom: 10, lineHeight: 22 },
   groupHeading: {
     fontSize: 13,

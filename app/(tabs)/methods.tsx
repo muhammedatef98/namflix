@@ -1,4 +1,7 @@
 import { useState } from 'react';
+import { TabHeader } from '@/components/TabHeader';
+import { ChipRow } from '@/components/ChipRow';
+import { useTheme } from '@/contexts/ThemeContext';
 import {
   View,
   Pressable,
@@ -25,6 +28,7 @@ import {
   methodsByCategory,
   routeForMethod,
   type SleepMethod,
+  type MethodCategory,
 } from '@/lib/sleepMethods';
 
 if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
@@ -85,16 +89,20 @@ export default function MethodsScreen() {
   const { t, tc, isRTL } = useLocale();
   const todays = pickDaily(SLEEP_METHODS, new Date(), 7);
   const router = useRouter();
+  const { accent } = useTheme();
+  const [filter, setFilter] = useState<MethodCategory | 'all'>('all');
+  const filterOptions = [
+    { value: 'all' as const, label: t('toolsFilterAll') },
+    ...METHOD_ORDER.map((cat) => ({ value: cat, label: tc(CATEGORY_META[cat].short) })),
+  ];
+  const shown = filter === 'all' ? METHOD_ORDER : METHOD_ORDER.filter((cat) => cat === filter);
 
   return (
     <LinearGradient colors={[NightPalette.deepEmber, NightPalette.voidBlack]} style={styles.fill}>
       <StarField />
       <SafeAreaView style={styles.fill} edges={['top']}>
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}>
-          <View style={[styles.topBar, isRTL && styles.rowRTL]}>
-            <Text style={[styles.title, isRTL && styles.textRTL]}>{t('methodsTitle')}</Text>
-          </View>
-          <Text style={[styles.sub, isRTL && styles.textRTL]}>{t('methodsSub')}</Text>
+          <TabHeader title={t('methodsTitle')} subtitle={t('methodsSub')} />
           <Pressable
             onPress={() => router.push('/science')}
             accessibilityRole="link"
@@ -104,17 +112,38 @@ export default function MethodsScreen() {
             <Chevron color={NightPalette.amber} isRTL={isRTL} size={14} />
           </Pressable>
 
-          {/* Method of the day — a different, cited method each evening. */}
-          <View style={styles.todayWrap}>
-            <Text style={[styles.todayKicker, isRTL && styles.textRTL]}>{t('methodOfTheDay')}</Text>
-            <MethodCard method={todays} />
+          <View style={styles.filter}>
+            <ChipRow
+              options={filterOptions}
+              selected={filter}
+              onSelect={setFilter}
+              accent={accent}
+              isRTL={isRTL}
+              label={t('methodsTitle')}
+              variant="scroll"
+            />
           </View>
 
-          {METHOD_ORDER.map((cat) => {
+          {/* Method of the day — a different, cited method each evening. */}
+          {filter === 'all' && (
+            <View style={styles.todayWrap}>
+              <Text style={[styles.todayKicker, isRTL && styles.textRTL]}>{t('methodOfTheDay')}</Text>
+              <MethodCard method={todays} />
+            </View>
+          )}
+
+          {shown.map((cat) => {
             const meta = CATEGORY_META[cat];
             const methods = methodsByCategory(cat);
+            // CBT-I is the first-line treatment, so it sits in a frame of its own.
+            const featured = cat === 'cbti';
             return (
-              <View key={cat} style={styles.group}>
+              <View key={cat} style={[styles.group, featured && [styles.featured, { borderColor: accent }]]}>
+                {featured && (
+                  <Text style={[styles.featuredKicker, { color: accent }, isRTL && styles.textRTL]}>
+                    {t('methodsStrongest')}
+                  </Text>
+                )}
                 <Text style={[styles.catLabel, isRTL && styles.textRTL]}>{tc(meta.label)}</Text>
                 <Text style={[styles.catBlurb, isRTL && styles.textRTL]}>{tc(meta.blurb)}</Text>
                 {methods.map((m) => (
@@ -134,18 +163,25 @@ export default function MethodsScreen() {
 }
 
 const styles = StyleSheet.create({
-  scienceLink: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 14 },
+  scienceLink: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 10, marginBottom: 4 },
   scienceLinkText: { color: NightPalette.amber, fontSize: 13.5, fontFamily: FONT.medium, lineHeight: 20 },
   openBtnRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   rowReverse: { flexDirection: 'row-reverse' },
   fill: { flex: 1 },
-  content: { paddingHorizontal: 20, paddingTop: 16, paddingBottom: 32 },
+  content: { paddingHorizontal: 24, paddingTop: 20, paddingBottom: 120 },
   topBar: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12 },
   rowRTL: { flexDirection: 'row-reverse' },
-  title: { fontSize: 24, fontFamily: FONT.bold, color: NightPalette.textPrimary, flex: 1 },
-  sub: { fontSize: 15, lineHeight: 24, color: NightPalette.dimText, marginTop: 10, marginBottom: 8 },
 
   group: { marginTop: 26 },
+  filter: { marginTop: 18 },
+  featured: {
+    borderWidth: 1,
+    borderRadius: 20,
+    padding: 14,
+    paddingTop: 16,
+    backgroundColor: 'rgba(74,26,10,0.25)',
+  },
+  featuredKicker: { fontSize: 12, fontFamily: FONT.bold, lineHeight: 18, marginBottom: 4 },
   todayWrap: { marginTop: 18 },
   todayKicker: { fontSize: 12, fontFamily: FONT.bold, color: NightPalette.amber, marginBottom: 8, lineHeight: 18 },
   catLabel: { fontSize: 15, fontFamily: FONT.bold, color: NightPalette.amber,},
@@ -162,16 +198,16 @@ const styles = StyleSheet.create({
   cardHead: { flexDirection: 'row', alignItems: 'center', padding: 16, gap: 12 },
   cardHeadText: { flex: 1 },
   methodName: { fontSize: 16, fontFamily: FONT.bold, color: NightPalette.textPrimary },
-  methodSummary: { fontSize: 12.5, lineHeight: 18, color: NightPalette.dimText, marginTop: 3 },
+  methodSummary: { fontSize: 14, lineHeight: 22, color: NightPalette.dimText, marginTop: 3 },
   chevron: { color: NightPalette.amber, fontSize: 20, width: 18, textAlign: 'center' },
 
   body: { paddingHorizontal: 16, paddingBottom: 16, paddingTop: 2 },
   blockLabel: { fontSize: 11, color: NightPalette.amber, textTransform: 'uppercase' },
   blockLabelSpaced: { marginTop: 16 },
-  blockText: { fontSize: 13.5, lineHeight: 21, color: NightPalette.textPrimary, marginTop: 8 },
+  blockText: { fontSize: 15, lineHeight: 24, color: NightPalette.textPrimary, marginTop: 8 },
   evidenceText: {
-    fontSize: 12.5,
-    lineHeight: 20,
+    fontSize: 13.5,
+    lineHeight: 22,
     color: NightPalette.dimText,
     marginTop: 8,
     fontStyle: 'italic',

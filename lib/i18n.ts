@@ -261,6 +261,7 @@ export const STRINGS = {
   toolsGroupBody: { en: 'Relax the body', ar: 'إرخاء الجسد' },
   toolsNeedQuestion: { en: 'What do you need right now?', ar: 'ماذا تحتاج الآن؟' },
   toolsFilterAll: { en: 'All', ar: 'الكل' },
+  methodsStrongest: { en: 'Strongest evidence · start here', ar: 'الأقوى علميا · ابدأ من هنا' },
   toolsRecent: { en: 'Used recently', ar: 'استخدمتها مؤخرا' },
 
   // progressive muscle relaxation

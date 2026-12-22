@@ -15,8 +15,10 @@ export type MethodCategory = 'cbti' | 'relaxation' | 'cognitive' | 'environment'
 
 const L = (en: string, ar: string, eg?: string): Localized => ({ en, ar, eg });
 
-export const CATEGORY_META: Record<MethodCategory, { label: Localized; blurb: Localized }> = {
+/** `short` is the category's name on the Methods tab's filter chips. */
+export const CATEGORY_META: Record<MethodCategory, { label: Localized; short: Localized; blurb: Localized }> = {
   cbti: {
+    short: L('CBT-I', 'العلاج السلوكي', 'العلاج السلوكي'),
     label: L('CBT-I — first-line therapy', 'العلاج المعرفي السلوكي للأرق — الخط الأول', 'العلاج المعرفي السلوكي للأرق — أول حاجة تبدأ بيها'),
     blurb: L(
       'The strongest evidence base for chronic insomnia — recommended before sleeping pills.',
@@ -25,6 +27,7 @@ export const CATEGORY_META: Record<MethodCategory, { label: Localized; blurb: Lo
     ),
   },
   relaxation: {
+    short: L('Relaxation', 'الاسترخاء', 'الاسترخاء'),
     label: L('Relaxation & lowering arousal', 'الاسترخاء وخفض الاستثارة', 'الاسترخاء وتهدية الجسم'),
     blurb: L(
       'Techniques that calm the body’s stress response so sleep can arrive.',
@@ -33,6 +36,7 @@ export const CATEGORY_META: Record<MethodCategory, { label: Localized; blurb: Lo
     ),
   },
   cognitive: {
+    short: L('Busy mind', 'تهدئة العقل', 'هدي دماغك'),
     label: L('Quieting a busy mind', 'تهدئة العقل المشغول', 'تهدية الدماغ المشغولة'),
     blurb: L(
       'Ways to occupy or de-fuse the racing, wakeful thinking that blocks sleep.',
@@ -41,6 +45,7 @@ export const CATEGORY_META: Record<MethodCategory, { label: Localized; blurb: Lo
     ),
   },
   environment: {
+    short: L('Body & room', 'الجسد والمكان', 'الجسم والمكان'),
     label: L('Body, light & environment', 'الجسد والضوء والبيئة', 'الجسم والنور والمكان'),
     blurb: L(
       'Temperature, light, sound and touch that shape how easily you fall asleep.',
@@ -49,6 +54,7 @@ export const CATEGORY_META: Record<MethodCategory, { label: Localized; blurb: Lo
     ),
   },
   lifestyle: {
+    short: L('Habits', 'العادات', 'العادات'),
     label: L('Daily rhythm & habits', 'الإيقاع اليومي والعادات', 'الروتين اليومي والعادات'),
     blurb: L(
       'What you do across the day sets up the night — timing, caffeine, movement.',
@@ -57,6 +63,7 @@ export const CATEGORY_META: Record<MethodCategory, { label: Localized; blurb: Lo
     ),
   },
   info: {
+    short: L('Good to know', 'معلومات', 'معلومات'),
     label: L('Good to know', 'معلومات مفيدة', 'معلومات تفيدك'),
     blurb: L('Evidence-informed context — not a prescription.', 'سياق قائم على الأدلة — وليس وصفة علاجية.', 'معلومات مبنية على أدلة — مش روشتة علاج.'),
   },
