@@ -22,6 +22,7 @@ import { MixerProvider } from '@/contexts/MixerContext';
 import { LocaleProvider, LocaleTransition, useLocale } from '@/contexts/LocaleContext';
 import { WarmthOverlay } from '@/components/WarmthOverlay';
 import { WakeAlarmRunner } from '@/components/WakeAlarmRunner';
+import { NotificationTapRouter } from '@/components/NotificationTapRouter';
 import { SplashLogo } from '@/components/SplashLogo';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { initNotificationHandler, rescheduleReminders } from '@/lib/notifications';
@@ -170,6 +171,7 @@ function AppTree() {
                   </LocaleTransition>
                   <WarmthOverlay />
                   <WakeAlarmRunner />
+                  <NotificationTapRouter />
                   {!splashDone && <SplashLogo onDone={() => setSplashDone(true)} />}
                 </MixerProvider>
               </PlaybackProvider>

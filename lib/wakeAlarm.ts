@@ -109,7 +109,7 @@ async function scheduleBackup(alarm: WakeAlarm, lang: Lang, style: ArabicStyle):
       title: pick(COPY.title, lang, style),
       body: pick(COPY.body, lang, style),
       sound: WAKE_SOUND_FILE,
-      data: { url: '/diary' },
+      data: { target: 'diary' },
     },
     trigger: {
       type: Notifications.SchedulableTriggerInputTypes.DAILY,

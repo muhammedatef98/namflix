@@ -191,7 +191,8 @@ async function scheduleDaily(
   const copy = CONTENT[kind];
   try {
     await Notifications.scheduleNotificationAsync({
-      content: { title: pick(copy.title, lang, style), body: pick(copy.body, lang, style) },
+      // `target` = what tapping it opens (lib/notificationTap.ts).
+      content: { title: pick(copy.title, lang, style), body: pick(copy.body, lang, style), data: { target: kind } },
       trigger: {
         type: Notifications.SchedulableTriggerInputTypes.DAILY,
         hour: at.hour,

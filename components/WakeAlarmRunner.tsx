@@ -8,7 +8,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, Modal, Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/AppText';
 import { useRouter } from 'expo-router';
-import * as Notifications from 'expo-notifications';
 import { createAudioPlayer, type AudioPlayer } from 'expo-audio';
 import { useLocale } from '@/contexts/LocaleContext';
 import { useTheme } from '@/contexts/ThemeContext';
@@ -51,14 +50,8 @@ export function WakeAlarmRunner() {
     return onWakeAlarmChange(setAlarm);
   }, []);
 
-  // Tapping the backup "Good morning" notification opens the diary.
-  useEffect(() => {
-    const sub = Notifications.addNotificationResponseReceivedListener((res) => {
-      const url = res.notification.request.content.data?.url;
-      if (url === '/diary') router.push('/diary');
-    });
-    return () => sub.remove();
-  }, [router]);
+  // Tapping the backup "Good morning" notification is handled by
+  // NotificationTapRouter (it opens the diary).
 
   const stopWake = useCallback(() => {
     if (tickRef.current) clearInterval(tickRef.current);

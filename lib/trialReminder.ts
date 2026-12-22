@@ -67,7 +67,8 @@ async function scheduleAt(date: Date, lang: Lang, style: ArabicStyle): Promise<v
   await Notifications.cancelScheduledNotificationAsync(TRIAL_REMINDER_ID).catch(() => undefined);
   await Notifications.scheduleNotificationAsync({
     identifier: TRIAL_REMINDER_ID,
-    content: trialReminderCopy(lang, style, Platform.OS === 'android' ? 'android' : 'ios'),
+    // Tapping it opens the store's subscriptions page (lib/notificationTap.ts).
+    content: { ...trialReminderCopy(lang, style, Platform.OS === 'android' ? 'android' : 'ios'), data: { target: 'trial' } },
     trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date },
   });
 }

@@ -90,7 +90,7 @@ async function scheduleNow(lang: Lang, style: ArabicStyle, now: Date): Promise<v
   if (!copy) return;
   await Notifications.scheduleNotificationAsync({
     identifier: WEEKLY_NOTICE_ID,
-    content: { ...copy, data: { url: '/diary' } },
+    content: { ...copy, data: { target: 'diary' } },
     trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: at },
   });
 }
